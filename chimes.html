@@ -35,25 +35,35 @@
     /* SEXY MAIN BLOCKS */
     .main-blocks { max-width:1200px; margin:0 auto 50px; padding:0 5%; }
     .block-row { display:flex; gap:28px; margin-bottom:32px; flex-wrap:wrap; justify-content:center; }
+    .block-row { gap:16px; margin-bottom:16px; }
     .main-block {
-      flex:1 1 460px; min-width:300px; height:460px; background-size:cover; background-position:center;
-      border:4px solid; border-radius:26px; position:relative; overflow:hidden; cursor:pointer;
-      box-shadow:0 0 60px rgba(0,255,204,0.5); transition:all 0.4s ease;
+      flex:1 1 280px; min-width:220px; height:160px; background-size:cover; background-position:center top;
+      border:3px solid; border-radius:16px; position:relative; overflow:hidden; cursor:pointer;
+      box-shadow:0 0 28px rgba(0,255,204,0.4); transition:all 0.35s ease;
     }
-    .main-block:hover { transform:scale(1.04); box-shadow:0 0 90px rgba(0,255,204,0.8); }
+    .main-block:hover { transform:scale(1.02); box-shadow:0 0 44px rgba(0,255,204,0.65); }
+    .main-block.expanded { height:auto; min-height:260px; z-index:3; transform:none; }
+    .main-block.stack-card { height:auto; cursor:default; }
+    .main-block.stack-card:hover { transform:none; }
     .main-block .overlay {
       position:absolute; bottom:0; left:0; right:0;
       background:linear-gradient(transparent, rgba(10,15,35,0.96));
-      padding:40px 30px 32px; text-align:center; color:#fff;
+      padding:14px 16px 12px; text-align:center; color:#fff;
     }
     .main-block h3 {
-      font-size:1.65rem; margin:0 0 8px 0; text-shadow:0 0 20px #000, 0 0 30px currentColor;
+      font-size:1.15rem; margin:0 0 4px 0; text-shadow:0 0 20px #000, 0 0 30px currentColor;
     }
-    .main-block p { margin:0 0 14px 0; font-size:1.05rem; text-shadow:0 0 12px #000; }
-    .main-block small { color:#ff0; font-size:0.92rem; text-shadow:0 0 10px #000; }
+    .main-block p { margin:0 0 8px 0; font-size:0.9rem; text-shadow:0 0 12px #000; }
+    .main-block small { display:block; color:#ff0; font-size:0.78rem; margin-bottom:8px; text-shadow:0 0 10px #000; }
+    .main-block .details { display:none; }
+    .main-block.expanded .details { display:block; }
+    .main-block .get-btn {
+      margin-top:6px; background:transparent; border:2px solid; border-radius:50px;
+      padding:7px 26px; font-weight:bold; cursor:pointer;
+    }
     /* Enhanced Carousels */
     .mini-carousel { max-width:420px; margin:0 auto 30px; }
-    .carousel-item img { height:240px; object-fit:cover; border-radius:14px; box-shadow:0 0 25px rgba(0,255,204,0.5); }
+    .carousel-item img { height:130px; object-fit:cover; border-radius:14px; box-shadow:0 0 25px rgba(0,255,204,0.5); }
     .carousel-caption { background:rgba(0,0,0,0.7); padding:6px 12px; border-radius:8px; }
   </style>
 </head>
@@ -83,35 +93,39 @@
       <!-- TOP ROW: Grok Bot, then Tesla + Starlink -->
       <div class="main-blocks">
         <div class="block-row">
-          <div class="main-block grokbot" onclick="logAndOpenReferral('grokbot','https://grok.com/refer/bot?code=RJ3J6RY4KEE5')" style="background:rgba(10,15,35,0.95);border-color:#ffffff;flex:0 1 460px;">
+          <div class="main-block expandable grokbot" onclick="toggleReferralCard(this,event)" style="background-image:url('img/moonsaloon/grokbot.jpg');border-color:#ffffff;">
             <div class="overlay">
               <h3>GROK BOT</h3>
-              <p>You're invited</p>
-              <button style="margin-top:16px;background:transparent;color:#ffffff;border:2px solid #ffffff;padding:12px 44px;border-radius:50px;font-weight:bold;">GET GROK BOT</button>
+              <div class="details">
+                <p>You're invited</p>
+                <button class="get-btn" style="color:#ffffff;border-color:#ffffff;" onclick="getReferral(event,'grokbot','https://grok.com/refer/bot?code=RJ3J6RY4KEE5')">GET GROK BOT</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="block-row">
-          <div class="main-block tesla" onclick="logAndOpenReferral('tesla','https://www.tesla.com/referral/lance680518')" style="background-image:url('img/moonsaloon/TESLA.jpg');border-color:#ff00aa;">
+          <div class="main-block expandable tesla" onclick="toggleReferralCard(this,event)" style="background-image:url('img/moonsaloon/TESLA.jpg');border-color:#ff00aa;">
             <div class="overlay">
               <h3>NEVER DRIVE AGAIN</h3>
-              <p>Free Supercharging • FSD</p>
-              <small>MUST USE THIS LINK TO RECEIVE DISCOUNT</small>
-              <button style="margin-top:16px;background:transparent;color:#ff00aa;border:2px solid #ff00aa;padding:12px 44px;border-radius:50px;font-weight:bold;">GET TESLA</button>
+              <div class="details">
+                <p>Free Supercharging • FSD</p>
+                <small>MUST USE THIS LINK TO RECEIVE DISCOUNT</small>
+                <button class="get-btn" style="color:#ff00aa;border-color:#ff00aa;" onclick="getReferral(event,'tesla','https://www.tesla.com/referral/lance680518')">GET TESLA</button>
+              </div>
             </div>
           </div>
-          <div class="main-block starlink" onclick="logAndOpenReferral('starlink','https://starlink.com/residential?referral=RC-DF-11799209-86250-5')" style="background-image:url('img/moonsaloon/Starlink.jpg');border-color:#00ffcc;">
+          <div class="main-block expandable starlink" onclick="toggleReferralCard(this,event)" style="background-image:url('img/moonsaloon/Starlink.jpg');border-color:#00ffcc;">
             <div class="overlay">
               <h3>FREE STARLINK MINI</h3>
-              <p>400+ Mbps • Stay Connected Anywhere</p>
-              <button style="margin-top:16px;background:transparent;color:#00ffcc;border:2px solid #00ffcc;padding:12px 44px;border-radius:50px;font-weight:bold;">GET STARLINK</button>
+              <div class="details">
+                <p>400+ Mbps • Stay Connected Anywhere</p>
+                <button class="get-btn" style="color:#00ffcc;border-color:#00ffcc;" onclick="getReferral(event,'starlink','https://starlink.com/residential?referral=RC-DF-11799209-86250-5')">GET STARLINK</button>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- STARBASE LOUISIANA ALPHA -->
         <div class="block-row">
-          <div class="main-block" onclick="logAndNavigate('starbase','starbase.html')" style="background-image:url('img/starbase/starbase-alpha-hero.jpg');border-color:#00ffcc;flex:1 1 100%;height:400px;">
+          <div class="main-block" onclick="logAndNavigate('starbase','starbase.html')" style="background-image:url('img/starbase/starbase-alpha-hero.jpg');border-color:#00ffcc;flex:1 1 100%;max-width:none;">
             <div class="overlay">
               <h3 style="color:#00ffcc;">STARBASE, LOUISIANA v .1: ALPHA TESTERS WANTED</h3>
               <p>Walk, drive, or fly a drone through the full-scale site. Free to test.</p>
@@ -123,8 +137,8 @@
         <!-- SEXY MUSIC + MERCH ROW -->
         <div class="block-row">
           <!-- MUSIC -->
-          <div class="main-block" style="background:rgba(10,15,35,0.95);border-color:#ff00aa;flex-direction:column;display:flex;justify-content:center;align-items:center;padding:25px;">
-            <h3 style="color:#ff00aa;margin-bottom:20px;font-size:2.1rem;text-shadow:0 0 30px #ff00aa;">🎵 MUSIC</h3>
+          <div class="main-block stack-card" style="background:rgba(10,15,35,0.95);border-color:#ff00aa;flex-direction:column;display:flex;justify-content:center;align-items:center;padding:14px;">
+            <h3 style="color:#ff00aa;margin-bottom:20px;font-size:1.25rem;text-shadow:0 0 30px #ff00aa;">🎵 MUSIC</h3>
             <div class="mini-carousel" style="width:100%;max-width:420px;">
               <div id="musicCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4200">
                 <div class="carousel-inner">
@@ -149,12 +163,12 @@
                 <button class="carousel-control-next" type="button" data-bs-target="#musicCarousel" data-bs-slide="next">›</button>
               </div>
             </div>
-            <button onclick="logAndNavigate('music','music.html')" class="btn btn-outline-light mt-4 px-5 py-3" style="font-size:1.15rem;border-width:3px;">FULL MUSIC PAGE →</button>
+            <button onclick="logAndNavigate('music','music.html')" class="btn btn-outline-light mt-3 px-4 py-2" style="font-size:0.95rem;border-width:2px;">FULL MUSIC PAGE →</button>
           </div>
 
           <!-- MERCH -->
-          <div class="main-block" style="background:rgba(10,15,35,0.95);border-color:#ffd700;flex-direction:column;display:flex;justify-content:center;align-items:center;padding:25px;">
-            <h3 style="color:#ffd700;margin-bottom:20px;font-size:2.1rem;text-shadow:0 0 30px #ffd700;">🛍️ MERCH & VINYL</h3>
+          <div class="main-block stack-card" style="background:rgba(10,15,35,0.95);border-color:#ffd700;flex-direction:column;display:flex;justify-content:center;align-items:center;padding:14px;">
+            <h3 style="color:#ffd700;margin-bottom:20px;font-size:1.25rem;text-shadow:0 0 30px #ffd700;">🛍️ MERCH & VINYL</h3>
             <div class="mini-carousel" style="width:100%;max-width:420px;">
               <div id="merchCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3800">
                 <div class="carousel-inner">
@@ -179,7 +193,7 @@
                 <button class="carousel-control-next" type="button" data-bs-target="#merchCarousel" data-bs-slide="next">›</button>
               </div>
             </div>
-            <button onclick="logAndNavigate('merch','merch.html')" class="btn btn-outline-light mt-4 px-5 py-3" style="font-size:1.15rem;border-width:3px;">FULL MERCH STORE →</button>
+            <button onclick="logAndNavigate('merch','merch.html')" class="btn btn-outline-light mt-3 px-4 py-2" style="font-size:0.95rem;border-width:2px;">FULL MERCH STORE →</button>
           </div>
         </div>
       </div>
@@ -265,6 +279,16 @@
 
     function logAndOpenReferral(type, url) { logEvent('referral_click', type); window.open(url, '_blank'); }
     function logAndNavigate(target, url) { logEvent('navigation_click', target); window.location.href = url; }
+    function toggleReferralCard(el, ev) {
+      if (ev.target.closest('.get-btn')) return;
+      const wasOpen = el.classList.contains('expanded');
+      document.querySelectorAll('.main-block.expandable.expanded').forEach(c => { if (c !== el) c.classList.remove('expanded'); });
+      el.classList.toggle('expanded', !wasOpen);
+    }
+    function getReferral(ev, type, url) {
+      ev.stopPropagation();
+      logAndOpenReferral(type, url);
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       const entrySound = new Audio('sounds/ScottySteel.mp3');
