@@ -592,7 +592,7 @@
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-    import { getFirestore, collection, addDoc, getCountFromServer, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { getFirestore, collection, doc, addDoc, getDoc, writeBatch, increment, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
     const app = initializeApp({
       apiKey: "AIzaSyAJQMdogiDwB0oLf2I_Jp-6NSLTDcXvVcQ",
       authDomain: "lance-woolie-webfarm.firebaseapp.com",
@@ -615,22 +615,34 @@
     const msg = document.getElementById('msg');
     const go = document.getElementById('go');
     const ALPHA_CAP = 100;
-    // True only after Firestore has returned a count once. Reads are currently
-    // denied by security rules, so this stays false and sign-up uses addDoc
-    // exactly as before. A client-side guess is not used as a cap.
-    let capKnown = false;
+    // Public counter. Readable only after firestore.rules.proposed is merged
+    // into the live rules and the doc is seeded. Until then this read fails
+    // and sign-up uses the plain addDoc below.
+    const counterRef = doc(db, 'meta', 'starbaseAlphaCount');
 
-    // Count of documents in starbaseAlpha. null means the store did not give
-    // a number (permission denied or any other failure).
-    async function readAlphaCount() {
+    function signupPayload(name, email) {
+      return {
+        source: 'starbase-alpha',
+        tier: 'alpha',
+        name, email,
+        pc: document.getElementById('pc').value,
+        modes: [...form.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value),
+        note: document.getElementById('why').value.trim(),
+        timestamp: serverTimestamp(),
+        page: 'starbase.html'
+      };
+    }
+
+    // null = counter missing or not readable. Never invent a number.
+    async function readCounter() {
       try {
-        const snap = await getCountFromServer(collection(db, 'starbaseAlpha'));
+        const snap = await getDoc(counterRef);
+        if (!snap.exists()) return null;
         const count = snap.data().count;
-        if (typeof count !== 'number' || !Number.isFinite(count)) return null;
-        capKnown = true;
+        if (typeof count !== 'number' || !Number.isInteger(count)) return null;
         return count;
       } catch (err) {
-        console.error('Alpha count unavailable:', err);
+        console.error('Alpha counter unavailable:', err);
         return null;
       }
     }
@@ -650,7 +662,15 @@
       return false;
     }
 
-    readAlphaCount().then((count) => {
+    async function writeCapped(payload, count) {
+      const next = count + 1;
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'starbaseAlpha', String(next)), payload);
+      batch.update(counterRef, { count: increment(1) });
+      await batch.commit();
+    }
+
+    readCounter().then((count) => {
       if (count !== null) showCap(count, false);
     });
 
@@ -670,33 +690,38 @@
       }
       go.disabled = true; msg.style.color = '#00ffcc'; msg.textContent = 'Signing you up...';
       try {
-        const count = await readAlphaCount();
+        const count = await readCounter();
         if (count !== null && showCap(count, false)) {
           msg.textContent = '';
           return;
         }
-        if (count === null && capKnown) {
-          msg.style.color = '#ff00aa';
-          msg.textContent = 'That didn\'t go through. Try again in a minute.';
-          go.disabled = false;
-          return;
+        const payload = signupPayload(name, email);
+        if (count === null) {
+          await addDoc(collection(db, 'starbaseAlpha'), payload);
+        } else {
+          try {
+            await writeCapped(payload, count);
+          } catch (err) {
+            const again = await readCounter();
+            if (again !== null && again >= ALPHA_CAP) {
+              showCap(again, false);
+              msg.textContent = '';
+              return;
+            }
+            if (err && err.code === 'already-exists' && again !== null && again < ALPHA_CAP) {
+              await writeCapped(payload, again);
+            } else if (err && err.code === 'permission-denied') {
+              // Live rules are not enforcing the batch yet. Keep the signup.
+              await addDoc(collection(db, 'starbaseAlpha'), payload);
+            } else {
+              throw err;
+            }
+          }
         }
-        await addDoc(collection(db, 'starbaseAlpha'), {
-          source: 'starbase-alpha',
-          tier: 'alpha',
-          name, email,
-          pc: document.getElementById('pc').value,
-          modes: [...form.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value),
-          note: document.getElementById('why').value.trim(),
-          timestamp: serverTimestamp(),
-          page: 'starbase.html'
-        });
         form.reset();
         msg.textContent = "You're on the list";
-        if (capKnown) {
-          const after = await readAlphaCount();
-          if (after !== null) showCap(after, true);
-        }
+        const after = await readCounter();
+        if (after !== null) showCap(after, true);
       } catch (err) {
         console.error(err);
         msg.style.color = '#ff00aa';

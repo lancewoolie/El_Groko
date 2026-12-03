@@ -1,0 +1,103 @@
+// PROPOSED ADDITIONS. Not deployed. Do not paste this file over the live rules.
+//
+// Merge the two match blocks below into the EXISTING rules for
+// project lance-woolie-webfarm, database (default). Firestore ORs every
+// matching allow. A new allow does not turn off an older one.
+//
+// Lance must check before publishing:
+// 1. ABC / Shackleton Crater. This repo cannot see the live rules, and the
+//    ABC page here does not query starbaseAlpha. If that app uses the
+//    Firebase Admin SDK, rules do not apply to it. If it uses the client
+//    SDK, keep whatever allow read it already has on starbaseAlpha. This
+//    file does not grant public read of signup docs, and it does not remove
+//    an existing admin read.
+// 2. Any current public allow create (or allow write) on starbaseAlpha.
+//    Delete or narrow that rule. If it stays, it is OR'd with the rule
+//    below and the cap does not hold. The page's plain addDoc path is the
+//    fallback only until that happens.
+// 3. Rules Playground, one batch: update meta/starbaseAlphaCount from
+//    N to N+1 AND create starbaseAlpha/{N+1} with the signup fields.
+//    Both allows should pass. A counter jump of 2, a counter decrease,
+//    a counter create/delete, a signup whose id is not the new count,
+//    and a signup without the counter write should all fail.
+// 4. string() and int() are used. If the playground says those casts are
+//    unavailable, stop and do not publish.
+//
+// Seed meta/starbaseAlphaCount in the console BEFORE publishing these
+// rules. count must be an integer equal to the number of documents already
+// in starbaseAlpha (see the report). The console write bypasses rules.
+//
+// Document ids used by the capped batch are the decimal spot number
+// ("38", "39", ...). Fields on those docs match the existing addDoc shape.
+// The fallback addDoc path still uses automatic ids.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function counterPath() {
+      return /databases/$(database)/documents/meta/starbaseAlphaCount;
+    }
+
+    function counterBefore() {
+      return get(counterPath()).data.count;
+    }
+
+    function counterAfter() {
+      return getAfter(counterPath()).data.count;
+    }
+
+    function isAlphaSignup() {
+      return request.resource.data.keys().hasOnly([
+          'source', 'tier', 'name', 'email', 'pc', 'modes', 'note', 'timestamp', 'page'
+        ])
+        && request.resource.data.source == 'starbase-alpha'
+        && request.resource.data.tier == 'alpha'
+        && request.resource.data.page == 'starbase.html'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.pc is string
+        && request.resource.data.pc.size() <= 120
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.modes is list
+        && request.resource.data.modes.size() <= 10
+        && request.resource.data.timestamp == request.time;
+    }
+
+    // Public can read the number and nothing else. No public create, delete,
+    // or reset. An update is +1 only, never past 100, and only in a batch
+    // that also creates starbaseAlpha/{newCount}.
+    match /meta/starbaseAlphaCount {
+      allow get: if resource.data.keys().hasOnly(['count'])
+        && resource.data.count is int;
+
+      allow update: if resource.data.keys().hasOnly(['count'])
+        && request.resource.data.keys().hasOnly(['count'])
+        && resource.data.count is int
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.count >= 1
+        && request.resource.data.count <= 100
+        && exists(/databases/$(database)/documents/starbaseAlpha/$(string(request.resource.data.count))) == false
+        && existsAfter(/databases/$(database)/documents/starbaseAlpha/$(string(request.resource.data.count)));
+    }
+
+    // No allow read. Public list/get of signups stays closed unless some
+    // OTHER existing rule already allows it (see check 2 and the ABC note).
+    match /starbaseAlpha/{signupId} {
+      allow create: if isAlphaSignup()
+        && signupId.matches('^[1-9][0-9]*$')
+        && exists(counterPath())
+        && existsAfter(counterPath())
+        && counterAfter() == counterBefore() + 1
+        && counterAfter() <= 100
+        && counterAfter() >= 1
+        && int(signupId) == counterAfter()
+        && getAfter(counterPath()).data.keys().hasOnly(['count']);
+    }
+  }
+}
