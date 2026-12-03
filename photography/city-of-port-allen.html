@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>City of Port Allen</title>
+  <meta name="description" content="Photographs for the City of Port Allen. Four frames from the tree lighting, with full-size downloads.">
+  <!--
+    Client gallery. Originals live in city-of-port-allen/full/.
+    Rebuild thumbnails and the zip with: python3 tools/build_gallery.py
+  -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --ink: #f3efe8;
+      --muted: #9a9488;
+      --gold: #c6b59a;
+      --line: rgba(243, 239, 232, 0.14);
+      --serif: "Palatino Linotype", Palatino, "Iowan Old Style", "Noto Serif Display", Georgia, serif;
+      --sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    figure { margin: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -12%, #171717 0%, transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: min(1560px, calc(100% - 7vw));
+      margin: 0 auto;
+      padding: clamp(3.25rem, 8vh, 6.25rem) 0 clamp(2.5rem, 6vh, 4rem);
+    }
+
+    header {
+      display: block;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem 3rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0.4rem 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 6.2vw, 5.35rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+
+    .dek {
+      margin: 0.9rem 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .hint {
+      margin: 1.15rem 0 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hint-touch { display: none; }
+
+    .dl, .lb-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      border: 1px solid rgba(243, 239, 232, 0.28);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #121212;
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dl svg, .lb-close svg { display: block; flex: 0 0 auto; }
+
+    .dl:hover, .lb-close:hover,
+    .dl:focus-visible, .lb-close:focus-visible {
+      background: var(--ink);
+      color: #111;
+      border-color: var(--ink);
+    }
+
+    .dl-all { padding-inline: 1.15rem; }
+
+    .gallery {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: clamp(0.8rem, 1.5vw, 1.35rem);
+      margin-top: 2.25rem;
+    }
+
+    .frame {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(243, 239, 232, 0.16);
+      background: #000;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.4s ease;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2048 / 1080;
+      object-fit: cover;
+      background: #000;
+      transform: scale(1);
+      filter: brightness(1);
+      transition: transform 0.7s ease, filter 0.7s ease;
+    }
+
+    .shot:hover,
+    .shot:focus-visible {
+      border-color: rgba(243, 239, 232, 0.72);
+    }
+
+    .shot:hover img,
+    .shot:focus-visible img {
+      transform: scale(1.035);
+      filter: brightness(1.07);
+    }
+
+    .shot:focus-visible,
+    .dl:focus-visible,
+    .lb-close:focus-visible,
+    .lb-nav:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+
+    .num {
+      display: block;
+      margin-bottom: 0.12rem;
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+    }
+
+    .label {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: #e4ded4;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: clamp(3rem, 8vh, 5rem);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    #lightbox {
+      padding: 0;
+      border: 0;
+      background: #070707;
+      color: var(--ink);
+    }
+
+    #lightbox[open] {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      padding:
+        calc(0.85rem + env(safe-area-inset-top))
+        calc(1rem + env(safe-area-inset-right))
+        calc(0.85rem + env(safe-area-inset-bottom))
+        calc(1rem + env(safe-area-inset-left));
+    }
+
+    #lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.88);
+    }
+
+    .lb-top, .lb-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 44px;
+    }
+
+    #lb-count {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+    }
+
+    .lb-top-actions { display: flex; gap: 0.5rem; }
+
+    .lb-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0.75rem 4.25rem;
+      cursor: zoom-out;
+    }
+
+    #lb-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 9.5rem);
+      max-height: calc(100dvh - 9.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+      cursor: default;
+      background: #000;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(243, 239, 232, 0.28);
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(12, 12, 12, 0.72);
+      cursor: pointer;
+    }
+
+    .lb-nav svg { width: 22px; height: 22px; }
+
+    .lb-prev { left: 0.15rem; }
+    .lb-next { right: 0.15rem; }
+
+    .lb-nav:hover, .lb-nav:focus-visible {
+      background: var(--ink);
+      color: #111;
+      border-color: var(--ink);
+    }
+
+    .lb-caption {
+      margin: 0;
+      justify-content: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #e4ded4;
+    }
+
+    body.lb-open { overflow: hidden; }
+
+    @media (max-width: 860px) {
+      .wrap { width: min(100% - 1.5rem, 1560px); }
+      .title-row { flex-direction: column; align-items: flex-start; }
+      .gallery {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.85rem;
+        margin-right: -0.75rem;
+        padding-right: 0.75rem;
+      }
+      .gallery::-webkit-scrollbar { height: 8px; }
+      .gallery::-webkit-scrollbar-thumb {
+        background: rgba(243, 239, 232, 0.28);
+        border-radius: 99px;
+      }
+      .frame {
+        flex: 0 0 82%;
+        min-width: 250px;
+        scroll-snap-align: start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .lb-stage { padding: 0.5rem 0; }
+      .lb-nav {
+        top: auto;
+        bottom: 0.35rem;
+        transform: none;
+      }
+      .hint-keys { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hint-keys { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .shot:hover img, .shot:focus-visible img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Photography</p>
+          <h1>City of Port Allen</h1>
+          <p class="dek">Tree lighting</p>
+          <p class="hint">
+            <span class="hint-keys">Select a photograph. Arrow keys move through the set. Esc closes.</span>
+            <span class="hint-touch">Select a photograph. Swipe for the next frame.</span>
+          </p>
+        </div>
+        <a class="dl dl-all" href="city-of-port-allen/port-allen-photos.zip" download="port-allen-photos.zip">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download All
+        </a>
+      </div>
+    </header>
+
+    <section class="gallery" aria-label="City of Port Allen photographs">
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/port-allen-01.jpg" data-caption="By the fence">
+          <img src="city-of-port-allen/thumbs/port-allen-01.jpg" width="600" height="316" loading="lazy" decoding="async" alt="At night, two people stand beside a lighted reindeer and a keyboard in front of a metal fence, with a Port Allen sign across the road.">
+        </button>
+        <figcaption class="caption">
+          <span class="meta"><span class="num">01</span><span class="label">By the fence</span></span>
+          <a class="dl" href="city-of-port-allen/full/port-allen-01.jpg" download="port-allen-01.jpg">Download</a>
+        </figcaption>
+      </figure>
+
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/port-allen-02.jpg" data-caption="Tree and flags">
+          <img src="city-of-port-allen/thumbs/port-allen-02.jpg" width="600" height="316" loading="lazy" decoding="async" alt="A tall Christmas tree in a paved lot at dusk, flags on poles behind it and Season's Greetings banners along a covered walkway.">
+        </button>
+        <figcaption class="caption">
+          <span class="meta"><span class="num">02</span><span class="label">Tree and flags</span></span>
+          <a class="dl" href="city-of-port-allen/full/port-allen-02.jpg" download="port-allen-02.jpg">Download</a>
+        </figcaption>
+      </figure>
+
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/port-allen-03.jpg" data-caption="The stage">
+          <img src="city-of-port-allen/thumbs/port-allen-03.jpg" width="600" height="316" loading="lazy" decoding="async" alt="Musicians on an outdoor stage at night, with a lighted reindeer and a sign spelling MERRY in colored lights.">
+        </button>
+        <figcaption class="caption">
+          <span class="meta"><span class="num">03</span><span class="label">The stage</span></span>
+          <a class="dl" href="city-of-port-allen/full/port-allen-03.jpg" download="port-allen-03.jpg">Download</a>
+        </figcaption>
+      </figure>
+
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/port-allen-04.jpg" data-caption="Live set">
+          <img src="city-of-port-allen/thumbs/port-allen-04.jpg" width="600" height="316" loading="lazy" decoding="async" alt="A band performing on the outdoor stage at night, a singer at the microphone and the lighted MERRY sign in front.">
+        </button>
+        <figcaption class="caption">
+          <span class="meta"><span class="num">04</span><span class="label">Live set</span></span>
+          <a class="dl" href="city-of-port-allen/full/port-allen-04.jpg" download="port-allen-04.jpg">Download</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <footer>Lance Woolie</footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="Photograph">
+    <div class="lb-top">
+      <p id="lb-count">01 / 04</p>
+      <div class="lb-top-actions">
+        <a id="lb-dl" class="dl" href="city-of-port-allen/full/port-allen-01.jpg" download="port-allen-01.jpg">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download
+        </a>
+        <button type="button" class="lb-close">Close</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-next" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p id="lb-caption" class="lb-caption"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById("lightbox");
+      var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+      if (!dialog || !shots.length) return;
+
+      var img = document.getElementById("lb-img");
+      var caption = document.getElementById("lb-caption");
+      var count = document.getElementById("lb-count");
+      var download = document.getElementById("lb-dl");
+      var stage = dialog.querySelector(".lb-stage");
+      var index = 0;
+      var token = 0;
+      var lastFocus = null;
+      var touchX = null;
+      var touchY = null;
+
+      function pad(n) {
+        return (n < 10 ? "0" : "") + n;
+      }
+
+      function fileName(url) {
+        var clean = url.split("?")[0];
+        return clean.slice(clean.lastIndexOf("/") + 1);
+      }
+
+      function show(next) {
+        index = (next + shots.length) % shots.length;
+        var shot = shots[index];
+        var full = shot.getAttribute("data-full");
+        var thumb = shot.querySelector("img");
+        var myToken = ++token;
+
+        img.alt = thumb.getAttribute("alt") || "";
+        img.src = thumb.currentSrc || thumb.src;
+        caption.textContent = shot.getAttribute("data-caption") || "";
+        count.textContent = pad(index + 1) + "  /  " + pad(shots.length);
+        download.href = full;
+        download.setAttribute("download", fileName(full));
+
+        var pre = new Image();
+        pre.onload = function () {
+          if (myToken !== token) return;
+          img.src = full;
+        };
+        pre.src = full;
+      }
+
+      function openAt(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add("lb-open");
+      }
+
+      function close() {
+        if (dialog.open) dialog.close();
+      }
+
+      shots.forEach(function (shot, i) {
+        shot.addEventListener("click", function () { openAt(i); });
+      });
+
+      dialog.querySelector(".lb-close").addEventListener("click", close);
+      dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
+      dialog.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+
+      stage.addEventListener("click", function (event) {
+        if (event.target === stage) close();
+      });
+
+      dialog.addEventListener("close", function () {
+        document.body.classList.remove("lb-open");
+        token += 1;
+        img.removeAttribute("src");
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (!dialog.open) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          show(index + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(index - 1);
+        }
+      });
+
+      dialog.addEventListener("touchstart", function (event) {
+        if (event.touches.length !== 1) return;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+      }, { passive: true });
+
+      dialog.addEventListener("touchend", function (event) {
+        if (touchX === null) return;
+        var touch = event.changedTouches[0];
+        var dx = touch.clientX - touchX;
+        var dy = touch.clientY - touchY;
+        touchX = null;
+        touchY = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+        show(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }());
+  </script>
+</body>
+</html>
