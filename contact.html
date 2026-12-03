@@ -131,6 +131,20 @@
     }
     .success-message { color: #00ffcc; }
     .error-message { color: #ff6666; }
+
+    /* Bot honeypot: off-screen text field, still in the form */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -158,6 +172,7 @@
         <!-- 🔒 CHAINED - LOCKED NEWSLETTER -->
         <div class="sexy-card mb-5">
           <form id="newsletter-form" class="row g-3 justify-content-center">
+            <input type="text" name="website" id="newsletter-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="col-md-7">
               <input type="email" class="form-control" id="signup-email" placeholder="somebody@example.com" required>
             </div>
@@ -191,6 +206,7 @@
         <!-- 🔒 CHAINED - LOCKED CONTACT FORM -->
         <div class="sexy-card">
           <form id="contact-form">
+            <input type="text" name="website" id="contact-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="mb-4">
               <label for="name" class="form-label">Your Name</label>
               <input type="text" class="form-control" id="name" placeholder="What's your name?" required>
@@ -314,6 +330,14 @@
       if (newsletterForm) {
         newsletterForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const newsletterHp = document.getElementById('newsletter-website');
+          if (newsletterHp && newsletterHp.value.trim() !== '') {
+            newsletterSuccess.textContent = "Subscribe successful! Thank you!";
+            newsletterSuccess.style.display = 'block';
+            newsletterForm.reset();
+            setTimeout(() => newsletterSuccess.style.display = 'none', 7000);
+            return;
+          }
           const email = document.getElementById('signup-email').value.trim();
           if (!email) return;
           try {
@@ -343,6 +367,15 @@
           e.preventDefault();
           contactSuccess.style.display = 'none';
           contactError.style.display = 'none';
+
+          const contactHp = document.getElementById('contact-website');
+          if (contactHp && contactHp.value.trim() !== '') {
+            contactSuccess.textContent = "Your message has been sent to the Captain!";
+            contactSuccess.style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => contactSuccess.style.display = 'none', 6000);
+            return;
+          }
 
           const name = document.getElementById('name').value.trim();
           const email = document.getElementById('email').value.trim();
