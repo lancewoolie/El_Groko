@@ -135,6 +135,19 @@
       height: 1px;
       width: 1px;
     }
+    /* Bot honeypot: off-screen text field, still in the form */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -164,6 +177,7 @@
    
           <form id="newsletter-form" class="row g-3 justify-content-center mt-4">
             <input type="text" id="campo_extra" name="campo_extra" class="campo-extra" autocomplete="off" tabindex="-1">
+            <input type="text" name="website" id="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="col-md-6"><input type="text" class="form-control" id="first-name" placeholder="First Name" required></div>
             <div class="col-md-6"><input type="text" class="form-control" id="last-name" placeholder="Last Name" required></div>
             <div class="col-md-8"><input type="email" class="form-control" id="signup-email" placeholder="your@bayou.com" required></div>
@@ -204,6 +218,11 @@
     const go = form.querySelector('button[type=submit]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (document.getElementById('website').value.trim() !== '') {
+        form.reset();
+        ok.style.display = 'block';
+        return;
+      }
       if (document.getElementById('campo_extra').value.trim() !== '') return;
       const firstName = document.getElementById('first-name').value.trim();
       const lastName = document.getElementById('last-name').value.trim();
