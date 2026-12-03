@@ -590,9 +590,6 @@
     Fan project by Lance Woolie / Dastronauts. Not affiliated with or endorsed by SpaceX.
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>emailjs.init("CHqNrS_37-ZHjibQR");</script>
-  <script src="js/email-templates.js"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
     import { getFirestore, collection, addDoc, getCountFromServer, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
@@ -663,7 +660,7 @@
       if (trap && trap.value.trim()) {
         form.reset();
         msg.style.color = '#00ffcc';
-        msg.textContent = "You're on the alpha list. Watch your inbox.";
+        msg.textContent = "You're on the list";
         return;
       }
       const name = document.getElementById('name').value.trim();
@@ -694,16 +691,8 @@
           timestamp: serverTimestamp(),
           page: 'starbase.html'
         });
-        try {
-          await emailjs.send("service_n08jdhv", "template_ls2s5mp", {
-            name, email, source: 'starbase-alpha',
-            subject: "ACCESS GRANTED: Starbase, Louisiana v .1 🚀",
-            html: window.EmailDesigns.starbaseWelcome(name),
-            message: "Thanks for signing up for the Starbase, Louisiana v .1 alpha. Your spot is locked in, and it's completely free. Alpha testers get grandfathered rewards at beta. Your mission briefing will be sent to you ASAP."
-          });
-        } catch (mailErr) { console.error('Welcome email failed:', mailErr); }
         form.reset();
-        msg.textContent = "You're on the alpha list. Watch your inbox.";
+        msg.textContent = "You're on the list";
         if (capKnown) {
           const after = await readAlphaCount();
           if (after !== null) showCap(after, true);
