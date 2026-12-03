@@ -357,12 +357,22 @@
     .promise strong { color: var(--exhaust); }
 
     .signup {
+      position: relative;
       background: linear-gradient(180deg, rgba(22, 16, 16, 0.96), rgba(10, 8, 10, 0.96));
       border: 1px solid rgba(255, 110, 50, 0.38);
       border-top: 3px solid var(--ember);
       border-radius: 4px;
       padding: 28px 26px 24px;
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 60, 20, 0.06);
+    }
+    /* Honeypot: off-screen text field. Bots fill it; people never see it. */
+    .hp {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      width: 220px;
+      height: 40px;
+      overflow: hidden;
     }
     .signup label {
       color: var(--exhaust);
@@ -409,6 +419,31 @@
       border-color: var(--ember);
     }
     #msg { min-height: 28px; font-weight: 700; }
+    .spots {
+      font-family: Oswald, sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-size: 0.92rem;
+      margin: 0 0 14px;
+    }
+    .alpha-full {
+      border: 1px solid rgba(255, 110, 50, 0.45);
+      border-top: 3px solid var(--ember);
+      background: rgba(16, 10, 10, 0.92);
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .alpha-full h3 {
+      font-family: Anton, Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--steel);
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    .alpha-full p { color: #d9d2cb; margin: 0; }
 
     #support p { color: #d9d2cb; }
     footer {
@@ -488,7 +523,16 @@
         <div class="promise"><strong>Support is optional.</strong> Tips pay for building time, and we'll show where the money goes.</div>
       </div>
       <div class="col-lg-7">
+        <p id="spots" class="spots" hidden></p>
+        <div id="alpha-full" class="alpha-full" hidden>
+          <h3>Alpha is full</h3>
+          <p>All 100 spots are taken. Check back if a spot opens.</p>
+        </div>
 <form class="signup" id="alpha-form" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
           <div class="mb-3">
             <label for="name">Name or handle</label>
             <input class="form-control" id="name" maxlength="80" required>
@@ -551,7 +595,7 @@
   <script src="js/email-templates.js"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { getFirestore, collection, addDoc, getCountFromServer, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
     const app = initializeApp({
       apiKey: "AIzaSyAJQMdogiDwB0oLf2I_Jp-6NSLTDcXvVcQ",
       authDomain: "lance-woolie-webfarm.firebaseapp.com",
@@ -573,8 +617,55 @@
     const form = document.getElementById('alpha-form');
     const msg = document.getElementById('msg');
     const go = document.getElementById('go');
+    const ALPHA_CAP = 100;
+    // True only after Firestore has returned a count once. Reads are currently
+    // denied by security rules, so this stays false and sign-up uses addDoc
+    // exactly as before. A client-side guess is not used as a cap.
+    let capKnown = false;
+
+    // Count of documents in starbaseAlpha. null means the store did not give
+    // a number (permission denied or any other failure).
+    async function readAlphaCount() {
+      try {
+        const snap = await getCountFromServer(collection(db, 'starbaseAlpha'));
+        const count = snap.data().count;
+        if (typeof count !== 'number' || !Number.isFinite(count)) return null;
+        capKnown = true;
+        return count;
+      } catch (err) {
+        console.error('Alpha count unavailable:', err);
+        return null;
+      }
+    }
+
+    function showCap(count, keepForm) {
+      const left = Math.max(0, ALPHA_CAP - count);
+      const spots = document.getElementById('spots');
+      const full = document.getElementById('alpha-full');
+      spots.hidden = false;
+      spots.textContent = left + ' of ' + ALPHA_CAP + ' spots left';
+      if (count >= ALPHA_CAP && !keepForm) {
+        full.hidden = false;
+        form.hidden = true;
+        go.disabled = true;
+        return true;
+      }
+      return false;
+    }
+
+    readAlphaCount().then((count) => {
+      if (count !== null) showCap(count, false);
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const trap = document.getElementById('website');
+      if (trap && trap.value.trim()) {
+        form.reset();
+        msg.style.color = '#00ffcc';
+        msg.textContent = "You're on the alpha list. Watch your inbox.";
+        return;
+      }
       const name = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -582,6 +673,17 @@
       }
       go.disabled = true; msg.style.color = '#00ffcc'; msg.textContent = 'Signing you up...';
       try {
+        const count = await readAlphaCount();
+        if (count !== null && showCap(count, false)) {
+          msg.textContent = '';
+          return;
+        }
+        if (count === null && capKnown) {
+          msg.style.color = '#ff00aa';
+          msg.textContent = 'That didn\'t go through. Try again in a minute.';
+          go.disabled = false;
+          return;
+        }
         await addDoc(collection(db, 'starbaseAlpha'), {
           source: 'starbase-alpha',
           tier: 'alpha',
@@ -602,6 +704,10 @@
         } catch (mailErr) { console.error('Welcome email failed:', mailErr); }
         form.reset();
         msg.textContent = "You're on the alpha list. Watch your inbox.";
+        if (capKnown) {
+          const after = await readAlphaCount();
+          if (after !== null) showCap(after, true);
+        }
       } catch (err) {
         console.error(err);
         msg.style.color = '#ff00aa';
