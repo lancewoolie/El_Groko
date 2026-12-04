@@ -618,6 +618,10 @@
             <label for="email">Email</label>
             <input class="form-control" id="email" type="email" maxlength="120" required>
           </div>
+          <div class="mb-3">
+            <label for="location">Country of origin</label>
+            <input class="form-control" id="location" maxlength="80" placeholder="USA, Canada, Brazil...">
+          </div>
           <details class="opt">
             <summary>PC and a note, optional</summary>
             <div class="mb-3">
@@ -725,6 +729,7 @@
         source: 'starbase-alpha',
         tier: 'alpha',
         name, email,
+        location: document.getElementById('location').value.trim().slice(0, 80),
         pc: document.getElementById('pc').value,
         modes: [],
         note: document.getElementById('why').value.trim(),
