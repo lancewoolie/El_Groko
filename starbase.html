@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARSH TO MARS | Alpha</title>
-  <meta name="description" content="Making life multiplanetary. Take part in humanity's expansion into the solar system.">
-  <meta property="og:title" content="MARSH TO MARS | Making life multiplanetary">
-  <meta property="og:description" content="Take part in humanity's expansion into the solar system. An open-world flight and space sim. Claim your spot. 100 pilots.">
+  <title>MARSH TO MARS | Limited spots. Launch with us.</title>
+  <meta name="description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lancewoolie.com/starbase.html">
+  <meta property="og:title" content="MARSH TO MARS | Limited spots. Launch with us.">
+  <meta property="og:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
   <meta property="og:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MARSH TO MARS | Limited spots. Launch with us.">
+  <meta name="twitter:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta name="twitter:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
+  <meta name="twitter:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
   <meta name="theme-color" content="#070b14">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
@@ -199,7 +209,7 @@
     .track li:first-child { color: var(--marsh); }
     .track li:first-child::before { background: var(--marsh); box-shadow: 0 0 8px var(--marsh); }
     .mode-grid, .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .loop-grid { grid-template-columns: repeat(3, 1fr); }
+    .loop-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     @media (max-width: 900px) { .mode-grid, .loop-grid { grid-template-columns: 1fr; } }
     .hud {
       position: relative;
@@ -316,6 +326,104 @@
       #stars { display: none; }
       .hero-poster { transform: none !important; }
     }
+
+    .loops h2, .mc h2, .enlist h2, .closer h2 { letter-spacing: 0.06em; }
+    .flight { padding-top: 8px; padding-bottom: 8px; }
+    .flight-line {
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: rgba(12, 20, 34, 0.46);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--steel);
+      letter-spacing: 0.01em;
+    }
+    .feature-card .badge { margin-right: 8px; vertical-align: 1px; }
+    .feat { padding: 32px 26px 26px; min-height: 100%; }
+    .feat .hud-ico { width: 64px; height: 64px; flex-basis: 64px; stroke-width: 1.05; }
+    .feat h3 { font-size: clamp(1.55rem, 2vw, 1.9rem); line-height: 0.95; }
+    .feat-idx {
+      margin-left: auto;
+      font-family: Rajdhani, sans-serif;
+      letter-spacing: 0.18em;
+      color: var(--steel-dim);
+      font-size: 0.85rem;
+    }
+    .readout {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      list-style: none; margin: 18px 0 0; padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .readout li, .readout span {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 0.72rem; color: var(--accent);
+      border: 1px solid var(--line); padding: 5px 8px;
+    }
+    .mc { max-width: 1120px; }
+    .mc-panel { padding: 42px 36px 36px; }
+    .mc-panel .hud-ico { width: 78px; height: 78px; display: block; margin: 8px 0 18px; stroke-width: 1.05; }
+    .mc-panel h2 { font-size: clamp(2.4rem, 5vw, 4.1rem); max-width: 14ch; margin: 0 0 16px; line-height: 0.92; }
+    .mc-panel p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 38rem; }
+    .enlist h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); max-width: 12ch; }
+    .slot-bezel {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px;
+      margin: 0 0 18px; padding: 16px 18px 14px;
+      border: 1px solid var(--line);
+      background: rgba(8, 14, 24, 0.55);
+      box-shadow: inset 0 0 40px rgba(120, 170, 220, 0.05);
+    }
+    .slot-num {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      font-size: 4.6rem; line-height: 0.8; letter-spacing: 0.04em;
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(143, 208, 255, 0.35);
+    }
+    .slot-label {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--steel); font-size: 0.95rem; padding-bottom: 6px;
+    }
+    .spots { flex: 1 0 100%; margin: 4px 0 0; font-size: 1rem; }
+    .signup::before, .signup::after {
+      content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+      border: 1px solid rgba(143, 208, 255, 0.85);
+    }
+    .signup::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+    .signup::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+    .closer {
+      max-width: none;
+      text-align: center;
+      padding: 120px 24px 132px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(143, 208, 255, 0.08), transparent 55%),
+        var(--space);
+      border-top: 1px solid var(--line);
+    }
+    .closer h2 {
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      max-width: 12ch;
+      margin: 0 auto 18px;
+      line-height: 0.9;
+    }
+    .closer-line {
+      max-width: 28rem;
+      margin: 0 auto 8px;
+      color: #c5d0dc;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .closer-support {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 28px;
+    }
+    .closer-btn { padding: 16px 36px; font-size: 1.15rem; }
+    @media (max-width: 600px) {
+      .feat { padding: 24px 18px 20px; }
+      .mc-panel { padding: 28px 18px 22px; }
+      .slot-num { font-size: 3.6rem; }
+      .closer { padding: 88px 18px 96px; }
+    }
   </style>
 </head>
 <body>
@@ -391,43 +499,65 @@
       </div>
       <p>Fly it anywhere. Hover the launch tower and grab the shot nobody else has.</p>
       <p>Photo missions, video, and photos saved to your PC. No watermark. It's yours.</p>
+      <p><span class="badge">Live</span> Full drone simulator. Great for Part 107 training.</p>
     </article>
+  </section>
+
+  <section class="flight" id="flight">
+    <p class="kicker">Flight simulation <span class="badge later">Coming</span></p>
+    <p class="flight-line">Fly helicopters, planes, gliders, airboats, birds, and Starships.</p>
   </section>
 
   <section class="loops" id="loops">
     <p class="kicker">Core loops <span class="badge later">Coming</span></p>
-    <h2>A day on the marsh.</h2>
+    <h2>The day starts in the cypress.</h2>
     <div class="loop-grid">
-      <article class="hud">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24"/><path d="M14 7 h4 M15 25 h2"/></svg>
-          <h3>The phone</h3>
-        </div>
-        <p>Your phone sends you on the run. You take it and cross the marsh.</p>
-      </article>
-      <article class="hud">
+      <article class="hud feat">
         <div class="hud-head">
           <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20 h18 l4-6 H10 z"/><circle cx="11" cy="22" r="2"/><circle cx="22" cy="22" r="2"/><path d="M8 14 V10 h6"/></svg>
-          <h3>Drive, ride, glide</h3>
+          <h3>Ride the bayou</h3>
+          <span class="feat-idx">01</span>
         </div>
         <p>Skim a jet ski through the cypress at dawn, a rocket on the pad behind you.</p>
-        <p>Cybertruck, hovercraft, boats, a golf cart, a paraglider, and the jump track.</p>
+        <ul class="readout">
+          <li>Cybertruck</li>
+          <li>Jet ski</li>
+          <li>Hovercraft</li>
+          <li>Boats</li>
+          <li>Golf cart</li>
+          <li>Paraglider</li>
+          <li>Jump track</li>
+        </ul>
       </article>
-      <article class="hud">
+      <article class="hud feat">
         <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14 h16 v10 H8 z"/><path d="M12 14 V10 h8 v4 M12 19 h8"/></svg>
-          <h3>Creator start kit</h3>
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24"/><path d="M14 7 h4 M15 25 h2"/></svg>
+          <h3>Your phone, your run</h3>
+          <span class="feat-idx">02</span>
         </div>
-        <p>Paraglider, drone, medkit, phone, water, and snacks.</p>
-        <p>You step onto the marsh already carrying a way out.</p>
+        <p>Your phone sends you on the run. You cross the marsh with the kit already on you.</p>
+        <ul class="readout">
+          <li>Paraglider</li>
+          <li>Drone</li>
+          <li>Medkit</li>
+          <li>Phone</li>
+          <li>Water</li>
+          <li>Snacks</li>
+        </ul>
       </article>
-      <article class="hud">
+      <article class="hud feat">
         <div class="hud-head">
           <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26 V12 M12 16 l4-8 4 8"/><path d="M8 26 h16 M11 26 l-2 3 M21 26 l2 3"/></svg>
           <h3>Launch and catch</h3>
+          <span class="feat-idx">03</span>
         </div>
         <p>Call the fuel load. Call go for launch. Feel the marsh shake.</p>
         <p>Watch the tower catch the booster.</p>
+        <ul class="readout">
+          <li>Fuel load</li>
+          <li>Go</li>
+          <li>Catch</li>
+        </ul>
       </article>
     </div>
     <div class="live">
@@ -440,27 +570,34 @@
   </section>
 
   <section class="mc" id="mission">
-    <p class="kicker">Mission Control <span class="badge later">Coming</span></p>
-    <h2>From the glass.</h2>
-    <article class="hud">
-      <div class="hud-head">
-        <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28 V12 h16 v16"/><path d="M12 12 V6 h8 v6"/><path d="M4 16 h6 M22 16 h6 M16 6 V2"/><rect x="12" y="18" width="8" height="5"/></svg>
-        <h3>The tower</h3>
+    <article class="hud mc-panel">
+      <p class="kicker">Mission Control <span class="badge later">Coming</span></p>
+      <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28 V12 h16 v16"/><path d="M12 12 V6 h8 v6"/><path d="M4 16 h6 M22 16 h6 M16 6 V2"/><rect x="12" y="18" width="8" height="5"/></svg>
+      <h2>The glass. The call. The catch.</h2>
+      <p>You have the room. Call the fuel load. Give the go for launch.</p>
+      <p>The marsh shakes. You watch the tower catch the booster.</p>
+      <div class="readout">
+        <span>Fuel load</span>
+        <span>Go for launch</span>
+        <span>Tower catch</span>
       </div>
-      <p>You have the room. Call the fuel load and give the go.</p>
-      <p>Then watch the tower catch the booster.</p>
     </article>
   </section>
 
-  <section id="signup">
+  <section id="signup" class="enlist">
     <div class="row g-5">
       <div class="col-lg-5">
-        <h2>Your spot</h2>
+        <p class="kicker">Alpha roster</p>
+        <h2>Claim your spot. 100 pilots.</h2>
         <p class="lede">Take part in humanity's expansion into the solar system.</p>
         <div class="promise"><strong>You fly it free.</strong> No paywall on the alpha.</div>
       </div>
       <div class="col-lg-7">
-        <p id="spots" class="spots" hidden></p>
+        <div class="slot-bezel">
+          <span class="slot-num">100</span>
+          <span class="slot-label">Pilots</span>
+          <p id="spots" class="spots" hidden></p>
+        </div>
         <div id="alpha-full" class="alpha-full" hidden>
           <h3>Alpha is full</h3>
           <p>All 100 spots are taken. Check back if a spot opens.</p>
@@ -507,6 +644,14 @@
     <p id="tip-soon">Your donation fuels development.</p>
     <!-- No donate control. tip-link stays hidden until a real payment URL exists. -->
     <a id="tip-link" href="#" target="_blank" rel="noopener" class="btn btn-neon btn-gold" style="display:none;">SUPPORT THE BUILD</a>
+  </section>
+
+  <section class="closer">
+    <p class="kicker">On board</p>
+    <h2>Limited spots available. Launch with us.</h2>
+    <p class="closer-line">Take part in humanity's expansion into the solar system.</p>
+    <p class="closer-support">100 pilots.</p>
+    <a href="#signup" class="btn btn-neon closer-btn">Launch with us</a>
   </section>
 
   <footer>
