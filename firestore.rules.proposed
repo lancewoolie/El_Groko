@@ -28,8 +28,9 @@
 // in starbaseAlpha (see the report). The console write bypasses rules.
 //
 // Document ids used by the capped batch are the decimal spot number
-// ("38", "39", ...). Fields match the addDoc shape, including optional
-// location (a string of at most 80 characters; empty when the field is blank).
+// ("38", "39", ...). Fields match the addDoc shape. xHandle is an optional
+// string of letters, digits, and underscores, at most 15 characters (empty
+// when blank). discord is always a bool. location is not written.
 // The fallback addDoc path still uses automatic ids.
 
 rules_version = '2';
@@ -49,7 +50,7 @@ service cloud.firestore {
 
     function isAlphaSignup() {
       return request.resource.data.keys().hasOnly([
-          'source', 'tier', 'name', 'email', 'location', 'pc', 'modes', 'note', 'timestamp', 'page'
+          'source', 'tier', 'name', 'email', 'xHandle', 'discord', 'pc', 'modes', 'note', 'timestamp', 'page'
         ])
         && request.resource.data.source == 'starbase-alpha'
         && request.resource.data.tier == 'alpha'
@@ -60,8 +61,9 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() > 0
         && request.resource.data.email.size() <= 120
-        && request.resource.data.location is string
-        && request.resource.data.location.size() <= 80
+        && request.resource.data.xHandle is string
+        && request.resource.data.xHandle.matches('^[A-Za-z0-9_]{0,15}$')
+        && request.resource.data.discord is bool
         && request.resource.data.pc is string
         && request.resource.data.pc.size() <= 120
         && request.resource.data.note is string
