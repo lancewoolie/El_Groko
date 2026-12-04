@@ -315,6 +315,21 @@
     .opt summary:hover, .opt[open] summary { color: var(--accent); }
     .opt[open] summary { margin-bottom: 12px; }
     #msg { min-height: 28px; font-weight: 500; }
+    .signed { text-align: center; padding: 36px 4px 16px; }
+    .signed-title {
+      margin: 0;
+      font-family: Rajdhani, sans-serif;
+      font-weight: 700;
+      color: #FFD400;
+      text-transform: uppercase;
+      font-size: clamp(1.65rem, 6.2vw, 3.25rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+    .signup.is-signed .mb-3,
+    .signup.is-signed .opt,
+    .signup.is-signed #go,
+    .signup.is-signed #msg { display: none; }
     .spots { color: var(--accent); font-size: 0.9rem; margin: 0 0 14px; }
     .alpha-full { border: 1px solid var(--line); background: rgba(8, 14, 24, 0.7); padding: 28px 22px; text-align: center; }
     .alpha-full h3 { font-size: 1.8rem; margin: 0 0 8px; }
@@ -672,6 +687,9 @@
           </details>
           <button type="submit" class="btn btn-neon w-100 mt-2" id="go">Claim your spot</button>
           <div id="msg" class="mt-3 text-center"></div>
+          <div id="signed" class="signed" hidden>
+            <p class="signed-title">You're on the list!</p>
+          </div>
         </form>
       </div>
     </div>
@@ -795,6 +813,12 @@
       }
     }
 
+    function showSigned() {
+      form.classList.add('is-signed');
+      document.getElementById('signed').hidden = false;
+      go.disabled = true;
+    }
+
     function showCap(count, keepForm) {
       const left = Math.max(0, ALPHA_CAP - count);
       const spots = document.getElementById('spots');
@@ -826,9 +850,7 @@
       e.preventDefault();
       const trap = document.getElementById('website');
       if (trap && trap.value.trim()) {
-        form.reset();
-        msg.style.color = '#00ffcc';
-        msg.textContent = "You're on the list";
+        showSigned();
         return;
       }
       const name = document.getElementById('name').value.trim();
@@ -876,10 +898,10 @@
             }
           }
         }
-        form.reset();
-        msg.textContent = "You're on the list";
+        showSigned();
         const after = await readCounter();
         if (after !== null) showCap(after, true);
+        return;
       } catch (err) {
         console.error(err);
         msg.style.color = '#ff00aa';
