@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>City of Port Allen</title>
+  <meta name="description" content="Forty photographs from the City of Port Allen tree lighting, with full-size downloads.">
+  <!--
+    Client gallery. Originals live in city-of-port-allen/full/.
+    Rebuild the stored zip with: python3 tools/build_gallery.py --zip-only
+  -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --ink: #f3efe8;
+      --muted: #9a9488;
+      --gold: #c6b59a;
+      --line: rgba(243, 239, 232, 0.14);
+      --serif: "Palatino Linotype", Palatino, "Iowan Old Style", "Noto Serif Display", Georgia, serif;
+      --sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    figure { margin: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -12%, #171717 0%, transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      width: min(1560px, calc(100% - 7vw));
+      margin: 0 auto;
+      padding: clamp(2.75rem, 7vh, 5.5rem) 0 clamp(2.5rem, 6vh, 4rem);
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem 3rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0.4rem 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 6vw, 5.15rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+
+    .dek {
+      margin: 0.85rem 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .hint {
+      margin: 1rem 0 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hint-touch { display: none; }
+
+    .dl, .lb-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      border: 1px solid rgba(243, 239, 232, 0.28);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #121212;
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dl svg, .lb-close svg { display: block; flex: 0 0 auto; }
+
+    .dl:hover, .lb-close:hover,
+    .dl:focus-visible, .lb-close:focus-visible {
+      background: var(--ink);
+      color: #111;
+      border-color: var(--ink);
+    }
+
+    .dl-all { flex: 0 0 auto; padding-inline: 1.15rem; }
+    .dl-size { letter-spacing: 0.08em; color: var(--gold); }
+    .dl-all:hover .dl-size, .dl-all:focus-visible .dl-size { color: #111; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.35rem 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .frame { min-width: 0; }
+
+    .shot {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(243, 239, 232, 0.16);
+      background: #000;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.4s ease;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+      transform: scale(1);
+      filter: brightness(1);
+      transition: transform 0.7s ease, filter 0.7s ease;
+    }
+
+    .shot:hover,
+    .shot:focus-visible { border-color: rgba(243, 239, 232, 0.72); }
+
+    .shot:hover img,
+    .shot:focus-visible img {
+      transform: scale(1.035);
+      filter: brightness(1.07);
+    }
+
+    .shot:focus-visible,
+    .dl:focus-visible,
+    .lb-close:focus-visible,
+    .lb-nav:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .num {
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+    }
+
+    footer {
+      margin-top: clamp(3rem, 8vh, 5rem);
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    #lightbox {
+      padding: 0;
+      border: 0;
+      background: #070707;
+      color: var(--ink);
+    }
+
+    #lightbox[open] {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      padding:
+        calc(0.85rem + env(safe-area-inset-top))
+        calc(1rem + env(safe-area-inset-right))
+        calc(0.85rem + env(safe-area-inset-bottom))
+        calc(1rem + env(safe-area-inset-left));
+    }
+
+    #lightbox::backdrop { background: rgba(0, 0, 0, 0.88); }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 44px;
+    }
+
+    #lb-count {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+    }
+
+    .lb-top-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+
+    .lb-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0.75rem 4.25rem;
+      cursor: zoom-out;
+    }
+
+    #lb-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 9.5rem);
+      max-height: calc(100dvh - 9.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+      cursor: default;
+      background: #000;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(243, 239, 232, 0.28);
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(12, 12, 12, 0.72);
+      cursor: pointer;
+    }
+
+    .lb-nav svg { width: 22px; height: 22px; }
+    .lb-prev { left: 0.15rem; }
+    .lb-next { right: 0.15rem; }
+
+    .lb-nav:hover, .lb-nav:focus-visible {
+      background: var(--ink);
+      color: #111;
+      border-color: var(--ink);
+    }
+
+    .lb-caption {
+      margin: 0;
+      min-height: 1.5rem;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #e4ded4;
+    }
+
+    body.lb-open { overflow: hidden; }
+
+    @media (max-width: 980px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 1.25rem, 1560px); }
+      .title-row { flex-direction: column; align-items: flex-start; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.7rem; }
+      .dl, .lb-close { letter-spacing: 0.1em; padding-inline: 0.75rem; }
+      .lb-stage { padding: 0.5rem 0; }
+      .lb-nav { top: auto; bottom: 0.35rem; transform: none; }
+      .hint-keys { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hint-keys { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .shot:hover img, .shot:focus-visible img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Photography</p>
+          <h1>City of Port Allen</h1>
+          <p class="dek">Tree lighting</p>
+          <p class="hint">
+            <span class="hint-keys">Select a photograph. Arrow keys move through the set. Esc closes.</span>
+            <span class="hint-touch">Select a photograph. Swipe for the next frame.</span>
+          </p>
+        </div>
+        <a class="dl dl-all" href="city-of-port-allen/City_of_Port_Allen_Tree_Lighting.zip" download="City_of_Port_Allen_Tree_Lighting.zip">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download All
+          <span class="dl-size">37.3 MB</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="gallery" aria-label="City of Port Allen photographs">
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-01.jpg" data-caption="Photograph 01">
+          <img src="city-of-port-allen/thumbs/treelight-pa-01.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 01">
+        </button>
+        <figcaption class="caption">
+          <span class="num">01</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-01.jpg" download="treelight-pa-01.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-02.jpg" data-caption="Photograph 02">
+          <img src="city-of-port-allen/thumbs/treelight-pa-02.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 02">
+        </button>
+        <figcaption class="caption">
+          <span class="num">02</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-02.jpg" download="treelight-pa-02.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-03.jpg" data-caption="Photograph 03">
+          <img src="city-of-port-allen/thumbs/treelight-pa-03.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 03">
+        </button>
+        <figcaption class="caption">
+          <span class="num">03</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-03.jpg" download="treelight-pa-03.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-04.jpg" data-caption="Photograph 04">
+          <img src="city-of-port-allen/thumbs/treelight-pa-04.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 04">
+        </button>
+        <figcaption class="caption">
+          <span class="num">04</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-04.jpg" download="treelight-pa-04.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-05.jpg" data-caption="Photograph 05">
+          <img src="city-of-port-allen/thumbs/treelight-pa-05.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 05">
+        </button>
+        <figcaption class="caption">
+          <span class="num">05</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-05.jpg" download="treelight-pa-05.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-06.jpg" data-caption="Photograph 06">
+          <img src="city-of-port-allen/thumbs/treelight-pa-06.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 06">
+        </button>
+        <figcaption class="caption">
+          <span class="num">06</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-06.jpg" download="treelight-pa-06.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-07.jpg" data-caption="Photograph 07">
+          <img src="city-of-port-allen/thumbs/treelight-pa-07.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 07">
+        </button>
+        <figcaption class="caption">
+          <span class="num">07</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-07.jpg" download="treelight-pa-07.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-08.jpg" data-caption="Photograph 08">
+          <img src="city-of-port-allen/thumbs/treelight-pa-08.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 08">
+        </button>
+        <figcaption class="caption">
+          <span class="num">08</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-08.jpg" download="treelight-pa-08.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-09.jpg" data-caption="Photograph 09">
+          <img src="city-of-port-allen/thumbs/treelight-pa-09.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 09">
+        </button>
+        <figcaption class="caption">
+          <span class="num">09</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-09.jpg" download="treelight-pa-09.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-10.jpg" data-caption="Photograph 10">
+          <img src="city-of-port-allen/thumbs/treelight-pa-10.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 10">
+        </button>
+        <figcaption class="caption">
+          <span class="num">10</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-10.jpg" download="treelight-pa-10.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-11.jpg" data-caption="Photograph 11">
+          <img src="city-of-port-allen/thumbs/treelight-pa-11.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 11">
+        </button>
+        <figcaption class="caption">
+          <span class="num">11</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-11.jpg" download="treelight-pa-11.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-12.jpg" data-caption="Photograph 12">
+          <img src="city-of-port-allen/thumbs/treelight-pa-12.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 12">
+        </button>
+        <figcaption class="caption">
+          <span class="num">12</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-12.jpg" download="treelight-pa-12.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-13.jpg" data-caption="Photograph 13">
+          <img src="city-of-port-allen/thumbs/treelight-pa-13.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 13">
+        </button>
+        <figcaption class="caption">
+          <span class="num">13</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-13.jpg" download="treelight-pa-13.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-14.jpg" data-caption="Photograph 14">
+          <img src="city-of-port-allen/thumbs/treelight-pa-14.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 14">
+        </button>
+        <figcaption class="caption">
+          <span class="num">14</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-14.jpg" download="treelight-pa-14.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-15.jpg" data-caption="Photograph 15">
+          <img src="city-of-port-allen/thumbs/treelight-pa-15.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 15">
+        </button>
+        <figcaption class="caption">
+          <span class="num">15</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-15.jpg" download="treelight-pa-15.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-16.jpg" data-caption="Photograph 16">
+          <img src="city-of-port-allen/thumbs/treelight-pa-16.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 16">
+        </button>
+        <figcaption class="caption">
+          <span class="num">16</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-16.jpg" download="treelight-pa-16.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-17.jpg" data-caption="Photograph 17">
+          <img src="city-of-port-allen/thumbs/treelight-pa-17.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 17">
+        </button>
+        <figcaption class="caption">
+          <span class="num">17</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-17.jpg" download="treelight-pa-17.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-18.jpg" data-caption="Photograph 18">
+          <img src="city-of-port-allen/thumbs/treelight-pa-18.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 18">
+        </button>
+        <figcaption class="caption">
+          <span class="num">18</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-18.jpg" download="treelight-pa-18.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-19.jpg" data-caption="Photograph 19">
+          <img src="city-of-port-allen/thumbs/treelight-pa-19.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 19">
+        </button>
+        <figcaption class="caption">
+          <span class="num">19</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-19.jpg" download="treelight-pa-19.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-20.jpg" data-caption="Photograph 20">
+          <img src="city-of-port-allen/thumbs/treelight-pa-20.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 20">
+        </button>
+        <figcaption class="caption">
+          <span class="num">20</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-20.jpg" download="treelight-pa-20.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-21.jpg" data-caption="Photograph 21">
+          <img src="city-of-port-allen/thumbs/treelight-pa-21.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 21">
+        </button>
+        <figcaption class="caption">
+          <span class="num">21</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-21.jpg" download="treelight-pa-21.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-22.jpg" data-caption="Photograph 22">
+          <img src="city-of-port-allen/thumbs/treelight-pa-22.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 22">
+        </button>
+        <figcaption class="caption">
+          <span class="num">22</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-22.jpg" download="treelight-pa-22.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-23.jpg" data-caption="Photograph 23">
+          <img src="city-of-port-allen/thumbs/treelight-pa-23.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 23">
+        </button>
+        <figcaption class="caption">
+          <span class="num">23</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-23.jpg" download="treelight-pa-23.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-24.jpg" data-caption="Photograph 24">
+          <img src="city-of-port-allen/thumbs/treelight-pa-24.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 24">
+        </button>
+        <figcaption class="caption">
+          <span class="num">24</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-24.jpg" download="treelight-pa-24.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-25.jpg" data-caption="Photograph 25">
+          <img src="city-of-port-allen/thumbs/treelight-pa-25.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 25">
+        </button>
+        <figcaption class="caption">
+          <span class="num">25</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-25.jpg" download="treelight-pa-25.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-26.jpg" data-caption="Photograph 26">
+          <img src="city-of-port-allen/thumbs/treelight-pa-26.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 26">
+        </button>
+        <figcaption class="caption">
+          <span class="num">26</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-26.jpg" download="treelight-pa-26.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-27.jpg" data-caption="Photograph 27">
+          <img src="city-of-port-allen/thumbs/treelight-pa-27.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 27">
+        </button>
+        <figcaption class="caption">
+          <span class="num">27</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-27.jpg" download="treelight-pa-27.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-28.jpg" data-caption="Photograph 28">
+          <img src="city-of-port-allen/thumbs/treelight-pa-28.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 28">
+        </button>
+        <figcaption class="caption">
+          <span class="num">28</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-28.jpg" download="treelight-pa-28.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-29.jpg" data-caption="Photograph 29">
+          <img src="city-of-port-allen/thumbs/treelight-pa-29.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 29">
+        </button>
+        <figcaption class="caption">
+          <span class="num">29</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-29.jpg" download="treelight-pa-29.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-30.jpg" data-caption="Photograph 30">
+          <img src="city-of-port-allen/thumbs/treelight-pa-30.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 30">
+        </button>
+        <figcaption class="caption">
+          <span class="num">30</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-30.jpg" download="treelight-pa-30.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-31.jpg" data-caption="Photograph 31">
+          <img src="city-of-port-allen/thumbs/treelight-pa-31.jpg" width="2048" height="1535" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 31">
+        </button>
+        <figcaption class="caption">
+          <span class="num">31</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-31.jpg" download="treelight-pa-31.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-32.jpg" data-caption="Photograph 32">
+          <img src="city-of-port-allen/thumbs/treelight-pa-32.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 32">
+        </button>
+        <figcaption class="caption">
+          <span class="num">32</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-32.jpg" download="treelight-pa-32.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-33.jpg" data-caption="Photograph 33">
+          <img src="city-of-port-allen/thumbs/treelight-pa-33.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 33">
+        </button>
+        <figcaption class="caption">
+          <span class="num">33</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-33.jpg" download="treelight-pa-33.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-34.jpg" data-caption="Photograph 34">
+          <img src="city-of-port-allen/thumbs/treelight-pa-34.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 34">
+        </button>
+        <figcaption class="caption">
+          <span class="num">34</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-34.jpg" download="treelight-pa-34.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-35.jpg" data-caption="Photograph 35">
+          <img src="city-of-port-allen/thumbs/treelight-pa-35.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 35">
+        </button>
+        <figcaption class="caption">
+          <span class="num">35</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-35.jpg" download="treelight-pa-35.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-36.jpg" data-caption="Photograph 36">
+          <img src="city-of-port-allen/thumbs/treelight-pa-36.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 36">
+        </button>
+        <figcaption class="caption">
+          <span class="num">36</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-36.jpg" download="treelight-pa-36.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-37.jpg" data-caption="Photograph 37">
+          <img src="city-of-port-allen/thumbs/treelight-pa-37.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 37">
+        </button>
+        <figcaption class="caption">
+          <span class="num">37</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-37.jpg" download="treelight-pa-37.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-38.jpg" data-caption="Photograph 38">
+          <img src="city-of-port-allen/thumbs/treelight-pa-38.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 38">
+        </button>
+        <figcaption class="caption">
+          <span class="num">38</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-38.jpg" download="treelight-pa-38.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-39.jpg" data-caption="Photograph 39">
+          <img src="city-of-port-allen/thumbs/treelight-pa-39.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 39">
+        </button>
+        <figcaption class="caption">
+          <span class="num">39</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-39.jpg" download="treelight-pa-39.jpg">Download</a>
+        </figcaption>
+      </figure>
+      <figure class="frame">
+        <button type="button" class="shot" data-full="city-of-port-allen/full/treelight-pa-40.jpg" data-caption="Photograph 40">
+          <img src="city-of-port-allen/thumbs/treelight-pa-40.jpg" width="2048" height="1080" loading="lazy" decoding="async" alt="City of Port Allen tree lighting, photograph 40">
+        </button>
+        <figcaption class="caption">
+          <span class="num">40</span>
+          <a class="dl" href="city-of-port-allen/full/treelight-pa-40.jpg" download="treelight-pa-40.jpg">Download</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <footer>Lance Woolie</footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="Photograph">
+    <div class="lb-top">
+      <p id="lb-count">01 / 40</p>
+      <div class="lb-top-actions">
+        <a id="lb-dl" class="dl" href="city-of-port-allen/full/treelight-pa-01.jpg" download="treelight-pa-01.jpg">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download
+        </a>
+        <button type="button" class="lb-close">Close</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-next" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p id="lb-caption" class="lb-caption"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById("lightbox");
+      var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+      if (!dialog || !shots.length) return;
+
+      var img = document.getElementById("lb-img");
+      var caption = document.getElementById("lb-caption");
+      var count = document.getElementById("lb-count");
+      var download = document.getElementById("lb-dl");
+      var stage = dialog.querySelector(".lb-stage");
+      var index = 0;
+      var token = 0;
+      var lastFocus = null;
+      var touchX = null;
+      var touchY = null;
+
+      function pad(n) {
+        return (n < 10 ? "0" : "") + n;
+      }
+
+      function fileName(url) {
+        var clean = url.split("?")[0];
+        return clean.slice(clean.lastIndexOf("/") + 1);
+      }
+
+      function show(next) {
+        index = (next + shots.length) % shots.length;
+        var shot = shots[index];
+        var full = shot.getAttribute("data-full");
+        var thumb = shot.querySelector("img");
+        var myToken = ++token;
+
+        img.alt = thumb.getAttribute("alt") || "";
+        img.width = Number(thumb.getAttribute("width")) || 0;
+        img.height = Number(thumb.getAttribute("height")) || 0;
+        img.src = thumb.currentSrc || thumb.src;
+        caption.textContent = shot.getAttribute("data-caption") || "";
+        count.textContent = pad(index + 1) + "  /  " + pad(shots.length);
+        download.href = full;
+        download.setAttribute("download", fileName(full));
+
+        var pre = new Image();
+        pre.onload = function () {
+          if (myToken !== token) return;
+          img.src = full;
+        };
+        pre.src = full;
+
+        var neighbor = shots[(index + 1) % shots.length];
+        var ahead = new Image();
+        ahead.src = neighbor.getAttribute("data-full");
+      }
+
+      function openAt(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add("lb-open");
+      }
+
+      function close() {
+        if (dialog.open) dialog.close();
+      }
+
+      shots.forEach(function (shot, i) {
+        shot.addEventListener("click", function () { openAt(i); });
+      });
+
+      dialog.querySelector(".lb-close").addEventListener("click", close);
+      dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
+      dialog.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+
+      stage.addEventListener("click", function (event) {
+        if (event.target === stage) close();
+      });
+
+      dialog.addEventListener("close", function () {
+        document.body.classList.remove("lb-open");
+        token += 1;
+        img.removeAttribute("src");
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (!dialog.open) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          show(index + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(index - 1);
+        }
+      });
+
+      dialog.addEventListener("touchstart", function (event) {
+        if (event.touches.length !== 1) return;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+      }, { passive: true });
+
+      dialog.addEventListener("touchend", function (event) {
+        if (touchX === null) return;
+        var touch = event.changedTouches[0];
+        var dx = touch.clientX - touchX;
+        var dy = touch.clientY - touchY;
+        touchX = null;
+        touchY = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+        show(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }());
+  </script>
+</body>
+</html>
