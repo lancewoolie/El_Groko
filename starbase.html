@@ -287,6 +287,29 @@
       border-color: var(--accent); box-shadow: 0 0 0 1px rgba(143, 208, 255, 0.35);
     }
     .opt { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .signup label.check {
+      display: flex; align-items: center; gap: 10px;
+      margin: 2px 0 0; cursor: pointer;
+      text-transform: none; letter-spacing: 0.02em;
+      font-family: Inter, sans-serif; font-weight: 400; font-size: 1rem;
+      color: var(--steel);
+    }
+    .signup label.check input {
+      appearance: none; width: 16px; height: 16px; margin: 0; flex: 0 0 16px;
+      border: 1px solid var(--line); background: rgba(5, 10, 18, 0.72);
+    }
+    .signup label.check input:checked {
+      border-color: var(--accent);
+      background:
+        linear-gradient(var(--accent), var(--accent)) center / 8px 8px no-repeat,
+        rgba(5, 10, 18, 0.72);
+      box-shadow: 0 0 8px rgba(143, 208, 255, 0.4);
+    }
+    .signup label.check input:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    .field-err {
+      color: #ff8aa8; font-family: Inter, sans-serif; font-size: 0.85rem;
+      letter-spacing: 0; text-transform: none; margin: 6px 0 0;
+    }
     .opt summary { cursor: pointer; color: var(--steel-dim); font-size: 0.82rem; list-style: none; }
     .opt summary::-webkit-details-marker { display: none; }
     .opt summary:hover, .opt[open] summary { color: var(--accent); }
@@ -619,8 +642,15 @@
             <input class="form-control" id="email" type="email" maxlength="120" required>
           </div>
           <div class="mb-3">
-            <label for="location">Country of origin</label>
-            <input class="form-control" id="location" maxlength="80" placeholder="USA, Canada, Brazil...">
+            <label for="xhandle">X handle</label>
+            <input class="form-control" id="xhandle" maxlength="16" placeholder="@yourhandle" autocomplete="off" spellcheck="false">
+            <p id="xhandle-err" class="field-err" hidden></p>
+          </div>
+          <div class="mb-3">
+            <label class="check" for="discord">
+              <input type="checkbox" id="discord">
+              Do you use Discord?
+            </label>
           </div>
           <details class="opt">
             <summary>PC and a note, optional</summary>
@@ -724,12 +754,25 @@
     // and sign-up uses the plain addDoc below.
     const counterRef = doc(db, 'meta', 'starbaseAlphaCount');
 
+    function normalizeXHandle(raw) {
+      const trimmed = raw.trim();
+      return trimmed.charAt(0) === '@' ? trimmed.slice(1) : trimmed;
+    }
+
+    function xHandleError(raw) {
+      const handle = normalizeXHandle(raw);
+      if (!handle) return '';
+      if (/^[A-Za-z0-9_]{1,15}$/.test(handle)) return '';
+      return 'Use up to 15 letters, numbers, or underscores.';
+    }
+
     function signupPayload(name, email) {
       return {
         source: 'starbase-alpha',
         tier: 'alpha',
         name, email,
-        location: document.getElementById('location').value.trim().slice(0, 80),
+        xHandle: normalizeXHandle(document.getElementById('xhandle').value),
+        discord: document.getElementById('discord').checked,
         pc: document.getElementById('pc').value,
         modes: [],
         note: document.getElementById('why').value.trim(),
@@ -790,8 +833,18 @@
       }
       const name = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
+      const xInput = document.getElementById('xhandle');
+      const xErr = document.getElementById('xhandle-err');
+      const handleProblem = xHandleError(xInput.value);
+      xErr.hidden = !handleProblem;
+      xErr.textContent = handleProblem;
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         msg.style.color = '#ff00aa'; msg.textContent = 'Add your name and a real email.'; return;
+      }
+      if (handleProblem) {
+        msg.textContent = '';
+        xInput.focus();
+        return;
       }
       go.disabled = true; msg.style.color = '#00ffcc'; msg.textContent = 'Signing you up...';
       try {
