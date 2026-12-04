@@ -3,139 +3,613 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Starbase, Louisiana v .1 Alpha | Lance Woolie’s Moon Saloon</title>
-  <meta name="description" content="Sign up to alpha test Starbase, Louisiana v .1, a full-scale digital build of the Pecan Island site you can walk, drive, and fly a drone through, and roll back through time.">
-  <meta property="og:title" content="Starbase, Louisiana v .1: Alpha Testers Wanted">
-  <meta property="og:description" content="Walk it. Drive it. Fly it. Watch it get built, then roll it back to empty marsh.">
-  <meta property="og:image" content="https://lancewoolie.com/img/starbase/starbase-alpha-hero.jpg">
+  <title>MARSH TO MARS | Limited spots. Launch with us.</title>
+  <meta name="description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lancewoolie.com/starbase.html">
+  <meta property="og:title" content="MARSH TO MARS | Limited spots. Launch with us.">
+  <meta property="og:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta property="og:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MARSH TO MARS | Limited spots. Launch with us.">
+  <meta name="twitter:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta name="twitter:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
+  <meta name="twitter:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
+  <meta name="theme-color" content="#070b14">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="img/LanceWoolieHeadonly.png">
   <style>
-    body { background:#05070f; color:#eee; }
-    .hero {
-      min-height:92vh; display:flex; align-items:flex-end;
-      background:linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,0.25) 50%, #05070f 100%),
-        url('img/starbase/starbase-alpha-hero.jpg') center/cover no-repeat;
-      padding:0 5% 70px;
+    /* Only on-page hero path. See the SWAP HERO comment above the poster. */
+    :root {
+      --hero-image: url("img/starbase/marsh-to-mars-hero.jpg");
+      --space: #070b14;
+      --navy: #101826;
+      --steel: #d5dee8;
+      --steel-dim: #8e9bab;
+      --accent: #8fd0ff;
+      --marsh: #7d9a68;
+      --line: rgba(170, 205, 235, 0.28);
     }
-    .tag { display:inline-block; border:2px solid #00ffcc; color:#00ffcc; border-radius:50px; padding:6px 18px; font-weight:bold; letter-spacing:2px; font-size:.85rem; }
-    .hero h1 { font-size:clamp(2.4rem,7vw,5.2rem); font-weight:900; line-height:1.02; margin:18px 0 12px; text-shadow:0 0 40px rgba(0,0,0,.9); }
-    .hero h1 span { color:#00ffcc; text-shadow:0 0 30px #00ffcc; }
-    .hero p.lead { font-size:1.35rem; max-width:720px; text-shadow:0 0 14px #000; }
-    .btn-neon { background:transparent; color:#00ffcc; border:3px solid #00ffcc; border-radius:50px; padding:14px 46px; font-weight:bold; font-size:1.1rem; box-shadow:0 0 30px rgba(0,255,204,.45); }
-    .btn-neon:hover { background:#00ffcc; color:#05070f; }
-    .btn-gold { color:#ffd700; border-color:#ffd700; box-shadow:0 0 30px rgba(255,215,0,.35); }
-    .btn-gold:hover { background:#ffd700; color:#05070f; }
-    section { max-width:1150px; margin:0 auto; padding:70px 5%; }
-    h2 { color:#00ffcc; font-weight:800; text-shadow:0 0 22px rgba(0,255,204,.6); margin-bottom:22px; }
-    .modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
-    .mode { background:rgba(8,18,40,.92); border:3px solid #00ffcc55; border-radius:22px; padding:28px 22px; text-align:center; transition:.3s; }
-    .mode:hover { border-color:#ff00aa; transform:translateY(-8px); box-shadow:0 0 40px rgba(255,0,170,.35); }
-    .mode .ico { font-size:2.8rem; }
-    .mode h3 { font-size:1.35rem; margin:12px 0 6px; color:#fff; }
-    .mode p { color:#bbb; margin:0; }
-    .timeline { position:relative; background:rgba(8,18,40,.92); border:3px solid #ffd700; border-radius:22px; padding:34px 28px; }
-    .timeline input[type=range] { width:100%; accent-color:#ffd700; }
-    .layers { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
-    .layer { border:2px solid #ffd700; color:#ffd700; border-radius:40px; padding:6px 16px; font-size:.95rem; transition:.35s; }
-    .layer.off { opacity:.15; text-decoration:line-through; }
-    #era { color:#ffd700; font-weight:bold; font-size:1.3rem; }
-    .signup { background:rgba(8,18,40,.95); border:3px solid #00ffcc; border-radius:26px; padding:40px 32px; box-shadow:0 0 60px rgba(0,255,204,.3); }
-    .signup label { color:#00ffcc; font-weight:bold; margin-bottom:6px; }
-    .signup .form-control, .signup .form-select { background:#0a1226; border:2px solid #00ffcc66; color:#fff; border-radius:12px; padding:12px 14px; }
-    .signup .form-control:focus, .signup .form-select:focus { border-color:#00ffcc; box-shadow:0 0 18px rgba(0,255,204,.4); }
-    .signup .form-check-label { color:#ddd; font-weight:normal; }
-    .promise { border-left:4px solid #ff00aa; padding:6px 0 6px 20px; margin-bottom:18px; }
-    .promise strong { color:#ff00aa; }
-    #msg { min-height:28px; font-weight:bold; }
-    footer { text-align:center; color:#777; padding:40px 5% 60px; }
-    footer a { color:#00ffcc; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--space);
+      color: var(--steel);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-weight: 400;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    #stars {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; z-index: 4; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.14) 4px);
+      opacity: 0.18;
+    }
+    nav, header, section, .later-note, footer { position: relative; z-index: 1; }
+    ::selection { background: #1c4c72; color: #fff; }
 
-    h1, h2, .tag, .punch, .btn-neon, .mode h3 { font-family:'Anton','Oswald',Impact,sans-serif; letter-spacing:1px; }
-    .hero h1 { margin:14px 0 6px; line-height:.86; font-weight:400; }
-    .hero h1 .l1 { display:block; font-size:clamp(3.6rem,11vw,9.5rem); color:#fff; text-shadow:0 6px 0 #000, 0 0 50px rgba(0,0,0,.8); }
-    .hero h1 .l2 { display:block; font-size:clamp(3.6rem,11vw,9.5rem); background:linear-gradient(180deg,#fff 0%,#9ffcea 35%,#00ffcc 60%,#00a080 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 0 #000) drop-shadow(0 0 28px rgba(0,255,204,.55)); }
-    .punch { font-size:clamp(1.5rem,3.2vw,2.4rem); color:#fff; line-height:1.1; margin:18px 0 6px; text-shadow:0 4px 0 #000, 0 0 20px #000; }
-    .punch em { font-style:normal; color:#ffd700; }
-    .tag { background:rgba(0,0,0,.6); font-weight:400; font-size:1rem; letter-spacing:3px; }
-    .btn-neon { font-weight:400; font-size:1.35rem; letter-spacing:2px; }
-    h2 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:400; text-transform:uppercase; }
-    .ver { font-size:.28em; -webkit-text-fill-color:#ffd700; color:#ffd700; vertical-align:top; letter-spacing:2px; }
-    .big { font-size:clamp(1.2rem,2.2vw,1.6rem); color:#ddd; max-width:820px; }
-    .roles { margin-top:22px; color:#aaa; font-family:Oswald,sans-serif; font-size:1.15rem; letter-spacing:1px; }
-    .roles b { color:#00ffcc; font-weight:700; }
-    .duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; }
-    .mode.left { text-align:left; }
-    section { padding:56px 5%; }
-    .free { display:inline-block; background:#ffd700; color:#05070f; font-family:Anton,sans-serif; letter-spacing:1px; padding:8px 18px; border-radius:6px; margin-bottom:22px; font-size:1.05rem; }
-    .roles5 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; }
-    @media (max-width:800px){ .roles5 { grid-template-columns:repeat(2,1fr); } }
-    .roles5 div { background:rgba(8,18,40,.92); border:2px solid #00ffcc55; border-radius:12px; padding:10px 12px; text-align:center; white-space:nowrap; }
-    .roles5 b { display:block; color:#fff; font-family:Anton,sans-serif; font-weight:400; font-size:1.15rem; letter-spacing:1px; }
-    .roles5 span { color:#aaa; font-size:.95rem; }
-    .tech { margin-top:24px; color:#00ffcc; font-family:Oswald,sans-serif; font-weight:700; letter-spacing:2px; font-size:.95rem; }
-    .mp { margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px; background:rgba(255,0,170,.12); border:2px solid #ff00aa; border-radius:14px; padding:14px 18px; }
-    .mp b { font-family:Anton,sans-serif; font-weight:400; font-size:1.5rem; color:#ff00aa; letter-spacing:1px; }
-    .mp span { color:#ddd; font-size:1.05rem; }
-    .dev { margin-top:18px; color:#ddd; font-size:1.05rem; }
-    .dev b { color:#ffd700; }
-    .dev a { color:#00ffcc; }
-    .roles1 { margin-top:18px; font-family:Oswald,sans-serif; font-weight:700; letter-spacing:1px; color:#00ffcc; font-size:1.15rem; }
-    .pitch h2, .pitch p, .free, .mp, .roles1, .punch { white-space:nowrap; }
-    .pitch { overflow-x:hidden; }
-    @media (max-width:700px){ .pitch h2, .pitch p, .free, .mp, .roles1, .punch { white-space:normal; } }
-    .sbnav { position:fixed; top:14px; left:14px; z-index:1000; display:flex; gap:8px; background:rgba(5,7,15,.85); border:2px solid #00ffcc; border-radius:40px; padding:6px 10px; backdrop-filter:blur(10px); }
-    .sbnav a { display:flex; align-items:center; gap:6px; color:#00ffcc; text-decoration:none; font-family:Oswald,sans-serif; font-weight:700; letter-spacing:1px; font-size:.95rem; padding:4px 10px; border-radius:30px; }
-    .sbnav a:hover { background:#00ffcc; color:#05070f; }
-    .sbnav img { width:26px; height:26px; }
+    .sbnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: flex-end; gap: 4px;
+      padding: 10px 22px;
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    #signup, #support, #modes, #loops, #mission { scroll-margin-top: 72px; }
+    .sbnav a {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--steel); text-decoration: none;
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.16em; font-size: 0.85rem; text-transform: uppercase;
+      padding: 6px 12px; border: 1px solid transparent;
+    }
+    .sbnav a:hover { color: var(--space); background: var(--accent); border-color: var(--accent); }
+    .sbnav img { width: 22px; height: 22px; object-fit: contain; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 88px 16px 36px;
+      background: var(--space);
+    }
+    .hero-poster {
+      width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      margin: 18px auto 0;
+      background-image: var(--hero-image);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-color: transparent;
+      filter: none;
+      box-shadow: none;
+    }
+    .hero > * { position: relative; z-index: 2; }
+
+    /* MAIN LOGO: leave these rules as they are. */
+    .hero-mast { text-align: center; margin: 0 auto 18px; max-width: 960px; }
+    .hero h1 {
+      margin: 0;
+      line-height: 0.84;
+      font-weight: 400;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero h1 .to {
+      font-family: Oswald, sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.48em;
+      padding-left: 0.48em;
+      font-size: clamp(1rem, 2.6vw, 1.35rem);
+      background: linear-gradient(180deg, #ffffff 0%, #c5ced8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero h1 .mars {
+      font-family: Anton, Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      font-size: clamp(4.4rem, 18vw, 6.4rem);
+      background: linear-gradient(180deg, #fff8ef 0%, #ffd7a4 22%, #ff6a32 55%, #ff2e12 78%, #8e1a0c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(255, 60, 20, 0.35)) drop-shadow(0 3px 0 #140403);
+    }
+    .wing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(220px, 60%);
+      margin: 12px auto 0;
+    }
+    .wing::before, .wing::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #e7c98a, transparent);
+    }
+    .wing i {
+      width: 16px;
+      height: 8px;
+      background: linear-gradient(#f6e6c0, #b8893e);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    .hero-cta { text-align: center; margin: 28px auto 0; max-width: 720px; }
+    .tag, .kicker, .soon, .badge, .live strong, .opt summary, .signup label, .spots {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .tag {
+      display: inline-block; border: 1px solid var(--line); color: var(--accent);
+      background: rgba(7, 12, 22, 0.45); padding: 4px 12px; font-size: 0.78rem;
+    }
+    .punch {
+      font-family: Rajdhani, sans-serif; font-weight: 500;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem); letter-spacing: 0.08em;
+      color: var(--steel); margin: 16px 0 6px;
+    }
+    .punch em { font-style: normal; color: var(--accent); }
+    .btn-neon, .btn-gold {
+      background: rgba(8, 16, 28, 0.35); color: var(--steel);
+      border: 1px solid var(--line); border-radius: 0;
+      padding: 12px 28px; font-family: Rajdhani, sans-serif; font-weight: 600;
+      font-size: 1rem; letter-spacing: 0.2em; text-decoration: none;
+      display: inline-block; box-shadow: none;
+      transition: border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    .btn-neon:hover, .btn-neon:focus, .btn-gold:hover, .btn-gold:focus {
+      background: transparent; color: #fff; border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(143, 208, 255, 0.35);
+    }
+    a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+    section { max-width: 1120px; margin: 0 auto; padding: 88px 32px; }
+    h2, .hud h3, .alpha-full h3 {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel);
+    }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 22px; line-height: 1; }
+    .kicker { color: var(--accent); font-size: 0.8rem; margin: 0 0 10px; }
+    .kicker::before { content: "// "; }
+    .modes, .loops, .mc, .feature { padding-top: 36px; padding-bottom: 28px; }
+    .feature-card { max-width: 720px; }
+    .marsh-plate {
+      width: min(960px, 100%);
+      aspect-ratio: 16 / 9;
+      height: auto;
+      margin: 0 0 22px;
+      border: 1px solid rgba(125, 154, 104, 0.4);
+      background-image: var(--hero-image);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-color: transparent;
+      filter: none;
+    }
+    #drone .kicker { color: var(--marsh); }
+    .track li:first-child { color: var(--marsh); }
+    .track li:first-child::before { background: var(--marsh); box-shadow: 0 0 8px var(--marsh); }
+    .mode-grid, .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .loop-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .mode-grid, .loop-grid { grid-template-columns: 1fr; } }
+    .hud {
+      position: relative;
+      background: rgba(12, 20, 34, 0.46);
+      border: 1px solid var(--line);
+      padding: 22px 22px 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 0 40px rgba(120, 170, 220, 0.04);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .hud::before, .hud::after {
+      content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
+      border: 1px solid rgba(143, 208, 255, 0.85);
+    }
+    .hud::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
+    .hud::after { right: 7px; bottom: 7px; border-left: 0; border-top: 0; }
+    .hud:hover { border-color: rgba(143, 208, 255, 0.55); box-shadow: 0 0 24px rgba(80, 160, 220, 0.16); }
+    .hud.is-later { opacity: 0.72; }
+    .hud-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .hud-ico {
+      width: 32px; height: 32px; flex: 0 0 32px;
+      stroke: var(--accent); fill: none; stroke-width: 1.15;
+      stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px rgba(143, 208, 255, 0.45));
+    }
+    .is-later .hud-ico { stroke: var(--steel-dim); filter: none; }
+    .hud h3 { font-size: 1.25rem; margin: 0; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; color: var(--space);
+      background: var(--accent); padding: 1px 8px; margin-bottom: 4px;
+    }
+    .badge.later { background: transparent; color: var(--steel-dim); border: 1px solid var(--line); }
+    .hud p, .lede, .promise, .later-note, #support p, .dev { color: #c5d0dc; }
+    .hud p { margin: 0 0 8px; font-size: 1rem; }
+    .track {
+      list-style: none; display: flex; gap: 0; margin: 14px 0 0; padding: 0;
+      font-family: Rajdhani, sans-serif; letter-spacing: 0.14em;
+      text-transform: uppercase; font-size: 0.78rem;
+    }
+    .track li {
+      flex: 1; text-align: center; color: var(--steel-dim);
+      border-top: 1px solid var(--line); padding-top: 8px; position: relative;
+    }
+    .track li::before {
+      content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px;
+      margin-left: -2px; background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    }
+    .soon { color: var(--steel-dim); font-size: 0.78rem; margin: -8px 0 18px; }
+    .live {
+      margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+      padding: 14px 16px; border: 1px solid var(--line); background: rgba(8, 14, 24, 0.45);
+    }
+    .live strong { font-size: 0.85rem; color: var(--accent); }
+    .live span { font-family: Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--steel); font-size: 0.95rem; }
+    .later-note { max-width: 1120px; margin: 0 auto; padding: 0 32px 8px; font-size: 0.92rem; }
+    .dev a, footer a { color: var(--accent); }
+    .dev a:hover, footer a:hover { color: #fff; }
+    #signup h2 { color: var(--steel); }
+    .lede { font-size: 1.05rem; }
+    .promise { border-left: 1px solid var(--accent); padding: 2px 0 2px 14px; margin-bottom: 12px; }
+    .promise strong { color: var(--accent); font-weight: 500; }
+    .signup {
+      position: relative; background: rgba(10, 16, 28, 0.62);
+      border: 1px solid var(--line); border-radius: 0; padding: 28px 26px 22px;
+      backdrop-filter: blur(16px);
+    }
+    .hp { position: absolute; left: -10000px; top: 0; width: 220px; height: 40px; overflow: hidden; }
+    .signup label { color: var(--accent); font-size: 0.82rem; margin-bottom: 6px; }
+    .signup .form-control, .signup .form-select {
+      background-color: rgba(5, 10, 18, 0.72); border: 1px solid var(--line);
+      color: var(--steel); border-radius: 0; padding: 12px 14px;
+    }
+    .signup .form-control:focus, .signup .form-select:focus {
+      background-color: rgba(5, 10, 18, 0.9); color: #fff;
+      border-color: var(--accent); box-shadow: 0 0 0 1px rgba(143, 208, 255, 0.35);
+    }
+    .opt { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .opt summary { cursor: pointer; color: var(--steel-dim); font-size: 0.82rem; list-style: none; }
+    .opt summary::-webkit-details-marker { display: none; }
+    .opt summary:hover, .opt[open] summary { color: var(--accent); }
+    .opt[open] summary { margin-bottom: 12px; }
+    #msg { min-height: 28px; font-weight: 500; }
+    .spots { color: var(--accent); font-size: 0.9rem; margin: 0 0 14px; }
+    .alpha-full { border: 1px solid var(--line); background: rgba(8, 14, 24, 0.7); padding: 28px 22px; text-align: center; }
+    .alpha-full h3 { font-size: 1.8rem; margin: 0 0 8px; }
+    .alpha-full p { color: #c5d0dc; margin: 0; }
+    footer { text-align: center; color: var(--steel-dim); padding: 28px 22px 72px; font-size: 0.95rem; }
+    @media (min-width: 960px) {
+      .hero h1 { flex-direction: row; justify-content: center; align-items: baseline; gap: 0.7rem; }
+      .hero h1 .to { font-size: 1.15rem; }
+      .hero h1 .mars { font-size: 3.15rem; letter-spacing: 0.08em; }
+      .wing { margin-top: 10px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 88px 20px 48px; }
+      .hero-cta .btn-neon { width: 100%; }
+      section { padding: 64px 18px; }
+      .signup { padding: 20px 16px 16px; }
+      .track { font-size: 0.68rem; letter-spacing: 0.06em; }
+    }
+    .hero > .hero-poster {
+      position: relative;
+      z-index: 2;
+      inset: auto;
+      width: min(1280px, 100%);
+      height: auto;
+      max-width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      background-size: contain;
+      background-position: center;
+      filter: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #stars { display: none; }
+      .hero-poster { transform: none !important; }
+    }
+
+    .loops h2, .mc h2, .enlist h2, .closer h2 { letter-spacing: 0.06em; }
+    .flight { padding-top: 8px; padding-bottom: 8px; }
+    .flight-line {
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: rgba(12, 20, 34, 0.46);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--steel);
+      letter-spacing: 0.01em;
+    }
+    .feature-card .badge { margin-right: 8px; vertical-align: 1px; }
+    .feat { padding: 32px 26px 26px; min-height: 100%; }
+    .feat .hud-ico { width: 64px; height: 64px; flex-basis: 64px; stroke-width: 1.05; }
+    .feat h3 { font-size: clamp(1.55rem, 2vw, 1.9rem); line-height: 0.95; }
+    .feat-idx {
+      margin-left: auto;
+      font-family: Rajdhani, sans-serif;
+      letter-spacing: 0.18em;
+      color: var(--steel-dim);
+      font-size: 0.85rem;
+    }
+    .readout {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      list-style: none; margin: 18px 0 0; padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .readout li, .readout span {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 0.72rem; color: var(--accent);
+      border: 1px solid var(--line); padding: 5px 8px;
+    }
+    .mc { max-width: 1120px; }
+    .mc-panel { padding: 42px 36px 36px; }
+    .mc-panel .hud-ico { width: 78px; height: 78px; display: block; margin: 8px 0 18px; stroke-width: 1.05; }
+    .mc-panel h2 { font-size: clamp(2.4rem, 5vw, 4.1rem); max-width: 14ch; margin: 0 0 16px; line-height: 0.92; }
+    .mc-panel p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 38rem; }
+    .enlist h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); max-width: 12ch; }
+    .slot-bezel {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px;
+      margin: 0 0 18px; padding: 16px 18px 14px;
+      border: 1px solid var(--line);
+      background: rgba(8, 14, 24, 0.55);
+      box-shadow: inset 0 0 40px rgba(120, 170, 220, 0.05);
+    }
+    .slot-num {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      font-size: 4.6rem; line-height: 0.8; letter-spacing: 0.04em;
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(143, 208, 255, 0.35);
+    }
+    .slot-label {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--steel); font-size: 0.95rem; padding-bottom: 6px;
+    }
+    .spots { flex: 1 0 100%; margin: 4px 0 0; font-size: 1rem; }
+    .signup::before, .signup::after {
+      content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+      border: 1px solid rgba(143, 208, 255, 0.85);
+    }
+    .signup::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+    .signup::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+    .closer {
+      max-width: none;
+      text-align: center;
+      padding: 120px 24px 132px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(143, 208, 255, 0.08), transparent 55%),
+        var(--space);
+      border-top: 1px solid var(--line);
+    }
+    .closer h2 {
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      max-width: 12ch;
+      margin: 0 auto 18px;
+      line-height: 0.9;
+    }
+    .closer-line {
+      max-width: 28rem;
+      margin: 0 auto 8px;
+      color: #c5d0dc;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .closer-support {
+      font-family: Rajdhani, sans-serif; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 28px;
+    }
+    .closer-btn { padding: 16px 36px; font-size: 1.15rem; }
+    @media (max-width: 600px) {
+      .feat { padding: 24px 18px 20px; }
+      .mc-panel { padding: 28px 18px 22px; }
+      .slot-num { font-size: 3.6rem; }
+      .closer { padding: 88px 18px 96px; }
+    }
   </style>
 </head>
 <body>
   <nav class="sbnav">
-    <a href="index.html"><img src="/img/moonsaloon/saloon-doors-nav.png" alt="">Moon Saloon</a>
-    <a href="chimes.html"><img src="/img/moonsaloon/Tesla-Chime-nav.png" alt="">Chimes</a>
+    <a href="index.html"><img src="img/moonsaloon/saloon-doors-nav.png" alt="">Moon Saloon</a>
+    <a href="chimes.html"><img src="img/moonsaloon/Tesla-Chime-nav.png" alt="">Chimes</a>
   </nav>
 
-  <div class="hero">
-    <div>
-      <span class="tag">ALPHA ACCESS · NOW RECRUITING</span>
-      <h1><span class="l1">STARBASE,</span><span class="l2">LOUISIANA <small class="ver">v .1</small></span></h1>
-      <p class="punch">WALK IT. DRIVE IT. FLY IT. <em>TEMPORAL REWIND.</em></p>
-      <a href="#signup" class="btn btn-neon mt-3">CLAIM YOUR ALPHA SPOT</a>
+  <header class="hero">
+    <div class="hero-mast">
+      <h1><span class="to">MARSH TO</span><span class="mars">MARS</span></h1>
+      <div class="wing" aria-hidden="true"><i></i></div>
     </div>
-  </div>
+    <!--
+      SWAP HERO: the key art is painted from one CSS custom property, --hero-image,
+      in the <style> block above. That single path feeds both the sharp poster and
+      the blurred backdrop. To ship the corrected Starship render, overwrite
+      img/starbase/marsh-to-mars-hero.jpg (keep the filename) or change --hero-image
+      and the matching og:image meta. Do not add a second image source.
+    -->
+    <div class="hero-poster" role="img" aria-label="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars."></div>
+    <div class="hero-cta">
+      <span class="tag">Open world</span>
+      <p class="punch">Making life multiplanetary.</p>
+      <p class="punch">Take part in humanity's expansion into the solar system.</p>
+      <a href="#signup" class="btn btn-neon mt-3">Claim your spot. 100 pilots.</a>
+    </div>
+  </header>
 
-  <section class="pitch">
-    <div class="free">FREE ALPHA · GRANDFATHERED BETA REWARDS</div>
-    <h2>Real launches. <span style="color:#ffd700;">Real catches.</span> Full stack.</h2>
-    <p class="big">Stack it. Launch it. Catch it.</p>
-    <div class="roles5">
-      <div><b>🏗️ Construction</b></div>
-      <div><b>🛰️ Operations</b></div>
-      <div><b>🛡️ Security</b></div>
-      <div><b>🚛 Transport</b></div>
-      <div><b>🗼 Control Tower</b><span>Pick the fuel load. Get it wrong, it blows.</span></div>
-      <div><b>🎥 Creator</b></div>
+  <section class="modes" id="modes">
+    <p class="kicker">Two modes, one world</p>
+    <h2>Same marsh. Two ways in.</h2>
+    <div class="mode-grid">
+      <article class="hud">
+        <div class="hud-head">
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26 V10 h6 l3-4 h8 l3 4 h6 v16 z"/><circle cx="16" cy="17" r="4"/><path d="M11 26 h10"/></svg>
+          <div>
+            <span class="badge">Alpha V.1</span>
+            <h3>Creator mode</h3>
+          </div>
+        </div>
+        <p>Open world. The bayou, the pad, the whole map.</p>
+        <p>The only mode in the alpha. Anti-griefing built in. Your run stays yours.</p>
+      </article>
+      <article class="hud is-later">
+        <div class="hud-head">
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="14" width="16" height="12"/><path d="M12 14 v-3 a4 4 0 0 1 8 0 v3"/><circle cx="16" cy="20" r="1.4"/></svg>
+          <div>
+            <span class="badge later">Coming</span>
+            <h3>Story mode</h3>
+          </div>
+        </div>
+        <p>Boots on the ground at Starbase Louisiana. Then low Earth orbit, orbit, the Moon, and Mars.</p>
+        <ol class="track">
+          <li>Ground</li>
+          <li>LEO</li>
+          <li>Orbit</li>
+          <li>Moon</li>
+          <li>Mars</li>
+        </ol>
+      </article>
     </div>
-    <div class="mp"><b>👥 MULTIPLAYER</b><span>Squad up. Voice and text chat.</span></div>
-    <p class="dev">🛠️ <b>Developers:</b> help build it at <a href="mailto:honkytonk@mail.grokbot.com">honkytonk@mail.grokbot.com</a></p>
-    <p class="tech">UNREAL ENGINE 5.8.3 · REAL-WORLD MAP · TEMPORAL REWIND</p>
   </section>
 
-  <section id="signup">
+  <section class="feature" id="drone">
+    <p class="kicker">Fly the drone</p>
+    <h2>From the marsh to Mars.</h2>
+    <div class="marsh-plate" role="img" aria-label="Louisiana marsh at night, cypress and water under the launch towers."></div>
+    <article class="hud feature-card">
+      <div class="hud-head">
+        <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13 V7 M16 19 v6 M13 16 H7 M19 16 h6 M10 10 l-4-4 M22 10 l4-4 M10 22 l-4 4 M22 22 l4 4"/></svg>
+        <h3>Your drone</h3>
+      </div>
+      <p>Fly it anywhere. Hover the launch tower and grab the shot nobody else has.</p>
+      <p>Photo missions, video, and photos saved to your PC. No watermark. It's yours.</p>
+      <p><span class="badge">Live</span> Full drone simulator. Great for Part 107 training.</p>
+    </article>
+  </section>
+
+  <section class="flight" id="flight">
+    <p class="kicker">Flight simulation <span class="badge later">Coming</span></p>
+    <p class="flight-line">Fly helicopters, planes, gliders, airboats, birds, and Starships.</p>
+  </section>
+
+  <section class="loops" id="loops">
+    <p class="kicker">Core loops <span class="badge later">Coming</span></p>
+    <h2>The day starts in the cypress.</h2>
+    <div class="loop-grid">
+      <article class="hud feat">
+        <div class="hud-head">
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20 h18 l4-6 H10 z"/><circle cx="11" cy="22" r="2"/><circle cx="22" cy="22" r="2"/><path d="M8 14 V10 h6"/></svg>
+          <h3>Ride the bayou</h3>
+          <span class="feat-idx">01</span>
+        </div>
+        <p>Skim a jet ski through the cypress at dawn, a rocket on the pad behind you.</p>
+        <ul class="readout">
+          <li>Cybertruck</li>
+          <li>Jet ski</li>
+          <li>Hovercraft</li>
+          <li>Boats</li>
+          <li>Golf cart</li>
+          <li>Paraglider</li>
+          <li>Jump track</li>
+        </ul>
+      </article>
+      <article class="hud feat">
+        <div class="hud-head">
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24"/><path d="M14 7 h4 M15 25 h2"/></svg>
+          <h3>Your phone, your run</h3>
+          <span class="feat-idx">02</span>
+        </div>
+        <p>Your phone sends you on the run. You cross the marsh with the kit already on you.</p>
+        <ul class="readout">
+          <li>Paraglider</li>
+          <li>Drone</li>
+          <li>Medkit</li>
+          <li>Phone</li>
+          <li>Water</li>
+          <li>Snacks</li>
+        </ul>
+      </article>
+      <article class="hud feat">
+        <div class="hud-head">
+          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26 V12 M12 16 l4-8 4 8"/><path d="M8 26 h16 M11 26 l-2 3 M21 26 l2 3"/></svg>
+          <h3>Launch and catch</h3>
+          <span class="feat-idx">03</span>
+        </div>
+        <p>Call the fuel load. Call go for launch. Feel the marsh shake.</p>
+        <p>Watch the tower catch the booster.</p>
+        <ul class="readout">
+          <li>Fuel load</li>
+          <li>Go</li>
+          <li>Catch</li>
+        </ul>
+      </article>
+    </div>
+    <div class="live">
+      <strong>Live game</strong>
+      <span class="badge later">Planned</span>
+      <span>Grok-powered support, in the game</span>
+      <span>A new week, every week</span>
+      <span>New flights and new loops as you go</span>
+    </div>
+  </section>
+
+  <section class="mc" id="mission">
+    <article class="hud mc-panel">
+      <p class="kicker">Mission Control <span class="badge later">Coming</span></p>
+      <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28 V12 h16 v16"/><path d="M12 12 V6 h8 v6"/><path d="M4 16 h6 M22 16 h6 M16 6 V2"/><rect x="12" y="18" width="8" height="5"/></svg>
+      <h2>To the last percent.</h2>
+      <p>Run the tower at the top of the X building. Watch the live screens.</p>
+      <p>Balance the LOX and methane load to the last percent.</p>
+      <p>Get it wrong and it all goes boom.</p>
+      <p>Get it right, give the go for launch, and watch the tower catch the booster.</p>
+      <div class="readout">
+        <span>LOX</span>
+        <span>Methane</span>
+        <span>Go</span>
+        <span>Catch</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="signup" class="enlist">
     <div class="row g-5">
       <div class="col-lg-5">
-        <h2>Join the alpha</h2>
-        <p style="color:#ccc;font-size:1.1rem;">Alpha testers get in first. You'll break things, tell us what broke, and help decide what gets built next. Beta comes later.</p>
-        <div class="promise"><strong>100% free alpha.</strong> No paywall, ever.</div>
-        <div class="promise"><strong>Grandfathered.</strong> Alpha testers get locked-in rewards at beta.</div>
-        <div class="promise"><strong>Nothing for sale in-game.</strong> No ships, no land, no "pledge packs."</div>
-        <div class="promise"><strong>Support is optional.</strong> Tips pay for building time, and we'll show where the money goes.</div>
+        <p class="kicker">Alpha roster</p>
+        <h2>Claim your spot. 100 pilots.</h2>
+        <p class="lede">Take part in humanity's expansion into the solar system.</p>
+        <div class="promise"><strong>You fly it free.</strong> No paywall on the alpha.</div>
       </div>
       <div class="col-lg-7">
-        <form class="signup" id="alpha-form" novalidate>
+        <div class="slot-bezel">
+          <span class="slot-num">100</span>
+          <span class="slot-label">Pilots</span>
+          <p id="spots" class="spots" hidden></p>
+        </div>
+        <div id="alpha-full" class="alpha-full" hidden>
+          <h3>Alpha is full</h3>
+          <p>All 100 spots are taken. Check back if a spot opens.</p>
+        </div>
+<form class="signup" id="alpha-form" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
           <div class="mb-3">
             <label for="name">Name or handle</label>
             <input class="form-control" id="name" maxlength="80" required>
@@ -144,37 +618,25 @@
             <label for="email">Email</label>
             <input class="form-control" id="email" type="email" maxlength="120" required>
           </div>
-          <div class="mb-3">
-            <label for="pc">Your PC</label>
-            <select class="form-select" id="pc">
-              <option value="">Pick the closest one</option>
-              <option>Gaming PC with a recent graphics card</option>
-              <option>Older gaming PC</option>
-              <option>Laptop</option>
-              <option>Mac</option>
-              <option>Not sure</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label>What do you want to do?</label>
-            <div class="d-flex flex-wrap gap-3 mt-1">
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="walk" id="m1"><label class="form-check-label" for="m1">Walk / run</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="drive" id="m2"><label class="form-check-label" for="m2">Drive</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="drone" id="m3"><label class="form-check-label" for="m3">Fly a drone</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="time" id="m4"><label class="form-check-label" for="m4">Time slider</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="construction" id="r1"><label class="form-check-label" for="r1">Construction</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="operations" id="r2"><label class="form-check-label" for="r2">Operations</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="security" id="r3"><label class="form-check-label" for="r3">Security</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="transport" id="r4"><label class="form-check-label" for="r4">Transport</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="control-tower" id="r6"><label class="form-check-label" for="r6">Control Tower</label></div>
-              <div class="form-check"><input class="form-check-input" type="checkbox" value="creator" id="r5"><label class="form-check-label" for="r5">Creator cameras</label></div>
+          <details class="opt">
+            <summary>PC and a note, optional</summary>
+            <div class="mb-3">
+              <label for="pc">Your PC</label>
+              <select class="form-select" id="pc">
+                <option value="">Pick the closest one</option>
+                <option>Gaming PC with a recent graphics card</option>
+                <option>Older gaming PC</option>
+                <option>Laptop</option>
+                <option>Mac</option>
+                <option>Not sure</option>
+              </select>
             </div>
-          </div>
-          <div class="mb-3">
-            <label for="why">Anything you'd want to see? (optional)</label>
-            <textarea class="form-control" id="why" rows="2" maxlength="500"></textarea>
-          </div>
-          <button type="submit" class="btn btn-neon w-100 mt-2" id="go">SIGN ME UP FOR ALPHA</button>
+            <div class="mb-3">
+              <label for="why">Anything you'd want to see? (optional)</label>
+              <textarea class="form-control" id="why" rows="2" maxlength="500"></textarea>
+            </div>
+          </details>
+          <button type="submit" class="btn btn-neon w-100 mt-2" id="go">Claim your spot</button>
           <div id="msg" class="mt-3 text-center"></div>
         </form>
       </div>
@@ -182,10 +644,17 @@
   </section>
 
   <section id="support" class="text-center">
-    <h2>Help build it</h2>
-    <p style="color:#ccc;font-size:1.1rem;max-width:700px;margin:0 auto 26px;">Every bit of support goes straight into building time and tools. It doesn't buy anything in the game. It just gets the game built faster.</p>
+    <p id="tip-soon">Your donation fuels development.</p>
+    <!-- No donate control. tip-link stays hidden until a real payment URL exists. -->
     <a id="tip-link" href="#" target="_blank" rel="noopener" class="btn btn-neon btn-gold" style="display:none;">SUPPORT THE BUILD</a>
-    <p id="tip-soon" style="color:#ffd700;">The tip jar opens soon. Sign up above and you'll hear first.</p>
+  </section>
+
+  <section class="closer">
+    <p class="kicker">On board</p>
+    <h2>Limited spots available. Launch with us.</h2>
+    <p class="closer-line">Take part in humanity's expansion into the solar system.</p>
+    <p class="closer-support">100 pilots.</p>
+    <a href="#signup" class="btn btn-neon closer-btn">Launch with us</a>
   </section>
 
   <footer>
@@ -193,12 +662,37 @@
     Fan project by Lance Woolie / Dastronauts. Not affiliated with or endorsed by SpaceX.
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>emailjs.init("CHqNrS_37-ZHjibQR");</script>
-  <script src="js/email-templates.js"></script>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <script>
+    (function () {
+      var c = document.getElementById("stars");
+      if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var x = c.getContext("2d");
+      var stars = [];
+      function size() {
+        c.width = innerWidth; c.height = innerHeight;
+        stars = [];
+        for (var i = 0; i < 90; i++) stars.push({
+          x: Math.random() * c.width, y: Math.random() * c.height,
+          r: Math.random() * 1.1 + 0.15, v: Math.random() * 0.12 + 0.02,
+          a: Math.random() * 0.45 + 0.15
+        });
+      }
+      function tick() {
+        x.clearRect(0, 0, c.width, c.height);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i]; s.y -= s.v; if (s.y < 0) s.y = c.height;
+          x.fillStyle = "rgba(210,226,242," + s.a + ")";
+          x.fillRect(s.x, s.y, s.r, s.r);
+        }
+        requestAnimationFrame(tick);
+      }
+      size(); addEventListener("resize", size); tick();
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { getFirestore, collection, doc, addDoc, getDoc, writeBatch, increment, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
     const app = initializeApp({
       apiKey: "AIzaSyAJQMdogiDwB0oLf2I_Jp-6NSLTDcXvVcQ",
       authDomain: "lance-woolie-webfarm.firebaseapp.com",
@@ -220,8 +714,75 @@
     const form = document.getElementById('alpha-form');
     const msg = document.getElementById('msg');
     const go = document.getElementById('go');
+    const ALPHA_CAP = 100;
+    // Public counter. Readable only after firestore.rules.proposed is merged
+    // into the live rules and the doc is seeded. Until then this read fails
+    // and sign-up uses the plain addDoc below.
+    const counterRef = doc(db, 'meta', 'starbaseAlphaCount');
+
+    function signupPayload(name, email) {
+      return {
+        source: 'starbase-alpha',
+        tier: 'alpha',
+        name, email,
+        pc: document.getElementById('pc').value,
+        modes: [],
+        note: document.getElementById('why').value.trim(),
+        timestamp: serverTimestamp(),
+        page: 'starbase.html'
+      };
+    }
+
+    // null = counter missing or not readable. Never invent a number.
+    async function readCounter() {
+      try {
+        const snap = await getDoc(counterRef);
+        if (!snap.exists()) return null;
+        const count = snap.data().count;
+        if (typeof count !== 'number' || !Number.isInteger(count)) return null;
+        return count;
+      } catch (err) {
+        console.error('Alpha counter unavailable:', err);
+        return null;
+      }
+    }
+
+    function showCap(count, keepForm) {
+      const left = Math.max(0, ALPHA_CAP - count);
+      const spots = document.getElementById('spots');
+      const full = document.getElementById('alpha-full');
+      spots.hidden = false;
+      spots.textContent = left + ' of ' + ALPHA_CAP + ' spots left';
+      if (count >= ALPHA_CAP && !keepForm) {
+        full.hidden = false;
+        form.hidden = true;
+        go.disabled = true;
+        return true;
+      }
+      return false;
+    }
+
+    async function writeCapped(payload, count) {
+      const next = count + 1;
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'starbaseAlpha', String(next)), payload);
+      batch.update(counterRef, { count: increment(1) });
+      await batch.commit();
+    }
+
+    readCounter().then((count) => {
+      if (count !== null) showCap(count, false);
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const trap = document.getElementById('website');
+      if (trap && trap.value.trim()) {
+        form.reset();
+        msg.style.color = '#00ffcc';
+        msg.textContent = "You're on the list";
+        return;
+      }
       const name = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -229,26 +790,38 @@
       }
       go.disabled = true; msg.style.color = '#00ffcc'; msg.textContent = 'Signing you up...';
       try {
-        await addDoc(collection(db, 'starbaseAlpha'), {
-          source: 'starbase-alpha',
-          tier: 'alpha',
-          name, email,
-          pc: document.getElementById('pc').value,
-          modes: [...form.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value),
-          note: document.getElementById('why').value.trim(),
-          timestamp: serverTimestamp(),
-          page: 'starbase.html'
-        });
-        try {
-          await emailjs.send("service_n08jdhv", "template_ls2s5mp", {
-            name, email, source: 'starbase-alpha',
-            subject: "ACCESS GRANTED: Starbase, Louisiana v .1 🚀",
-            html: window.EmailDesigns.starbaseWelcome(name),
-            message: "Thanks for signing up for the Starbase, Louisiana v .1 alpha. Your spot is locked in, and it's completely free. Alpha testers get grandfathered rewards at beta. Your mission briefing will be sent to you ASAP."
-          });
-        } catch (mailErr) { console.error('Welcome email failed:', mailErr); }
+        const count = await readCounter();
+        if (count !== null && showCap(count, false)) {
+          msg.textContent = '';
+          return;
+        }
+        const payload = signupPayload(name, email);
+        if (count === null) {
+          await addDoc(collection(db, 'starbaseAlpha'), payload);
+        } else {
+          try {
+            await writeCapped(payload, count);
+          } catch (err) {
+            const again = await readCounter();
+            if (again !== null && again >= ALPHA_CAP) {
+              showCap(again, false);
+              msg.textContent = '';
+              return;
+            }
+            if (err && err.code === 'already-exists' && again !== null && again < ALPHA_CAP) {
+              await writeCapped(payload, again);
+            } else if (err && err.code === 'permission-denied') {
+              // Live rules are not enforcing the batch yet. Keep the signup.
+              await addDoc(collection(db, 'starbaseAlpha'), payload);
+            } else {
+              throw err;
+            }
+          }
+        }
         form.reset();
-        msg.textContent = "You're on the alpha list. Watch your inbox.";
+        msg.textContent = "You're on the list";
+        const after = await readCounter();
+        if (after !== null) showCap(after, true);
       } catch (err) {
         console.error(err);
         msg.style.color = '#ff00aa';
