@@ -70,26 +70,23 @@
     .sbnav img { width: 22px; height: 22px; object-fit: contain; }
 
     .hero {
-      position: relative; isolation: isolate; overflow: hidden;
-      min-height: 100svh; display: flex; flex-direction: column;
-      justify-content: flex-end; align-items: center;
-      padding: 96px 7vw 72px; background: var(--space);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 88px 16px 36px;
+      background: var(--space);
     }
     .hero-poster {
-      position: absolute; inset: -10% 0 auto; height: 120%; width: 100%;
-      max-width: none; aspect-ratio: auto; margin: 0;
+      width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      margin: 18px auto 0;
       background-image: var(--hero-image);
-      background-repeat: no-repeat; background-position: 14% 74%;
-      background-size: cover; background-color: #070b14;
-      z-index: 0; will-change: transform;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-color: transparent;
+      filter: none;
       box-shadow: none;
-    }
-    .hero::after {
-      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(7,11,20,0.55) 0%, rgba(7,11,20,0.08) 22%, rgba(7,11,20,0.2) 70%, rgba(7,11,20,0.82) 100%),
-        linear-gradient(100deg, rgba(70, 140, 64, 0.55) 0%, rgba(52, 110, 50, 0.32) 28%, rgba(30, 70, 36, 0.12) 52%, transparent 70%),
-        radial-gradient(ellipse at 12% 70%, rgba(120, 168, 72, 0.38), transparent 46%);
     }
     .hero > * { position: relative; z-index: 2; }
 
@@ -186,29 +183,17 @@
     .modes, .loops, .mc, .feature { padding-top: 36px; padding-bottom: 28px; }
     .feature-card { max-width: 720px; }
     .marsh-plate {
-      height: 240px;
+      width: min(960px, 100%);
+      aspect-ratio: 16 / 9;
+      height: auto;
       margin: 0 0 22px;
-      border: 1px solid rgba(125, 154, 104, 0.45);
+      border: 1px solid rgba(125, 154, 104, 0.4);
       background-image: var(--hero-image);
-      background-size: cover;
-      background-position: 4% 62%;
-      position: relative;
-      filter: saturate(1.25) brightness(0.98);
-    }
-    .marsh-plate::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(62, 128, 58, 0.62) 0%, rgba(48, 100, 46, 0.28) 38%, transparent 64%);
-      mix-blend-mode: color;
-      pointer-events: none;
-    }
-    .marsh-plate::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7,11,20,0.05), rgba(7,11,20,0.55));
-      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-color: transparent;
+      filter: none;
     }
     #drone .kicker { color: var(--marsh); }
     .track li:first-child { color: var(--marsh); }
@@ -316,12 +301,16 @@
       .track { font-size: 0.68rem; letter-spacing: 0.06em; }
     }
     .hero > .hero-poster {
-      position: absolute;
-      z-index: 0;
-      inset: -12% 0 auto;
-      width: 100%;
-      height: 124%;
-      max-width: none;
+      position: relative;
+      z-index: 2;
+      inset: auto;
+      width: min(1280px, 100%);
+      height: auto;
+      max-width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      background-size: contain;
+      background-position: center;
+      filter: none;
     }
     @media (prefers-reduced-motion: reduce) {
       #stars { display: none; }
@@ -541,10 +530,6 @@
         requestAnimationFrame(tick);
       }
       size(); addEventListener("resize", size); tick();
-      var poster = document.querySelector(".hero-poster");
-      if (poster) addEventListener("scroll", function () {
-        poster.style.transform = "translate3d(0," + (scrollY * 0.16) + "px,0)";
-      }, { passive: true });
     })();
   </script>
   <script type="module">
