@@ -3,12 +3,17 @@
 
 Reads every image in photography/city-of-port-allen/full/, writes a JPEG
 thumbnail no wider than 600px (quality 80) to thumbs/ using the same file
-stem, and packs those originals into port-allen-photos.zip.
+stem, and packs those originals, stored and not recompressed, into
+City_of_Port_Allen_Tree_Lighting.zip.
+
+The thumbnails shipped with the gallery are the supplied 600px files.
+Running this script rebuilds thumbs from full/. Pass --zip-only to refresh
+the archive without rewriting those files.
 
 Add a photograph later:
 
     1. Copy it into photography/city-of-port-allen/full/
-       with a web-safe name, for example port-allen-05.jpg.
+       with a web-safe name, for example treelight-pa-41.jpg.
     2. Run:  python3 tools/build_gallery.py
     3. Add a matching figure to photography/city-of-port-allen.html.
 
@@ -32,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ROOT / "photography" / "city-of-port-allen"
 DEFAULT_FULL = GALLERY / "full"
 DEFAULT_THUMBS = GALLERY / "thumbs"
-DEFAULT_ZIP = GALLERY / "port-allen-photos.zip"
+DEFAULT_ZIP = GALLERY / "City_of_Port_Allen_Tree_Lighting.zip"
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 THUMB_WIDTH = 600
@@ -114,7 +119,7 @@ def write_zip(images: list[Path], dest: Path) -> None:
             if stamp[0] < 1980:
                 stamp = (1980, 1, 1, 0, 0, 0)
             info = zipfile.ZipInfo(filename=src.name, date_time=stamp)
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o644 << 16
             info.file_size = src.stat().st_size
             with src.open("rb") as handle:
@@ -129,6 +134,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--zip", type=Path, dest="zip_path", default=DEFAULT_ZIP, help="Download All zip path")
     parser.add_argument("--width", type=int, default=THUMB_WIDTH, help="Maximum thumbnail width in pixels")
     parser.add_argument("--quality", type=int, default=JPEG_QUALITY, help="JPEG quality (1-95)")
+    parser.add_argument("--zip-only", action="store_true", help="Rebuild the stored zip and leave thumbnails untouched")
     args = parser.parse_args()
     if args.width < 1:
         parser.error("--width must be at least 1")
@@ -147,19 +153,21 @@ def main() -> None:
     if not images:
         raise SystemExit(f"No images in {full}")
 
-    stems: set[str] = set()
-    for src in images:
-        dest = args.thumbs / f"{src.stem}.jpg"
-        try:
-            size = write_thumbnail(src, dest, args.width, args.quality)
-        except Exception as exc:
-            raise SystemExit(f"Could not read {src.name}: {exc}") from exc
-        stems.add(src.stem)
-        print(f"thumb {dest.name}  {size[0]}x{size[1]}")
+    if not args.zip_only:
+        stems: set[str] = set()
+        for src in images:
+            dest = args.thumbs / f"{src.stem}.jpg"
+            try:
+                size = write_thumbnail(src, dest, args.width, args.quality)
+            except Exception as exc:
+                raise SystemExit(f"Could not read {src.name}: {exc}") from exc
+            stems.add(src.stem)
+            print(f"thumb {dest.name}  {size[0]}x{size[1]}")
+        remove_stale_thumbs(args.thumbs, stems)
 
-    remove_stale_thumbs(args.thumbs, stems)
     write_zip(images, args.zip_path)
-    print(f"zip {args.zip_path.name}  {len(images)} files")
+    zip_bytes = args.zip_path.stat().st_size
+    print(f"zip {args.zip_path.name}  {len(images)} files  {zip_bytes / 1_000_000:.1f} MB stored")
 
 
 if __name__ == "__main__":
