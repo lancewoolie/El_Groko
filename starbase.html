@@ -422,6 +422,7 @@
       font-family: Rajdhani, sans-serif; font-weight: 600;
       letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--steel); font-size: 0.95rem; padding-bottom: 6px;
+      white-space: nowrap;
     }
     .spots { flex: 1 0 100%; margin: 4px 0 0; font-size: 1rem; }
     .signup::before, .signup::after {
@@ -636,8 +637,8 @@
       </div>
       <div class="col-lg-7">
         <div class="slot-bezel">
-          <span class="slot-num">100</span>
-          <span class="slot-label">Pilots</span>
+          <span class="slot-num" id="slot-num">100</span>
+          <span class="slot-label" id="slot-label">Pilots</span>
           <p id="spots" class="spots" hidden></p>
         </div>
         <div id="alpha-full" class="alpha-full" hidden>
@@ -824,6 +825,10 @@
       const left = Math.max(0, ALPHA_CAP - count);
       const spots = document.getElementById('spots');
       const full = document.getElementById('alpha-full');
+      const slotNum = document.getElementById('slot-num');
+      const slotLabel = document.getElementById('slot-label');
+      if (slotNum) slotNum.textContent = String(left);
+      if (slotLabel) slotLabel.textContent = 'Spots left';
       spots.hidden = false;
       spots.textContent = left + ' of ' + ALPHA_CAP + ' spots left';
       if (count >= ALPHA_CAP && !keepForm) {
