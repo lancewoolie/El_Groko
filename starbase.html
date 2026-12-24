@@ -464,6 +464,21 @@
       .slot-num { font-size: 3.6rem; }
       .closer { padding: 88px 18px 96px; }
     }
+
+    /* Build gallery + development log (Dec 23, 2026 update) */
+    .shots, .devlog { padding-top: 36px; padding-bottom: 28px; }
+    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .shot-grid a { display: block; position: relative; border: 1px solid var(--line); background: rgba(8, 14, 24, 0.6); overflow: hidden; }
+    .shot-grid a:first-child { grid-column: span 2; grid-row: span 2; }
+    .shot-grid img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+    .shot-grid a:hover img { transform: scale(1.03); }
+    .shot-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; font-size: 0.85rem; color: #e6edf5; background: linear-gradient(transparent, rgba(4, 8, 14, 0.85)); }
+    .shot-grid figure { margin: 0; position: relative; }
+    .shot-note { color: var(--steel-dim); font-size: 0.85rem; margin: 12px 0 0; }
+    .dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .dev-grid .hud h3 { font-size: 1.1rem; }
+    @media (max-width: 900px) { .shot-grid, .dev-grid { grid-template-columns: 1fr 1fr; } .shot-grid a:first-child { grid-column: span 2; grid-row: span 1; } }
+    @media (max-width: 600px) { .shot-grid, .dev-grid { grid-template-columns: 1fr; } .shot-grid a:first-child { grid-column: span 1; } }
   </style>
 </head>
 <body>
@@ -606,6 +621,38 @@
       <span>Grok-powered support, in the game</span>
       <span>A new week, every week</span>
       <span>New flights and new loops as you go</span>
+    </div>
+  </section>
+
+  <section class="shots" id="screenshots">
+    <p class="kicker">In-game screenshots</p>
+    <h2>Straight from the build.</h2>
+    <div class="shot-grid">
+      <a href="img/starbase/shots/11-marsh-sunset-boat.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-11-marsh-sunset-boat.jpg" alt="The Need For Steed charter boat on open water at sunset" loading="lazy" decoding="async" width="800" height="450"><figcaption>Sunset on the water</figcaption></figure></a>
+      <a href="img/starbase/shots/01-dock-day.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-01-dock-day.jpg" alt="Fuel dock and dock house on the marsh, daytime" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, daytime</figcaption></figure></a>
+      <a href="img/starbase/shots/02-dock-golden-hour.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-02-dock-golden-hour.jpg" alt="Fuel dock at golden hour, storage tanks behind" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, golden hour</figcaption></figure></a>
+      <a href="img/starbase/shots/04-dock-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-04-dock-night.jpg" alt="Fuel dock and storage tanks at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock at night</figcaption></figure></a>
+      <a href="img/starbase/shots/05-dock-aerial.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-05-dock-aerial.jpg" alt="Aerial view of the fuel dock, tanks and marsh road" loading="lazy" decoding="async" width="800" height="450"><figcaption>The dock from above</figcaption></figure></a>
+      <a href="img/starbase/shots/03-dock-waterline.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-03-dock-waterline.jpg" alt="Fuel dock seen from the water" loading="lazy" decoding="async" width="800" height="450"><figcaption>Dock from the water</figcaption></figure></a>
+      <a href="img/starbase/shots/06-model-3-marsh-road.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-06-model-3-marsh-road.jpg" alt="Tesla Model 3 on a dirt road through the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model 3 on the marsh road</figcaption></figure></a>
+      <a href="img/starbase/shots/07-model-y-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-07-model-y-marsh.jpg" alt="Tesla Model Y parked beside the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model Y by the marsh</figcaption></figure></a>
+      <a href="img/starbase/shots/08-charter-boat-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-08-charter-boat-marsh.jpg" alt="Need For Steed charter boat in the marsh channel" loading="lazy" decoding="async" width="800" height="450"><figcaption>Need For Steed</figcaption></figure></a>
+      <a href="img/starbase/shots/09-tanker-tank-farm-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-09-tanker-tank-farm-night.jpg" alt="Louisiana Gas tanker at the tank farm at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Tanker at the tank farm</figcaption></figure></a>
+      <a href="img/starbase/shots/10-louisiana-gas-tanker.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-10-louisiana-gas-tanker.jpg" alt="Louisiana Gas tanker truck" loading="lazy" decoding="async" width="800" height="450"><figcaption>Louisiana Gas tanker</figcaption></figure></a>
+    </div>
+    <p class="shot-note">Captured in the Unreal Engine 5.9 build, December 22-23, 2026. Work in progress.</p>
+  </section>
+
+  <section class="devlog" id="development">
+    <p class="kicker">Development log</p>
+    <h2>What's in the build.</h2>
+    <div class="dev-grid">
+      <article class="hud"><h3>Unreal Engine 5.9</h3><p>The 2026 world is built and locked in Unreal Engine 5.9.</p></article>
+      <article class="hud"><h3>Pecan Island terrain</h3><p>Marsh terrain built from 1 m USGS LiDAR elevation data of Pecan Island, Louisiana.</p></article>
+      <article class="hud"><h3>The Wharf and Bay 2</h3><p>The Wharf bays, with a Super Heavy booster hanging vertical from the Bay 2 crane.</p></article>
+      <article class="hud"><h3>Vehicles</h3><p>Cybertruck with a camo finish, Teslas, the LNG semi and tanker, boats, and the Need For Steed charter boat.</p></article>
+      <article class="hud"><h3>Voiced locals</h3><p>Voice lines imported for the 24-character Cast26 town cast.</p></article>
+      <article class="hud"><h3>Squirrel Cam <span class="badge later">Planned</span></h3><p>A planned Hollywood camera angle that locks onto a squirrel as your vehicle passes.</p></article>
     </div>
   </section>
 
