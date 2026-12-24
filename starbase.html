@@ -479,6 +479,11 @@
     .dev-grid .hud h3 { font-size: 1.1rem; }
     @media (max-width: 900px) { .shot-grid, .dev-grid { grid-template-columns: 1fr 1fr; } .shot-grid a:first-child { grid-column: span 2; grid-row: span 1; } }
     @media (max-width: 600px) { .shot-grid, .dev-grid { grid-template-columns: 1fr; } .shot-grid a:first-child { grid-column: span 1; } }
+    /* Stop the Bootstrap g-5 row gutters from pushing past the viewport on phones */
+    @media (max-width: 600px) {
+      #signup > .row { margin-left: 0; margin-right: 0; }
+      #signup > .row > [class*="col-"] { padding-left: 0; padding-right: 0; }
+    }
   </style>
 </head>
 <body>
