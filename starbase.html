@@ -477,6 +477,10 @@
     .shot-note { color: var(--steel-dim); font-size: 0.85rem; margin: 12px 0 0; }
     .dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .dev-grid .hud h3 { font-size: 1.1rem; }
+    .world-copy { max-width: 760px; }
+    .world-copy p { font-size: 1.15rem; line-height: 1.6; color: var(--steel, #c9d4e0); margin: 0 0 16px; }
+    .world-copy .world-lead { font-size: 1.35rem; color: #e6edf5; }
+    @media (max-width: 600px) { .world-copy p { font-size: 1.05rem; } .world-copy .world-lead { font-size: 1.18rem; } }
     @media (max-width: 900px) { .shot-grid, .dev-grid { grid-template-columns: 1fr 1fr; } .shot-grid a:first-child { grid-column: span 2; grid-row: span 1; } }
     @media (max-width: 600px) { .shot-grid, .dev-grid { grid-template-columns: 1fr; } .shot-grid a:first-child { grid-column: span 1; } }
     /* Stop the Bootstrap g-5 row gutters from pushing past the viewport on phones */
@@ -565,7 +569,7 @@
 
   <section class="flight" id="flight">
     <p class="kicker">Flight simulation <span class="badge later">Coming</span></p>
-    <p class="flight-line">Fly helicopters, planes, gliders, airboats, birds, and Starships.</p>
+    <p class="flight-line">Take the controls, from the bayou to orbit.</p>
   </section>
 
   <section class="loops" id="loops">
@@ -578,16 +582,7 @@
           <h3>Ride the bayou</h3>
           <span class="feat-idx">01</span>
         </div>
-        <p>Skim a jet ski through the cypress at dawn, a rocket on the pad behind you.</p>
-        <ul class="readout">
-          <li>Cybertruck</li>
-          <li>Jet ski</li>
-          <li>Hovercraft</li>
-          <li>Boats</li>
-          <li>Golf cart</li>
-          <li>Paraglider</li>
-          <li>Jump track</li>
-        </ul>
+        <p>Head out across the bayou at dawn, a rocket on the pad behind you.</p>
       </article>
       <article class="hud feat">
         <div class="hud-head">
@@ -596,14 +591,6 @@
           <span class="feat-idx">02</span>
         </div>
         <p>Your phone sends you on the run. You cross the marsh with the kit already on you.</p>
-        <ul class="readout">
-          <li>Paraglider</li>
-          <li>Drone</li>
-          <li>Medkit</li>
-          <li>Phone</li>
-          <li>Water</li>
-          <li>Snacks</li>
-        </ul>
       </article>
       <article class="hud feat">
         <div class="hud-head">
@@ -634,11 +621,9 @@
     <h2>Straight from the build.</h2>
     <div class="shot-grid">
       <a href="img/starbase/shots/11-marsh-sunset-boat.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-11-marsh-sunset-boat.jpg" alt="The Need For Steed charter boat on open water at sunset" loading="lazy" decoding="async" width="800" height="450"><figcaption>Sunset on the water</figcaption></figure></a>
-      <a href="img/starbase/shots/01-dock-day.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-01-dock-day.jpg" alt="Fuel dock and dock house on the marsh, daytime" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, daytime</figcaption></figure></a>
       <a href="img/starbase/shots/02-dock-golden-hour.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-02-dock-golden-hour.jpg" alt="Fuel dock at golden hour, storage tanks behind" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, golden hour</figcaption></figure></a>
       <a href="img/starbase/shots/04-dock-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-04-dock-night.jpg" alt="Fuel dock and storage tanks at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock at night</figcaption></figure></a>
       <a href="img/starbase/shots/05-dock-aerial.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-05-dock-aerial.jpg" alt="Aerial view of the fuel dock, tanks and marsh road" loading="lazy" decoding="async" width="800" height="450"><figcaption>The dock from above</figcaption></figure></a>
-      <a href="img/starbase/shots/03-dock-waterline.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-03-dock-waterline.jpg" alt="Fuel dock seen from the water" loading="lazy" decoding="async" width="800" height="450"><figcaption>Dock from the water</figcaption></figure></a>
       <a href="img/starbase/shots/06-model-3-marsh-road.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-06-model-3-marsh-road.jpg" alt="Tesla Model 3 on a dirt road through the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model 3 on the marsh road</figcaption></figure></a>
       <a href="img/starbase/shots/07-model-y-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-07-model-y-marsh.jpg" alt="Tesla Model Y parked beside the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model Y by the marsh</figcaption></figure></a>
       <a href="img/starbase/shots/08-charter-boat-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-08-charter-boat-marsh.jpg" alt="Need For Steed charter boat in the marsh channel" loading="lazy" decoding="async" width="800" height="450"><figcaption>Need For Steed</figcaption></figure></a>
@@ -649,15 +634,12 @@
   </section>
 
   <section class="devlog" id="development">
-    <p class="kicker">Development log</p>
-    <h2>What's in the build.</h2>
-    <div class="dev-grid">
-      <article class="hud"><h3>Unreal Engine 5.9</h3><p>The 2026 world is built and locked in Unreal Engine 5.9.</p></article>
-      <article class="hud"><h3>Pecan Island terrain</h3><p>Marsh terrain built from 1 m USGS LiDAR elevation data of Pecan Island, Louisiana.</p></article>
-      <article class="hud"><h3>The Wharf and Bay 2</h3><p>The Wharf bays, with a Super Heavy booster hanging vertical from the Bay 2 crane.</p></article>
-      <article class="hud"><h3>Vehicles</h3><p>Cybertruck with a camo finish, Teslas, the LNG semi and tanker, boats, and the Need For Steed charter boat.</p></article>
-      <article class="hud"><h3>Voiced locals</h3><p>Voice lines imported for the 24-character Cast26 town cast.</p></article>
-      <article class="hud"><h3>Squirrel Cam <span class="badge later">Planned</span></h3><p>A planned Hollywood camera angle that locks onto a squirrel as your vehicle passes.</p></article>
+    <p class="kicker">The world</p>
+    <h2>Step into Pecan Island.</h2>
+    <div class="world-copy">
+      <p class="world-lead">You start in a living, open-world copy of Pecan Island, Louisiana, built 1:1 from real LiDAR terrain. The town, the marsh, the cypress, and the canals are laid out the way they sit on the real coast, and Starbase Louisiana is modeled from public filings and plans shared by X users.</p>
+      <p>The water is real water. Follow the canals past the docks and out onto open water, at golden hour or after dark, with the coastal weather moving around you.</p>
+      <p>Pick how you play it. Walk the ground around the site and see the build up close. Take the controls on drone and camera runs over the marsh. When the pad goes hot, step into Mission Control. Then push on from the bayou to orbit, the Moon, and Mars.</p>
     </div>
   </section>
 
