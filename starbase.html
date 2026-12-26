@@ -3,118 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARSH TO MARS | Limited spots. Launch with us.</title>
-  <meta name="description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <title>MARSH TO MARS | The island still fishes at dawn</title>
+  <meta name="description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road from Louisiana water to the Moon and Mars. Alpha sign-up.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lancewoolie.com/starbase.html">
-  <meta property="og:title" content="MARSH TO MARS | Limited spots. Launch with us.">
-  <meta property="og:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta property="og:title" content="MARSH TO MARS | The island still fishes at dawn">
+  <meta property="og:description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road from Louisiana water to the Moon and Mars.">
   <meta property="og:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MARSH TO MARS | Limited spots. Launch with us.">
-  <meta name="twitter:description" content="Take part in humanity's expansion into the solar system. Open-world flight and space sim. 100 alpha spots. Claim yours.">
+  <meta name="twitter:title" content="MARSH TO MARS | The island still fishes at dawn">
+  <meta name="twitter:description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road to the Moon and Mars.">
   <meta name="twitter:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
   <meta name="twitter:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#07060a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="img/starbase/marsh-to-mars-hero.jpg" fetchpriority="high">
   <link rel="icon" type="image/png" href="img/LanceWoolieHeadonly.png">
   <style>
-    /* Only on-page hero path. See the SWAP HERO comment above the poster. */
     :root {
-      --hero-image: url("img/starbase/marsh-to-mars-hero.jpg");
-      --space: #070b14;
-      --navy: #101826;
-      --steel: #d5dee8;
-      --steel-dim: #8e9bab;
-      --accent: #8fd0ff;
-      --marsh: #7d9a68;
-      --line: rgba(170, 205, 235, 0.28);
+      --void: #07060a;
+      --void-2: #100c0e;
+      --ink: #161014;
+      --steel: #efe6dc;
+      --steel-dim: #b7aaa0;
+      --ember: #ff3b14;
+      --ember-deep: #b4230c;
+      --exhaust: #ff8a2a;
+      --gold: #ffd27a;
+      --water: #1a4f86;
+      --water-glow: #7eb6e8;
+      --line: rgba(255, 122, 64, 0.38);
+      --line-cool: rgba(126, 182, 232, 0.28);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; color-scheme: dark; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     body {
       margin: 0;
-      background: var(--space);
+      background: var(--void);
       color: var(--steel);
-      font-family: Inter, "Segoe UI", sans-serif;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       font-weight: 400;
       line-height: 1.55;
       text-rendering: optimizeLegibility;
     }
-    #stars {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none;
+
+    img { max-width: 100%; height: auto; display: block; }
+    ::selection { background: var(--ember); color: #1a0906; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--exhaust);
+      outline-offset: 3px;
     }
-    body::after {
-      content: "";
-      position: fixed; inset: 0; z-index: 4; pointer-events: none;
-      background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.14) 4px);
-      opacity: 0.18;
+
+    .skip {
+      position: absolute; left: 12px; top: -48px; z-index: 40;
+      background: var(--ember); color: #1a0906; padding: 8px 12px;
+      font-family: Oswald, sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
     }
-    nav, header, section, .later-note, footer { position: relative; z-index: 1; }
-    ::selection { background: #1c4c72; color: #fff; }
+    .skip:focus { top: 12px; }
 
     .sbnav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-      display: flex; justify-content: flex-end; gap: 4px;
-      padding: 10px 22px;
-      background: rgba(7, 11, 20, 0.72);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 16px;
+      background: rgba(7, 6, 10, 0.78);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(16px);
     }
-    #signup, #support, #modes, #loops, #mission { scroll-margin-top: 72px; }
-    .sbnav a {
+    .sbnav-brand {
+      font-family: Anton, Impact, sans-serif;
+      letter-spacing: 0.08em;
+      color: var(--steel);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .sbnav-brand span { color: var(--ember); }
+    .sbnav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .sbnav a.nav-link {
       display: flex; align-items: center; gap: 8px;
       color: var(--steel); text-decoration: none;
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.16em; font-size: 0.85rem; text-transform: uppercase;
-      padding: 6px 12px; border: 1px solid transparent;
+      font-family: Oswald, sans-serif; font-weight: 500;
+      letter-spacing: 0.14em; font-size: 0.78rem; text-transform: uppercase;
+      padding: 6px 10px; border: 1px solid transparent;
     }
-    .sbnav a:hover { color: var(--space); background: var(--accent); border-color: var(--accent); }
+    .sbnav a.nav-link:hover { color: #1a0906; background: var(--exhaust); border-color: var(--exhaust); }
     .sbnav img { width: 22px; height: 22px; object-fit: contain; }
+    .sbnav a.nav-link.join {
+      color: #1a0906; background: #ffb15a; border-color: #ffb15a;
+    }
+    .sbnav a.nav-link.join:hover { color: #1a0906; background: #ffd27a; border-color: #ffd27a; }
+
+    #island, #spacetime, #life, #road, #signup, #support { scroll-margin-top: 72px; }
 
     .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: 88px 16px 36px;
-      background: var(--space);
+      background: var(--void);
+      padding-top: 58px;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
     }
-    .hero-poster {
-      width: min(1280px, 100%);
-      aspect-ratio: 16 / 9;
-      margin: 18px auto 0;
-      background-image: var(--hero-image);
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      background-color: transparent;
-      filter: none;
-      box-shadow: none;
+    .hero-art {
+      display: block;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      height: calc(100svh - 58px - 292px);
+      max-height: calc(100svh - 58px - 292px);
+      object-fit: cover;
+      object-position: center bottom;
     }
-    .hero > * { position: relative; z-index: 2; }
-
-    /* MAIN LOGO: leave these rules as they are. */
-    .hero-mast { text-align: center; margin: 0 auto 18px; max-width: 960px; }
+    .hero-shade { display: none; }
+    .hero-copy {
+      position: relative; z-index: 2;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 18px 0 22px;
+    }
+    .hero h1.visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .kicker, .tag, .year, .spots, .signup label, .opt summary, .dev-kicker {
+      font-family: Oswald, sans-serif; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .kicker { color: var(--exhaust); font-size: 0.82rem; margin: 0 0 12px; }
     .hero h1 {
       margin: 0;
       line-height: 0.84;
       font-weight: 400;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
     }
     .hero h1 .to {
       font-family: Oswald, sans-serif;
       font-weight: 500;
       letter-spacing: 0.48em;
-      padding-left: 0.48em;
+      padding-left: 0.12em;
       font-size: clamp(1rem, 2.6vw, 1.35rem);
       background: linear-gradient(180deg, #ffffff 0%, #c5ced8 100%);
       -webkit-background-clip: text;
@@ -125,7 +167,7 @@
       font-family: Anton, Impact, sans-serif;
       font-weight: 400;
       letter-spacing: 0.06em;
-      font-size: clamp(4.4rem, 18vw, 6.4rem);
+      font-size: clamp(4.2rem, 16vw, 7.4rem);
       background: linear-gradient(180deg, #fff8ef 0%, #ffd7a4 22%, #ff6a32 55%, #ff2e12 78%, #8e1a0c 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -133,543 +175,556 @@
       filter: drop-shadow(0 0 16px rgba(255, 60, 20, 0.35)) drop-shadow(0 3px 0 #140403);
     }
     .wing {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       width: min(220px, 60%);
-      margin: 12px auto 0;
+      margin: 12px 0 0;
     }
     .wing::before, .wing::after {
-      content: "";
-      height: 1px;
-      flex: 1;
+      content: ""; height: 1px; flex: 1;
       background: linear-gradient(90deg, transparent, #e7c98a, transparent);
     }
     .wing i {
-      width: 16px;
-      height: 8px;
+      width: 16px; height: 8px;
       background: linear-gradient(#f6e6c0, #b8893e);
       clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
     }
+    .hook {
+      margin: 8px 0 6px;
+      font-family: Oswald, sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      max-width: none;
+      color: #fff6ee;
+    }
+    .hero-sub {
+      margin: 0 0 14px;
+      max-width: 34rem;
+      color: #e4d8cc;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--ember);
+      color: #1a0906;
+      border: 1px solid var(--ember);
+      border-radius: 0;
+      padding: 14px 28px;
+      font-family: Oswald, sans-serif; font-weight: 700;
+      font-size: 1rem; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover, .btn:focus {
+      background: var(--exhaust); border-color: var(--exhaust); color: #1a0906;
+      box-shadow: 0 0 28px rgba(255, 90, 30, 0.35);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--steel); border-color: var(--line);
+    }
+    .btn-ghost:hover, .btn-ghost:focus {
+      background: transparent; color: #fff; border-color: var(--water-glow);
+      box-shadow: 0 0 22px rgba(126, 182, 232, 0.28);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .hero-cta { text-align: center; margin: 28px auto 0; max-width: 720px; }
-    .tag, .kicker, .soon, .badge, .live strong, .opt summary, .signup label, .spots {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.18em; text-transform: uppercase;
+    section { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 88px 0; }
+    h2 {
+      font-family: Anton, Impact, sans-serif; font-weight: 400;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: #fff6ee; font-size: clamp(2.2rem, 6vw, 4.2rem);
+      margin: 0 0 18px; line-height: 0.92;
     }
-    .tag {
-      display: inline-block; border: 1px solid var(--line); color: var(--accent);
-      background: rgba(7, 12, 22, 0.45); padding: 4px 12px; font-size: 0.78rem;
-    }
-    .punch {
-      font-family: Rajdhani, sans-serif; font-weight: 500;
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem); letter-spacing: 0.08em;
-      color: var(--steel); margin: 16px 0 6px;
-    }
-    .punch em { font-style: normal; color: var(--accent); }
-    .btn-neon, .btn-gold {
-      background: rgba(8, 16, 28, 0.35); color: var(--steel);
-      border: 1px solid var(--line); border-radius: 0;
-      padding: 12px 28px; font-family: Rajdhani, sans-serif; font-weight: 600;
-      font-size: 1rem; letter-spacing: 0.2em; text-decoration: none;
-      display: inline-block; box-shadow: none;
-      transition: border-color .2s ease, box-shadow .2s ease, color .2s ease;
-    }
-    .btn-neon:hover, .btn-neon:focus, .btn-gold:hover, .btn-gold:focus {
-      background: transparent; color: #fff; border-color: var(--accent);
-      box-shadow: 0 0 22px rgba(143, 208, 255, 0.35);
-    }
-    a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    .lede { font-size: clamp(1.08rem, 2vw, 1.28rem); color: #e8dcd0; max-width: 40rem; margin: 0 0 14px; }
+    .copy p { color: #d8cdc2; max-width: 40rem; margin: 0 0 12px; }
 
-    section { max-width: 1120px; margin: 0 auto; padding: 88px 32px; }
-    h2, .hud h3, .alpha-full h3 {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel);
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
     }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 22px; line-height: 1; }
-    .kicker { color: var(--accent); font-size: 0.8rem; margin: 0 0 10px; }
-    .kicker::before { content: "// "; }
-    .modes, .loops, .mc, .feature { padding-top: 36px; padding-bottom: 28px; }
-    .feature-card { max-width: 720px; }
-    .marsh-plate {
-      width: min(960px, 100%);
-      aspect-ratio: 16 / 9;
-      height: auto;
-      margin: 0 0 22px;
-      border: 1px solid rgba(125, 154, 104, 0.4);
-      background-image: var(--hero-image);
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      background-color: transparent;
-      filter: none;
+
+    .island-grid {
+      display: grid; gap: 28px;
+      grid-template-columns: 1fr;
     }
-    #drone .kicker { color: var(--marsh); }
-    .track li:first-child { color: var(--marsh); }
-    .track li:first-child::before { background: var(--marsh); box-shadow: 0 0 8px var(--marsh); }
-    .mode-grid, .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .loop-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 900px) { .mode-grid, .loop-grid { grid-template-columns: 1fr; } }
-    .hud {
-      position: relative;
-      background: rgba(12, 20, 34, 0.46);
+    .plate {
+      margin: 0; position: relative; overflow: hidden;
       border: 1px solid var(--line);
-      padding: 22px 22px 18px;
-      backdrop-filter: blur(14px);
-      box-shadow: inset 0 0 40px rgba(120, 170, 220, 0.04);
-      transition: border-color .2s ease, box-shadow .2s ease;
+      background: var(--ink);
     }
-    .hud::before, .hud::after {
-      content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
-      border: 1px solid rgba(143, 208, 255, 0.85);
+    .plate img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .plate figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 28px 14px 10px;
+      font-family: Oswald, sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 0.78rem; color: #fff;
+      background: linear-gradient(transparent, rgba(7,6,10,0.88));
     }
-    .hud::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
-    .hud::after { right: 7px; bottom: 7px; border-left: 0; border-top: 0; }
-    .hud:hover { border-color: rgba(143, 208, 255, 0.55); box-shadow: 0 0 24px rgba(80, 160, 220, 0.16); }
-    .hud.is-later { opacity: 0.72; }
-    .hud-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .hud-ico {
-      width: 32px; height: 32px; flex: 0 0 32px;
-      stroke: var(--accent); fill: none; stroke-width: 1.15;
-      stroke-linecap: round; stroke-linejoin: round;
-      filter: drop-shadow(0 0 5px rgba(143, 208, 255, 0.45));
+
+    .split-wrap { margin-top: 28px; }
+    .split {
+      position: relative;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      touch-action: none;
     }
-    .is-later .hud-ico { stroke: var(--steel-dim); filter: none; }
-    .hud h3 { font-size: 1.25rem; margin: 0; }
-    .badge {
-      display: inline-block; font-size: 0.72rem; color: var(--space);
-      background: var(--accent); padding: 1px 8px; margin-bottom: 4px;
+    .split img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      -webkit-user-drag: none;
+      user-select: none;
+      pointer-events: none;
     }
-    .badge.later { background: transparent; color: var(--steel-dim); border: 1px solid var(--line); }
-    .hud p, .lede, .promise, .later-note, #support p, .dev { color: #c5d0dc; }
-    .hud p { margin: 0 0 8px; font-size: 1rem; }
-    .track {
-      list-style: none; display: flex; gap: 0; margin: 14px 0 0; padding: 0;
-      font-family: Rajdhani, sans-serif; letter-spacing: 0.14em;
-      text-transform: uppercase; font-size: 0.78rem;
+    .split .before { clip-path: inset(0 50% 0 0); }
+    .split-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 2px; background: var(--exhaust);
+      box-shadow: 0 0 18px rgba(255, 138, 42, 0.7);
+      transform: translateX(-1px);
+      pointer-events: none;
     }
-    .track li {
-      flex: 1; text-align: center; color: var(--steel-dim);
-      border-top: 1px solid var(--line); padding-top: 8px; position: relative;
+    .split-handle::after {
+      content: "";
+      position: absolute; top: 50%; left: 50%;
+      width: 42px; height: 42px; margin: -21px 0 0 -21px;
+      border: 2px solid var(--exhaust); border-radius: 50%;
+      background: rgba(7,6,10,0.72);
     }
-    .track li::before {
-      content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px;
-      margin-left: -2px; background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    .split-labels {
+      display: flex; justify-content: space-between; gap: 12px;
+      margin-top: 10px;
     }
-    .soon { color: var(--steel-dim); font-size: 0.78rem; margin: -8px 0 18px; }
-    .live {
-      margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
-      padding: 14px 16px; border: 1px solid var(--line); background: rgba(8, 14, 24, 0.45);
+    .year { font-size: 0.82rem; color: var(--steel-dim); }
+    .year strong { color: var(--exhaust); font-weight: 700; }
+    .split-range {
+      display: block; width: 100%; height: 28px; margin: 10px 0 0;
+      accent-color: var(--ember); cursor: pointer;
     }
-    .live strong { font-size: 0.85rem; color: var(--accent); }
-    .live span { font-family: Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--steel); font-size: 0.95rem; }
-    .later-note { max-width: 1120px; margin: 0 auto; padding: 0 32px 8px; font-size: 0.92rem; }
-    .dev a, footer a { color: var(--accent); }
-    .dev a:hover, footer a:hover { color: #fff; }
-    #signup h2 { color: var(--steel); }
-    .lede { font-size: 1.05rem; }
-    .promise { border-left: 1px solid var(--accent); padding: 2px 0 2px 14px; margin-bottom: 12px; }
-    .promise strong { color: var(--accent); font-weight: 500; }
-    .promise strong.ever { font-weight: 700; color: #fff; }
+    .storm-list {
+      display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none;
+    }
+    .storm-list li {
+      border-left: 2px solid var(--ember);
+      padding: 2px 0 2px 14px;
+      color: #e8dcd0;
+    }
+
+    .life-grid {
+      display: grid; gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    .vignette {
+      background: rgba(16, 12, 14, 0.88);
+      border: 1px solid var(--line);
+      padding: 22px 20px 18px;
+    }
+    .vignette h3 {
+      margin: 0 0 8px;
+      font-family: Oswald, sans-serif; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 1.2rem; color: #fff6ee;
+    }
+    .vignette p { margin: 0; color: #d8cdc2; }
+    .night {
+      margin-top: 22px;
+      padding: 28px 22px;
+      border: 1px solid var(--line-cool);
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(26, 79, 134, 0.35), transparent 55%),
+        rgba(8, 10, 18, 0.9);
+    }
+    .night h3 {
+      margin: 0 0 10px;
+      font-family: Anton, Impact, sans-serif;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .road {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+    }
+    .road-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0;
+    }
+    .road-stage {
+      position: relative;
+      min-height: 62vh;
+      display: grid; align-items: end;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .road-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .road-stage .shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,6,10,0.2), rgba(7,6,10,0.88));
+    }
+    .road-copy { position: relative; z-index: 1; padding: 48px 0 36px; width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .steps {
+      display: grid; gap: 14px; margin-top: 28px;
+      grid-template-columns: 1fr;
+    }
+    .step {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .step strong {
+      display: block;
+      font-family: Oswald, sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--exhaust); font-size: 0.82rem; margin-bottom: 6px;
+    }
+
+    .shots { padding-top: 24px; }
+    .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .shot-grid a {
+      display: block; position: relative; overflow: hidden;
+      border: 1px solid var(--line); background: var(--ink);
+    }
+    .shot-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+    .shot-grid a:hover img { transform: scale(1.03); }
+    .shot-grid figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 12px 8px; font-size: 0.85rem; color: #f3ebe3;
+      background: linear-gradient(transparent, rgba(7,6,10,0.88));
+    }
+    .shot-grid figure { margin: 0; position: relative; }
+    .shot-note { color: var(--steel-dim); font-size: 0.85rem; margin: 12px 0 0; }
+
+    .dev-line {
+      margin-top: 28px; color: var(--steel-dim); font-size: 0.95rem; max-width: 40rem;
+    }
+
+    .enlist { padding-bottom: 48px; }
+    .enlist-grid { display: grid; gap: 28px; }
+    .promise { border-left: 2px solid var(--ember); padding: 2px 0 2px 14px; margin: 16px 0 0; color: #e8dcd0; }
+    .promise strong { color: var(--exhaust); font-weight: 600; }
+    .slot-bezel {
+      position: relative;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px;
+      margin: 0 0 18px; padding: 16px 18px 14px;
+      border: 1px solid var(--line);
+      background: rgba(16, 12, 14, 0.7);
+    }
+    .slot-num {
+      font-family: Anton, Impact, sans-serif;
+      font-size: 4.4rem; line-height: 0.8; letter-spacing: 0.04em;
+      color: var(--exhaust);
+      text-shadow: 0 0 18px rgba(255, 90, 30, 0.35);
+    }
+    .slot-label {
+      font-family: Oswald, sans-serif; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--steel); font-size: 0.95rem; padding-bottom: 6px;
+    }
+    .spots { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
     .signup {
-      position: relative; background: rgba(10, 16, 28, 0.62);
-      border: 1px solid var(--line); border-radius: 0; padding: 28px 26px 22px;
-      backdrop-filter: blur(16px);
+      position: relative;
+      background: rgba(12, 10, 12, 0.82);
+      border: 1px solid var(--line);
+      padding: 28px 22px 22px;
     }
     .hp { position: absolute; left: -10000px; top: 0; width: 220px; height: 40px; overflow: hidden; }
-    .signup label { color: var(--accent); font-size: 0.82rem; margin-bottom: 6px; }
-    .signup .form-control, .signup .form-select {
-      background-color: rgba(5, 10, 18, 0.72); border: 1px solid var(--line);
-      color: var(--steel); border-radius: 0; padding: 12px 14px;
+    .signup label { display: block; color: var(--exhaust); font-size: 0.82rem; margin-bottom: 6px; }
+    .signup .form-control, .signup .form-select, .signup textarea, .signup input[type="text"], .signup input[type="email"] {
+      width: 100%;
+      background: rgba(7, 6, 10, 0.82);
+      border: 1px solid var(--line);
+      color: var(--steel);
+      border-radius: 0;
+      padding: 12px 14px;
+      font: inherit;
     }
-    .signup .form-control:focus, .signup .form-select:focus {
-      background-color: rgba(5, 10, 18, 0.9); color: #fff;
-      border-color: var(--accent); box-shadow: 0 0 0 1px rgba(143, 208, 255, 0.35);
+    .signup .form-control:focus, .signup .form-select:focus, .signup textarea:focus {
+      color: #fff; border-color: var(--exhaust);
+      box-shadow: 0 0 0 1px rgba(255, 138, 42, 0.35);
+      outline: none;
     }
+    .mb-3 { margin-bottom: 1rem; }
     .opt { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
     .signup label.check {
       display: flex; align-items: center; gap: 10px;
       margin: 2px 0 0; cursor: pointer;
       text-transform: none; letter-spacing: 0.02em;
-      font-family: Inter, sans-serif; font-weight: 400; font-size: 1rem;
+      font-family: inherit; font-weight: 400; font-size: 1rem;
       color: var(--steel);
     }
+    .signup label.check { min-height: 44px; }
     .signup label.check input {
-      appearance: none; width: 16px; height: 16px; margin: 0; flex: 0 0 16px;
-      border: 1px solid var(--line); background: rgba(5, 10, 18, 0.72);
+      appearance: none; width: 20px; height: 20px; margin: 0; flex: 0 0 20px;
+      border: 1px solid var(--line); background: rgba(7, 6, 10, 0.82);
     }
     .signup label.check input:checked {
-      border-color: var(--accent);
+      border-color: var(--ember);
       background:
-        linear-gradient(var(--accent), var(--accent)) center / 8px 8px no-repeat,
-        rgba(5, 10, 18, 0.72);
-      box-shadow: 0 0 8px rgba(143, 208, 255, 0.4);
+        linear-gradient(var(--ember), var(--ember)) center / 8px 8px no-repeat,
+        rgba(7, 6, 10, 0.82);
     }
-    .signup label.check input:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-    .field-err {
-      color: #ff8aa8; font-family: Inter, sans-serif; font-size: 0.85rem;
-      letter-spacing: 0; text-transform: none; margin: 6px 0 0;
+    .field-err { color: #ff8aa8; font-size: 0.85rem; letter-spacing: 0; text-transform: none; margin: 6px 0 0; }
+    .opt summary {
+      cursor: pointer; color: var(--steel-dim); font-size: 0.82rem; list-style: none;
+      min-height: 44px; display: flex; align-items: center; gap: 8px;
     }
-    .opt summary { cursor: pointer; color: var(--steel-dim); font-size: 0.82rem; list-style: none; }
     .opt summary::-webkit-details-marker { display: none; }
-    .opt summary:hover, .opt[open] summary { color: var(--accent); }
+    .opt summary::before { content: "+"; color: var(--exhaust); font-size: 1.1rem; }
+    .opt[open] summary::before { content: "-"; }
+    .opt summary:hover, .opt[open] summary { color: var(--exhaust); }
     .opt[open] summary { margin-bottom: 12px; }
     #msg { min-height: 28px; font-weight: 500; }
     .signed { text-align: center; padding: 36px 4px 16px; }
     .signed-title {
       margin: 0;
-      font-family: Rajdhani, sans-serif;
-      font-weight: 700;
-      color: #FFD400;
-      text-transform: uppercase;
+      font-family: Oswald, sans-serif; font-weight: 700;
+      color: #FFD400; text-transform: uppercase;
       font-size: clamp(1.65rem, 6.2vw, 3.25rem);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
+      line-height: 0.95; letter-spacing: 0.02em;
     }
     .signup.is-signed .mb-3,
     .signup.is-signed .opt,
     .signup.is-signed #go,
     .signup.is-signed #msg { display: none; }
-    .spots { color: var(--accent); font-size: 0.9rem; margin: 0 0 14px; }
-    .alpha-full { border: 1px solid var(--line); background: rgba(8, 14, 24, 0.7); padding: 28px 22px; text-align: center; }
-    .alpha-full h3 { font-size: 1.8rem; margin: 0 0 8px; }
-    .alpha-full p { color: #c5d0dc; margin: 0; }
-    footer { text-align: center; color: var(--steel-dim); padding: 28px 22px 72px; font-size: 0.95rem; }
-    @media (min-width: 960px) {
-      .hero h1 { flex-direction: row; justify-content: center; align-items: baseline; gap: 0.7rem; }
-      .hero h1 .to { font-size: 1.15rem; }
-      .hero h1 .mars { font-size: 3.15rem; letter-spacing: 0.08em; }
-      .wing { margin-top: 10px; }
-    }
-    @media (max-width: 600px) {
-      .hero { padding: 88px 20px 48px; }
-      .hero-cta .btn-neon { width: 100%; }
-      section { padding: 64px 18px; }
-      .signup { padding: 20px 16px 16px; }
-      .track { font-size: 0.68rem; letter-spacing: 0.06em; }
-    }
-    .hero > .hero-poster {
-      position: relative;
-      z-index: 2;
-      inset: auto;
-      width: min(1280px, 100%);
-      height: auto;
-      max-width: min(1280px, 100%);
-      aspect-ratio: 16 / 9;
-      background-size: contain;
-      background-position: center;
-      filter: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #stars { display: none; }
-      .hero-poster { transform: none !important; }
-    }
+    .alpha-full { border: 1px solid var(--line); background: rgba(16, 12, 14, 0.8); padding: 28px 22px; text-align: center; }
+    .alpha-full h3 { font-family: Anton, Impact, sans-serif; font-size: 1.8rem; margin: 0 0 8px; }
+    .w-100 { width: 100%; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 1rem; }
+    .text-center { text-align: center; }
 
-    .loops h2, .mc h2, .enlist h2, .closer h2 { letter-spacing: 0.06em; }
-    .flight { padding-top: 8px; padding-bottom: 8px; }
-    .flight-line {
-      margin: 0;
-      padding: 22px 24px;
-      border: 1px solid var(--line);
-      background: rgba(12, 20, 34, 0.46);
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-      color: var(--steel);
-      letter-spacing: 0.01em;
-    }
-    .feature-card .badge { margin-right: 8px; vertical-align: 1px; }
-    .feat { padding: 32px 26px 26px; min-height: 100%; }
-    .feat .hud-ico { width: 64px; height: 64px; flex-basis: 64px; stroke-width: 1.05; }
-    .feat h3 { font-size: clamp(1.55rem, 2vw, 1.9rem); line-height: 0.95; }
-    .feat-idx {
-      margin-left: auto;
-      font-family: Rajdhani, sans-serif;
-      letter-spacing: 0.18em;
-      color: var(--steel-dim);
-      font-size: 0.85rem;
-    }
-    .readout {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      list-style: none; margin: 18px 0 0; padding: 14px 0 0;
-      border-top: 1px solid var(--line);
-    }
-    .readout li, .readout span {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      font-size: 0.72rem; color: var(--accent);
-      border: 1px solid var(--line); padding: 5px 8px;
-    }
-    .mc { max-width: 1120px; }
-    .mc-panel { padding: 42px 36px 36px; }
-    .mc-panel .hud-ico { width: 78px; height: 78px; display: block; margin: 8px 0 18px; stroke-width: 1.05; }
-    .mc-panel h2 { font-size: clamp(2.4rem, 5vw, 4.1rem); max-width: 14ch; margin: 0 0 16px; line-height: 0.92; }
-    .mc-panel p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 38rem; }
-    .enlist h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); max-width: 12ch; }
-    .slot-bezel {
-      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px;
-      margin: 0 0 18px; padding: 16px 18px 14px;
-      border: 1px solid var(--line);
-      background: rgba(8, 14, 24, 0.55);
-      box-shadow: inset 0 0 40px rgba(120, 170, 220, 0.05);
-    }
-    .slot-num {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      font-size: 4.6rem; line-height: 0.8; letter-spacing: 0.04em;
-      color: var(--accent);
-      text-shadow: 0 0 18px rgba(143, 208, 255, 0.35);
-    }
-    .slot-label {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--steel); font-size: 0.95rem; padding-bottom: 6px;
-      white-space: nowrap;
-    }
-    .spots { flex: 1 0 100%; margin: 4px 0 0; font-size: 1rem; }
-    .signup::before, .signup::after {
-      content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
-      border: 1px solid rgba(143, 208, 255, 0.85);
-    }
-    .signup::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
-    .signup::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+    #support { text-align: center; padding-top: 12px; }
+    #support p { color: var(--steel-dim); }
     .closer {
-      max-width: none;
+      width: 100%; max-width: none;
       text-align: center;
-      padding: 120px 24px 132px;
+      padding: 96px 16px 88px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(143, 208, 255, 0.08), transparent 55%),
-        var(--space);
+        radial-gradient(ellipse at 50% 0%, rgba(255, 70, 24, 0.16), transparent 55%),
+        var(--void);
       border-top: 1px solid var(--line);
     }
-    .closer h2 {
-      font-size: clamp(2.8rem, 7vw, 5.4rem);
-      max-width: 12ch;
-      margin: 0 auto 18px;
-      line-height: 0.9;
-    }
-    .closer-line {
-      max-width: 28rem;
-      margin: 0 auto 8px;
-      color: #c5d0dc;
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-    }
-    .closer-support {
-      font-family: Rajdhani, sans-serif; font-weight: 600;
-      letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--accent); margin: 0 0 28px;
-    }
-    .closer-btn { padding: 16px 36px; font-size: 1.15rem; }
-    @media (max-width: 600px) {
-      .feat { padding: 24px 18px 20px; }
-      .mc-panel { padding: 28px 18px 22px; }
-      .slot-num { font-size: 3.6rem; }
-      .closer { padding: 88px 18px 96px; }
-    }
+    .closer h2 { max-width: 14ch; margin: 0 auto 16px; }
+    .closer-line { max-width: 28rem; margin: 0 auto 22px; color: #e4d8cc; }
 
-    /* Build gallery + development log (Dec 23, 2026 update) */
-    .shots, .devlog { padding-top: 36px; padding-bottom: 28px; }
-    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .shot-grid a { display: block; position: relative; border: 1px solid var(--line); background: rgba(8, 14, 24, 0.6); overflow: hidden; }
-    .shot-grid a:first-child { grid-column: span 2; grid-row: span 2; }
-    .shot-grid img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
-    .shot-grid a:hover img { transform: scale(1.03); }
-    .shot-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; font-size: 0.85rem; color: #e6edf5; background: linear-gradient(transparent, rgba(4, 8, 14, 0.85)); }
-    .shot-grid figure { margin: 0; position: relative; }
-    .shot-note { color: var(--steel-dim); font-size: 0.85rem; margin: 12px 0 0; }
-    .dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .dev-grid .hud h3 { font-size: 1.1rem; }
-    .world-copy { max-width: 760px; }
-    .world-copy p { font-size: 1.15rem; line-height: 1.6; color: var(--steel, #c9d4e0); margin: 0 0 16px; }
-    .world-copy .world-lead { font-size: 1.35rem; color: #e6edf5; }
-    @media (max-width: 600px) { .world-copy p { font-size: 1.05rem; } .world-copy .world-lead { font-size: 1.18rem; } }
-    @media (max-width: 900px) { .shot-grid, .dev-grid { grid-template-columns: 1fr 1fr; } .shot-grid a:first-child { grid-column: span 2; grid-row: span 1; } }
-    @media (max-width: 600px) { .shot-grid, .dev-grid { grid-template-columns: 1fr; } .shot-grid a:first-child { grid-column: span 1; } }
-    /* Stop the Bootstrap g-5 row gutters from pushing past the viewport on phones */
+    footer {
+      text-align: center; color: var(--steel-dim);
+      padding: 28px 22px 72px; font-size: 0.95rem;
+    }
+    footer a { color: var(--exhaust); }
+    footer a:hover { color: #fff; }
+    .foot-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+
+    @media (min-width: 720px) {
+      .island-grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
+      .life-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .shot-grid { grid-template-columns: 1fr 1fr; }
+      .shot-grid a:first-child { grid-column: span 2; }
+      .enlist-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+      .hero h1 { flex-direction: row; align-items: baseline; gap: 0.7rem; }
+      .hero h1 .to { font-size: 1.15rem; }
+      .hero h1 .mars { font-size: clamp(3.4rem, 8vw, 5.6rem); letter-spacing: 0.08em; }
+    }
+    @media (min-width: 980px) {
+      .life-grid { grid-template-columns: repeat(3, 1fr); }
+      .shot-grid { grid-template-columns: repeat(3, 1fr); }
+      .shot-grid a:first-child { grid-column: span 2; grid-row: span 2; }
+      .shot-grid a:first-child img { height: 100%; aspect-ratio: auto; min-height: 100%; }
+    }
+    @media (max-width: 719px) {
+      .hero { min-height: auto; display: block; }
+      .hero-art {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+      }
+      .hero-copy { padding: 20px 0 28px; }
+    }
     @media (max-width: 600px) {
-      #signup > .row { margin-left: 0; margin-right: 0; }
-      #signup > .row > [class*="col-"] { padding-left: 0; padding-right: 0; }
+      .sbnav { padding: 8px 10px; }
+      .sbnav-brand { display: none; }
+      .sbnav a.nav-link { padding: 10px 8px; letter-spacing: 0.08em; font-size: 0.72rem; min-height: 44px; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+      section { padding: 64px 0; }
+      .signup { padding: 20px 16px 16px; }
+      .slot-num { font-size: 3.5rem; }
     }
   </style>
 </head>
 <body>
-  <nav class="sbnav">
-    <a href="index.html"><img src="img/moonsaloon/saloon-doors-nav.png" alt="">Moon Saloon</a>
-    <a href="chimes.html"><img src="img/moonsaloon/Tesla-Chime-nav.png" alt="">Chimes</a>
+  <a class="skip" href="#signup">Skip to alpha sign-up</a>
+
+  <nav class="sbnav" aria-label="Site">
+    <a class="sbnav-brand" href="starbase.html">MARSH TO <span>MARS</span></a>
+    <div class="sbnav-links">
+      <a class="nav-link" href="index.html"><img src="img/moonsaloon/saloon-doors-nav.png" alt="">Moon Saloon</a>
+      <a class="nav-link" href="chimes.html"><img src="img/moonsaloon/Tesla-Chime-nav.png" alt="">Chimes</a>
+      <a class="nav-link join" href="#signup">Join alpha</a>
+    </div>
   </nav>
 
+  <main>
   <header class="hero">
-    <div class="hero-mast">
-      <h1><span class="to">MARSH TO</span><span class="mars">MARS</span></h1>
-      <div class="wing" aria-hidden="true"><i></i></div>
-    </div>
-    <!--
-      SWAP HERO: the key art is painted from one CSS custom property, --hero-image,
-      in the <style> block above. That single path feeds both the sharp poster and
-      the blurred backdrop. To ship the corrected Starship render, overwrite
-      img/starbase/marsh-to-mars-hero.jpg (keep the filename) or change --hero-image
-      and the matching og:image meta. Do not add a second image source.
-    -->
-    <div class="hero-poster" role="img" aria-label="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars."></div>
-    <div class="hero-cta">
-      <span class="tag">Open world</span>
-      <p class="punch">Making life multiplanetary.</p>
-      <p class="punch">Take part in humanity's expansion into the solar system.</p>
-      <a href="#signup" class="btn btn-neon mt-3">Claim your spot. 100 pilots.</a>
+    <img class="hero-art" src="img/starbase/marsh-to-mars-hero.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 class="visually-hidden">MARSH TO MARS</h1>
+      <p class="kicker">Pecan Island · Vermilion Parish</p>
+      <p class="hook">The marsh was here first.</p>
+      <p class="hero-sub">You carry the Medallion. Jump the storm from 2026 to 2029. The people stay. The steel does not. Then the road leaves the water for the Moon, and Mars.</p>
+      <div class="hero-actions">
+        <a href="#signup" class="btn">Claim your alpha spot</a>
+        <a href="#island" class="btn btn-ghost">Hear the island</a>
+      </div>
     </div>
   </header>
 
-  <section class="modes" id="modes">
-    <p class="kicker">Two modes, one world</p>
-    <h2>Same marsh. Two ways in.</h2>
-    <div class="mode-grid">
-      <article class="hud">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26 V10 h6 l3-4 h8 l3 4 h6 v16 z"/><circle cx="16" cy="17" r="4"/><path d="M11 26 h10"/></svg>
-          <div>
-            <span class="badge">Alpha V.1</span>
-            <h3>Creator mode</h3>
-          </div>
-        </div>
-        <p>Open world. The bayou, the pad, the whole map.</p>
-        <p>The only mode in the alpha. Anti-griefing built in. Your run stays yours.</p>
-      </article>
-      <article class="hud is-later">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="14" width="16" height="12"/><path d="M12 14 v-3 a4 4 0 0 1 8 0 v3"/><circle cx="16" cy="20" r="1.4"/></svg>
-          <div>
-            <span class="badge later">Coming</span>
-            <h3>Story mode</h3>
-          </div>
-        </div>
-        <p>Boots on the ground at Starbase Louisiana. Then low Earth orbit, orbit, the Moon, and Mars.</p>
-        <ol class="track">
-          <li>Ground</li>
-          <li>LEO</li>
-          <li>Orbit</li>
-          <li>Moon</li>
-          <li>Mars</li>
-        </ol>
-      </article>
-    </div>
-  </section>
-
-  <section class="feature" id="drone">
-    <p class="kicker">Fly the drone</p>
-    <h2>From the marsh to Mars.</h2>
-    <div class="marsh-plate" role="img" aria-label="Louisiana marsh at night, cypress and water under the launch towers."></div>
-    <article class="hud feature-card">
-      <div class="hud-head">
-        <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13 V7 M16 19 v6 M13 16 H7 M19 16 h6 M10 10 l-4-4 M22 10 l4-4 M10 22 l-4 4 M22 22 l4 4"/></svg>
-        <h3>Your drone</h3>
+  <section id="island" class="reveal">
+    <p class="kicker">The island</p>
+    <h2>End of LA-82. Then the sky changed.</h2>
+    <div class="island-grid">
+      <div class="copy">
+        <p class="lede">Pecan Island sits where the road runs out of excuses. Oak shade. Spanish moss. Canals the color of strong coffee.</p>
+        <p>Cane. Roseau grass. Gators that do not blink. Folks fish. Folks hunt. Folks know whose truck is whose before the engine cuts.</p>
+        <p>Then the rocket company rolled into the marsh. The Wharf. The Mega Bay. Chopstick towers on the pads. A tank farm on the water. Heavy-haul roads and trestle bridges where there used to be just tide and grass.</p>
+        <p>The town stayed. The people stayed. Sunday still sounds like Sunday. The steel is what moved in.</p>
       </div>
-      <p>Fly it anywhere. Hover the launch tower and grab the shot nobody else has.</p>
-      <p>Photo missions, video, and photos saved to your PC. No watermark. It's yours.</p>
-      <p><span class="badge">Live</span> Full drone simulator. Great for Part 107 training.</p>
-    </article>
-  </section>
-
-  <section class="flight" id="flight">
-    <p class="kicker">Flight simulation <span class="badge later">Coming</span></p>
-    <p class="flight-line">Take the controls, from the bayou to orbit.</p>
-  </section>
-
-  <section class="loops" id="loops">
-    <p class="kicker">Core loops <span class="badge later">Coming</span></p>
-    <h2>The day starts in the cypress.</h2>
-    <div class="loop-grid">
-      <article class="hud feat">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20 h18 l4-6 H10 z"/><circle cx="11" cy="22" r="2"/><circle cx="22" cy="22" r="2"/><path d="M8 14 V10 h6"/></svg>
-          <h3>Ride the bayou</h3>
-          <span class="feat-idx">01</span>
-        </div>
-        <p>Head out across the bayou at dawn, a rocket on the pad behind you.</p>
-      </article>
-      <article class="hud feat">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24"/><path d="M14 7 h4 M15 25 h2"/></svg>
-          <h3>Your phone, your run</h3>
-          <span class="feat-idx">02</span>
-        </div>
-        <p>Your phone sends you on the run. You cross the marsh with the kit already on you.</p>
-      </article>
-      <article class="hud feat">
-        <div class="hud-head">
-          <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26 V12 M12 16 l4-8 4 8"/><path d="M8 26 h16 M11 26 l-2 3 M21 26 l2 3"/></svg>
-          <h3>Launch and catch</h3>
-          <span class="feat-idx">03</span>
-        </div>
-        <p>Call the fuel load. Call go for launch. Feel the marsh shake.</p>
-        <p>Watch the tower catch the booster.</p>
-        <ul class="readout">
-          <li>Fuel load</li>
-          <li>Go</li>
-          <li>Catch</li>
-        </ul>
-      </article>
-    </div>
-    <div class="live">
-      <strong>Live game</strong>
-      <span class="badge later">Planned</span>
-      <span>Grok-powered support, in the game</span>
-      <span>A new week, every week</span>
-      <span>New flights and new loops as you go</span>
+      <figure class="plate">
+        <img src="img/starbase/shots/11-marsh-sunset-boat.jpg" width="1920" height="1080" alt="Need For Steed on open marsh water at sunset" loading="lazy" decoding="async">
+        <figcaption>Need For Steed, last light on the water</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="shots" id="screenshots">
-    <p class="kicker">In-game screenshots</p>
-    <h2>Straight from the build.</h2>
+  <section id="spacetime" class="reveal">
+    <p class="kicker">SpaceTime</p>
+    <h2>Same island. Two years.</h2>
+    <div class="copy">
+      <p class="lede">The Medallion does not tick. It breaks weather.</p>
+      <p>A pulse wave hits. Lightning walks the canal. Dark clouds spin with you in the eye. A plasma bubble opens, and the other year is standing right there.</p>
+      <p>2026 is the old marsh, before the rockets. 2029 is the starbase, built. Only the rocket company iron changes. The neighbors still wave from the porch.</p>
+    </div>
+    <div class="split-wrap">
+      <div class="split" id="split">
+        <img class="after" src="img/starbase/shots/05-dock-aerial.jpg" width="1280" height="720" alt="2029. Fuel dock, tanks, and the marsh road after the starbase is built." draggable="false">
+        <img class="before" src="img/starbase/shots/08-charter-boat-marsh.jpg" width="1440" height="810" alt="2026. Need For Steed in the marsh channel, before the towers." draggable="false">
+        <div class="split-handle" id="split-handle" aria-hidden="true"></div>
+      </div>
+      <div class="split-labels">
+        <p class="year"><strong>2026</strong> Old marsh</p>
+        <p class="year"><strong>2029</strong> Starbase up</p>
+      </div>
+      <label class="year" for="split-range">Drag the years</label>
+      <input class="split-range" id="split-range" type="range" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare 2026 marsh with 2029 starbase">
+    </div>
+    <ul class="storm-list">
+      <li>Pulse wave. The air hits first.</li>
+      <li>Lightning. Then the clouds take you as the eye.</li>
+      <li>Plasma bubble. The other year looks back.</li>
+    </ul>
+  </section>
+
+  <section id="life" class="reveal">
+    <p class="kicker">Life on the island</p>
+    <h2>Work the water. Watch the weather.</h2>
+    <div class="life-grid">
+      <article class="vignette">
+        <h3>Need For Steed</h3>
+        <p>Charter boat. Dawn runs. If the wind turns mean, the water can roll you. Real weather. Real consequences.</p>
+      </article>
+      <article class="vignette">
+        <h3>DON'T PANIC</h3>
+        <p>A skiff with the name painted upside down on purpose. Reads right when she flips. That is the joke. That is the warning.</p>
+      </article>
+      <article class="vignette">
+        <h3>The house</h3>
+        <p>Don't Panic house. Lance's Launchpad. Find a bed. Sleep. The island keeps your place.</p>
+      </article>
+      <article class="vignette">
+        <h3>Black convertible</h3>
+        <p>A bandit in a giant hat. Never waits in traffic. The parish sheriff is fat, bald, old, and still chasing him down LA-82.</p>
+      </article>
+      <article class="vignette">
+        <h3>Store and range</h3>
+        <p>General store for what the day needs. Gun range for what the marsh might ask. X Coins in the pocket. Earn them. Spend them.</p>
+      </article>
+      <article class="vignette">
+        <h3>After dark</h3>
+        <p>The work lights quit. The marsh does not. Some nights you should have stayed on the porch.</p>
+      </article>
+    </div>
+    <div class="night">
+      <p class="kicker">Night legends</p>
+      <h3>Feu Follet. Rougarou.</h3>
+      <p class="lede">Marsh lights walk the grass where no lantern should be. Folks call them Feu Follet. Follow them and you might not come back on the same path.</p>
+      <p>And if the cane goes quiet, listen. The Rougarou does not care about rockets. He cares about who is still out after midnight.</p>
+    </div>
+  </section>
+
+  <div class="road" id="road">
+    <div class="road-stage reveal">
+      <img src="img/moonsurface.jpg" width="1280" height="720" alt="A lunar base on gray cratered ground under a black sky" loading="lazy" decoding="async">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="road-copy">
+        <p class="kicker">The long road</p>
+        <h2>Marsh. Moon. Mars.</h2>
+        <p class="lede">The island is the start, not the ceiling.</p>
+      </div>
+    </div>
+    <div class="road-inner reveal">
+      <div class="steps">
+        <div class="step">
+          <strong>01 Marsh</strong>
+          <p>Boats, trucks, weather, and a town that still knows your name.</p>
+        </div>
+        <div class="step">
+          <strong>02 Moon</strong>
+          <p>A base on the rim of Shackleton crater at the lunar south pole. One-sixth gravity. Humanoid robots taking ships apart to build.</p>
+        </div>
+        <div class="step">
+          <strong>03 Mars</strong>
+          <p>The rust in the sky from the first night you looked up off the water. That is the name of the game.</p>
+        </div>
+      </div>
+      <p class="dev-line">Built in Unreal Engine 5 by indie dev Lance Woolie and an AI crew.</p>
+    </div>
+  </div>
+
+  <section class="shots reveal" id="screenshots">
+    <p class="kicker">From the build</p>
+    <h2>The island, as it stands.</h2>
     <div class="shot-grid">
-      <a href="img/starbase/shots/11-marsh-sunset-boat.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-11-marsh-sunset-boat.jpg" alt="The Need For Steed charter boat on open water at sunset" loading="lazy" decoding="async" width="800" height="450"><figcaption>Sunset on the water</figcaption></figure></a>
+      <a href="img/starbase/shots/11-marsh-sunset-boat.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-11-marsh-sunset-boat.jpg" alt="Need For Steed on open water at sunset" loading="lazy" decoding="async" width="800" height="450"><figcaption>Sunset on the water</figcaption></figure></a>
       <a href="img/starbase/shots/02-dock-golden-hour.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-02-dock-golden-hour.jpg" alt="Fuel dock at golden hour, storage tanks behind" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, golden hour</figcaption></figure></a>
       <a href="img/starbase/shots/04-dock-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-04-dock-night.jpg" alt="Fuel dock and storage tanks at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock at night</figcaption></figure></a>
       <a href="img/starbase/shots/05-dock-aerial.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-05-dock-aerial.jpg" alt="Aerial view of the fuel dock, tanks and marsh road" loading="lazy" decoding="async" width="800" height="450"><figcaption>The dock from above</figcaption></figure></a>
-      <a href="img/starbase/shots/06-model-3-marsh-road.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-06-model-3-marsh-road.jpg" alt="Tesla Model 3 on a dirt road through the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model 3 on the marsh road</figcaption></figure></a>
-      <a href="img/starbase/shots/07-model-y-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-07-model-y-marsh.jpg" alt="Tesla Model Y parked beside the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Model Y by the marsh</figcaption></figure></a>
+      <a href="img/starbase/shots/06-model-3-marsh-road.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-06-model-3-marsh-road.jpg" alt="A dark car on a dirt road through the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Marsh road</figcaption></figure></a>
+      <a href="img/starbase/shots/07-model-y-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-07-model-y-marsh.jpg" alt="A silver car parked beside the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Stop by the water</figcaption></figure></a>
       <a href="img/starbase/shots/08-charter-boat-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-08-charter-boat-marsh.jpg" alt="Need For Steed charter boat in the marsh channel" loading="lazy" decoding="async" width="800" height="450"><figcaption>Need For Steed</figcaption></figure></a>
-      <a href="img/starbase/shots/09-tanker-tank-farm-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-09-tanker-tank-farm-night.jpg" alt="Louisiana Gas tanker at the tank farm at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Tanker at the tank farm</figcaption></figure></a>
-      <a href="img/starbase/shots/10-louisiana-gas-tanker.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-10-louisiana-gas-tanker.jpg" alt="Louisiana Gas tanker truck" loading="lazy" decoding="async" width="800" height="450"><figcaption>Louisiana Gas tanker</figcaption></figure></a>
+      <a href="img/starbase/shots/09-tanker-tank-farm-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-09-tanker-tank-farm-night.jpg" alt="Tanker at the tank farm at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Tanker at the tank farm</figcaption></figure></a>
+      <a href="img/starbase/shots/10-louisiana-gas-tanker.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-10-louisiana-gas-tanker.jpg" alt="Fuel tanker truck on the island road" loading="lazy" decoding="async" width="800" height="450"><figcaption>Haul night</figcaption></figure></a>
     </div>
-    <p class="shot-note">Captured in the Unreal Engine 5.9 build, December 22-23, 2026. Work in progress.</p>
+    <p class="shot-note">Captured in the Unreal Engine 5 build. Work in progress.</p>
   </section>
 
-  <section class="devlog" id="development">
-    <p class="kicker">The world</p>
-    <h2>Step into Pecan Island.</h2>
-    <div class="world-copy">
-      <p class="world-lead">You start in a living, open-world copy of Pecan Island, Louisiana, built 1:1 from real LiDAR terrain. The town, the marsh, the cypress, and the canals are laid out the way they sit on the real coast, and Starbase Louisiana is modeled from public filings and plans shared by X users.</p>
-      <p>The water is real water. Follow the canals past the docks and out onto open water, at golden hour or after dark, with the coastal weather moving around you.</p>
-      <p>Pick how you play it. Walk the ground around the site and see the build up close. Take the controls on drone and camera runs over the marsh. When the pad goes hot, step into Mission Control. Then push on from the bayou to orbit, the Moon, and Mars.</p>
-    </div>
-  </section>
-
-  <section class="mc" id="mission">
-    <article class="hud mc-panel">
-      <p class="kicker">Mission Control <span class="badge later">Coming</span></p>
-      <svg class="hud-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28 V12 h16 v16"/><path d="M12 12 V6 h8 v6"/><path d="M4 16 h6 M22 16 h6 M16 6 V2"/><rect x="12" y="18" width="8" height="5"/></svg>
-      <h2>To the last percent.</h2>
-      <p>Run the tower at the top of the X building. Watch the live screens.</p>
-      <p>Balance the LOX and methane load to the last percent.</p>
-      <p>Get it wrong and it all goes boom.</p>
-      <p>Get it right, give the go for launch, and watch the tower catch the booster.</p>
-      <div class="readout">
-        <span>LOX</span>
-        <span>Methane</span>
-        <span>Go</span>
-        <span>Catch</span>
-      </div>
-    </article>
-  </section>
-
-  <section id="signup" class="enlist">
-    <div class="row g-5">
-      <div class="col-lg-5">
+  <section id="signup" class="enlist reveal">
+    <div class="enlist-grid">
+      <div>
         <p class="kicker">Alpha roster</p>
-        <h2>Claim your spot. 100 pilots.</h2>
-        <p class="lede">Take part in humanity's expansion into the solar system.</p>
-        <div class="promise"><strong>You fly it free.</strong> <strong class="ever">No pay to win. Ever.</strong></div>
+        <h2>Come jump the years.</h2>
+        <p class="lede">A hundred spots. Walk the island before the rest of the world hears the first launch from this marsh.</p>
+        <div class="promise"><strong>You fly it free.</strong> No pay to win. Ever.</div>
       </div>
-      <div class="col-lg-7">
+      <div>
         <div class="slot-bezel">
           <span class="slot-num" id="slot-num">100</span>
           <span class="slot-label" id="slot-label">Pilots</span>
@@ -679,7 +734,7 @@
           <h3>Alpha is full</h3>
           <p>All 100 spots are taken. Check back if a spot opens.</p>
         </div>
-<form class="signup" id="alpha-form" novalidate>
+        <form class="signup" id="alpha-form" novalidate>
           <div class="hp" aria-hidden="true">
             <label for="website">Website</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -721,7 +776,7 @@
               <textarea class="form-control" id="why" rows="2" maxlength="500"></textarea>
             </div>
           </details>
-          <button type="submit" class="btn btn-neon w-100 mt-2" id="go">Claim your spot</button>
+          <button type="submit" class="btn w-100 mt-2" id="go">Claim your spot</button>
           <div id="msg" class="mt-3 text-center"></div>
           <div id="signed" class="signed" hidden>
             <p class="signed-title">You're on the list!</p>
@@ -733,49 +788,79 @@
 
   <section id="support" class="text-center">
     <p id="tip-soon">Your donation fuels development.</p>
-    <!-- No donate control. tip-link stays hidden until a real payment URL exists. -->
-    <a id="tip-link" href="#" target="_blank" rel="noopener" class="btn btn-neon btn-gold" style="display:none;">SUPPORT THE BUILD</a>
+    <a id="tip-link" href="#" target="_blank" rel="noopener" class="btn" style="display:none;">SUPPORT THE BUILD</a>
   </section>
 
   <section class="closer">
     <p class="kicker">On board</p>
-    <h2>Limited spots available. Launch with us.</h2>
-    <p class="closer-line">Take part in humanity's expansion into the solar system.</p>
-    <p class="closer-support">100 pilots.</p>
-    <a href="#signup" class="btn btn-neon closer-btn">Launch with us</a>
+    <h2>The storm is waiting.</h2>
+    <p class="closer-line">Put your name on the roster. The island will still be here. The year might not.</p>
+    <a href="#signup" class="btn">Join the alpha</a>
   </section>
+  </main>
 
   <footer>
-    <a href="chimes.html">← Back to the Referral Hub</a><br><br>
-    Fan project by Lance Woolie / Dastronauts. Not affiliated with or endorsed by SpaceX.
+    <div class="foot-links">
+      <a href="index.html">Moon Saloon</a>
+      <a href="chimes.html">Referral Hub</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    Fan project by Lance Woolie. Not affiliated with or endorsed by any rocket company.
   </footer>
 
-  <canvas id="stars" aria-hidden="true"></canvas>
   <script>
     (function () {
-      var c = document.getElementById("stars");
-      if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var x = c.getContext("2d");
-      var stars = [];
-      function size() {
-        c.width = innerWidth; c.height = innerHeight;
-        stars = [];
-        for (var i = 0; i < 90; i++) stars.push({
-          x: Math.random() * c.width, y: Math.random() * c.height,
-          r: Math.random() * 1.1 + 0.15, v: Math.random() * 0.12 + 0.02,
-          a: Math.random() * 0.45 + 0.15
-        });
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reveals = document.querySelectorAll(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
       }
-      function tick() {
-        x.clearRect(0, 0, c.width, c.height);
-        for (var i = 0; i < stars.length; i++) {
-          var s = stars[i]; s.y -= s.v; if (s.y < 0) s.y = c.height;
-          x.fillStyle = "rgba(210,226,242," + s.a + ")";
-          x.fillRect(s.x, s.y, s.r, s.r);
+
+      var split = document.getElementById("split");
+      var range = document.getElementById("split-range");
+      var before = split && split.querySelector(".before");
+      var handle = document.getElementById("split-handle");
+      function setSplit(value) {
+        var v = Math.max(0, Math.min(100, Number(value)));
+        if (before) before.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+        if (handle) handle.style.left = v + "%";
+        if (range) {
+          range.value = String(v);
+          range.setAttribute("aria-valuenow", String(Math.round(v)));
         }
-        requestAnimationFrame(tick);
       }
-      size(); addEventListener("resize", size); tick();
+      if (range) {
+        range.addEventListener("input", function () { setSplit(range.value); });
+      }
+      if (split) {
+        var dragging = false;
+        function fromEvent(ev) {
+          var rect = split.getBoundingClientRect();
+          var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+          setSplit((x / rect.width) * 100);
+        }
+        split.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          split.setPointerCapture(ev.pointerId);
+          fromEvent(ev);
+        });
+        split.addEventListener("pointermove", function (ev) {
+          if (dragging) fromEvent(ev);
+        });
+        split.addEventListener("pointerup", function () { dragging = false; });
+        split.addEventListener("pointercancel", function () { dragging = false; });
+        split.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
+      }
     })();
   </script>
   <script type="module">
