@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARSH TO MARS | The island still fishes at dawn</title>
-  <meta name="description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road from Louisiana water to the Moon and Mars. Alpha sign-up.">
+  <title>MARSH TO MARS | Pecan Island</title>
+  <meta name="description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. The Gulf at its back. Rocket steel rising out of the reeds, and a road from this water to the Moon and Mars.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lancewoolie.com/starbase.html">
-  <meta property="og:title" content="MARSH TO MARS | The island still fishes at dawn">
-  <meta property="og:description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road from Louisiana water to the Moon and Mars.">
+  <meta property="og:title" content="MARSH TO MARS | Pecan Island">
+  <meta property="og:description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. The Gulf at its back. Rocket steel rising out of the reeds.">
   <meta property="og:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MARSH TO MARS | The island still fishes at dawn">
-  <meta name="twitter:description" content="Pecan Island. Two years. One Medallion. Jump the storm from the old marsh to the starbase, then ride the road to the Moon and Mars.">
+  <meta name="twitter:title" content="MARSH TO MARS | Pecan Island">
+  <meta name="twitter:description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. Then the steel, and the road off the water.">
   <meta name="twitter:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
   <meta name="twitter:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
   <meta name="theme-color" content="#07060a">
@@ -106,7 +106,7 @@
     }
     .sbnav a.nav-link.join:hover { color: #1a0906; background: #ffd27a; border-color: #ffd27a; }
 
-    #island, #spacetime, #life, #road, #signup, #support { scroll-margin-top: 72px; }
+    #ridge, #water, #steel, #spacetime, #between, #road, #signup { scroll-margin-top: 72px; }
 
     .hero {
       position: relative;
@@ -123,12 +123,11 @@
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
-      height: calc(100svh - 58px - 292px);
-      max-height: calc(100svh - 58px - 292px);
+      height: calc(100svh - 58px - 310px);
+      max-height: calc(100svh - 58px - 310px);
       object-fit: cover;
       object-position: center bottom;
     }
-    .hero-shade { display: none; }
     .hero-copy {
       position: relative; z-index: 2;
       width: min(1120px, calc(100% - 32px));
@@ -139,70 +138,26 @@
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-    .kicker, .tag, .year, .spots, .signup label, .opt summary, .dev-kicker {
+    .kicker, .year, .spots, .signup label, .opt summary {
       font-family: Oswald, sans-serif; font-weight: 500;
       letter-spacing: 0.2em; text-transform: uppercase;
     }
     .kicker { color: var(--exhaust); font-size: 0.82rem; margin: 0 0 12px; }
-    .hero h1 {
-      margin: 0;
-      line-height: 0.84;
-      font-weight: 400;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .hero h1 .to {
-      font-family: Oswald, sans-serif;
-      font-weight: 500;
-      letter-spacing: 0.48em;
-      padding-left: 0.12em;
-      font-size: clamp(1rem, 2.6vw, 1.35rem);
-      background: linear-gradient(180deg, #ffffff 0%, #c5ced8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero h1 .mars {
-      font-family: Anton, Impact, sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      font-size: clamp(4.2rem, 16vw, 7.4rem);
-      background: linear-gradient(180deg, #fff8ef 0%, #ffd7a4 22%, #ff6a32 55%, #ff2e12 78%, #8e1a0c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 16px rgba(255, 60, 20, 0.35)) drop-shadow(0 3px 0 #140403);
-    }
-    .wing {
-      display: flex; align-items: center; gap: 10px;
-      width: min(220px, 60%);
-      margin: 12px 0 0;
-    }
-    .wing::before, .wing::after {
-      content: ""; height: 1px; flex: 1;
-      background: linear-gradient(90deg, transparent, #e7c98a, transparent);
-    }
-    .wing i {
-      width: 16px; height: 8px;
-      background: linear-gradient(#f6e6c0, #b8893e);
-      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-    }
     .hook {
-      margin: 8px 0 6px;
+      margin: 0 0 10px;
       font-family: Oswald, sans-serif;
       font-weight: 500;
-      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-      max-width: none;
+      font-size: clamp(1.55rem, 3.6vw, 2.45rem);
+      letter-spacing: 0.03em;
+      line-height: 1.12;
       color: #fff6ee;
+      max-width: 22ch;
     }
     .hero-sub {
-      margin: 0 0 14px;
-      max-width: 34rem;
+      margin: 0 0 16px;
+      max-width: 36rem;
       color: #e4d8cc;
-      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
     }
     .btn {
       display: inline-block;
@@ -229,15 +184,52 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    section { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 88px 0; }
-    h2 {
+    .bleed {
+      position: relative;
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #000;
+    }
+    .bleed img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .bleed .shade {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,6,10,0.18) 0%, rgba(7,6,10,0.28) 42%, rgba(7,6,10,0.92) 100%);
+    }
+    .bleed-copy {
+      position: relative; z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0 48px;
+    }
+    .bleed h2, section h2, .closer h2 {
       font-family: Anton, Impact, sans-serif; font-weight: 400;
       letter-spacing: 0.04em; text-transform: uppercase;
-      color: #fff6ee; font-size: clamp(2.2rem, 6vw, 4.2rem);
-      margin: 0 0 18px; line-height: 0.92;
+      color: #fff6ee; font-size: clamp(2.4rem, 7vw, 5.2rem);
+      margin: 0 0 16px; line-height: 0.9;
     }
-    .lede { font-size: clamp(1.08rem, 2vw, 1.28rem); color: #e8dcd0; max-width: 40rem; margin: 0 0 14px; }
-    .copy p { color: #d8cdc2; max-width: 40rem; margin: 0 0 12px; }
+    .bleed p, .prose p {
+      margin: 0 0 12px;
+      max-width: 38rem;
+      color: #efe4d8;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+    .bleed p { text-shadow: 0 1px 12px rgba(0,0,0,0.75); }
+    .bleed h2 { text-shadow: 0 2px 18px rgba(0,0,0,0.7); }
+    .bleed p:last-child, .prose p:last-child { margin-bottom: 0; }
+
+    section.prose {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0;
+    }
+    section.prose.wide { width: min(1120px, calc(100% - 32px)); }
 
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.in { opacity: 1; transform: none; }
@@ -245,21 +237,21 @@
       .reveal { opacity: 1; transform: none; }
     }
 
-    .island-grid {
-      display: grid; gap: 28px;
+    .pair {
+      display: grid;
+      gap: 0;
       grid-template-columns: 1fr;
     }
-    .plate {
-      margin: 0; position: relative; overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--ink);
-    }
-    .plate img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-    .plate figcaption {
+    .pair figure { margin: 0; position: relative; min-height: 52vh; overflow: hidden; }
+    .pair img { width: 100%; height: 100%; min-height: 52vh; object-fit: cover; }
+    .pair figcaption {
       position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 28px 14px 10px;
-      font-family: Oswald, sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
-      font-size: 0.78rem; color: #fff;
+      padding: 36px 18px 16px;
+      font-family: Oswald, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      color: #fff;
       background: linear-gradient(transparent, rgba(7,6,10,0.88));
     }
 
@@ -304,107 +296,50 @@
       display: block; width: 100%; height: 28px; margin: 10px 0 0;
       accent-color: var(--ember); cursor: pointer;
     }
-    .storm-list {
-      display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none;
-    }
-    .storm-list li {
-      border-left: 2px solid var(--ember);
-      padding: 2px 0 2px 14px;
-      color: #e8dcd0;
-    }
-
-    .life-grid {
-      display: grid; gap: 16px;
-      grid-template-columns: 1fr;
-    }
-    .vignette {
-      background: rgba(16, 12, 14, 0.88);
+    #spacetime-slider[hidden], #spacetime-still[hidden] { display: none; }
+    .still {
+      margin: 28px 0 0;
       border: 1px solid var(--line);
-      padding: 22px 20px 18px;
+      overflow: hidden;
+      background: #000;
     }
-    .vignette h3 {
-      margin: 0 0 8px;
-      font-family: Oswald, sans-serif; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      font-size: 1.2rem; color: #fff6ee;
-    }
-    .vignette p { margin: 0; color: #d8cdc2; }
-    .night {
-      margin-top: 22px;
-      padding: 28px 22px;
-      border: 1px solid var(--line-cool);
-      background:
-        radial-gradient(ellipse at 20% 0%, rgba(26, 79, 134, 0.35), transparent 55%),
-        rgba(8, 10, 18, 0.9);
-    }
-    .night h3 {
-      margin: 0 0 10px;
-      font-family: Anton, Impact, sans-serif;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-    }
+    .still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
     .road {
-      width: 100%;
-      max-width: none;
-      padding: 0;
-    }
-    .road-inner {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 88px 0;
-    }
-    .road-stage {
       position: relative;
-      min-height: 62vh;
-      display: grid; align-items: end;
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
       overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
-    .road-stage img {
+    .road img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     }
-    .road-stage .shade {
+    .road .shade {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(7,6,10,0.2), rgba(7,6,10,0.88));
+      background: linear-gradient(180deg, rgba(7,6,10,0.15), rgba(7,6,10,0.9));
     }
-    .road-copy { position: relative; z-index: 1; padding: 48px 0 36px; width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .road-copy {
+      position: relative; z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0 48px;
+    }
     .steps {
-      display: grid; gap: 14px; margin-top: 28px;
-      grid-template-columns: 1fr;
+      display: grid; gap: 18px;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
     }
-    .step {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
+    .step { border-top: 1px solid var(--line); padding-top: 14px; }
     .step strong {
       display: block;
       font-family: Oswald, sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--exhaust); font-size: 0.82rem; margin-bottom: 6px;
     }
+    .step p { margin: 0; color: #d8cdc2; max-width: 28rem; }
 
-    .shots { padding-top: 24px; }
-    .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .shot-grid a {
-      display: block; position: relative; overflow: hidden;
-      border: 1px solid var(--line); background: var(--ink);
-    }
-    .shot-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
-    .shot-grid a:hover img { transform: scale(1.03); }
-    .shot-grid figcaption {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 18px 12px 8px; font-size: 0.85rem; color: #f3ebe3;
-      background: linear-gradient(transparent, rgba(7,6,10,0.88));
-    }
-    .shot-grid figure { margin: 0; position: relative; }
-    .shot-note { color: var(--steel-dim); font-size: 0.85rem; margin: 12px 0 0; }
-
-    .dev-line {
-      margin-top: 28px; color: var(--steel-dim); font-size: 0.95rem; max-width: 40rem;
-    }
-
-    .enlist { padding-bottom: 48px; }
+    .enlist { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0 36px; }
     .enlist-grid { display: grid; gap: 28px; }
     .promise { border-left: 2px solid var(--ember); padding: 2px 0 2px 14px; margin: 16px 0 0; color: #e8dcd0; }
     .promise strong { color: var(--exhaust); font-weight: 600; }
@@ -457,8 +392,8 @@
       text-transform: none; letter-spacing: 0.02em;
       font-family: inherit; font-weight: 400; font-size: 1rem;
       color: var(--steel);
+      min-height: 44px;
     }
-    .signup label.check { min-height: 44px; }
     .signup label.check input {
       appearance: none; width: 20px; height: 20px; margin: 0; flex: 0 0 20px;
       border: 1px solid var(--line); background: rgba(7, 6, 10, 0.82);
@@ -499,18 +434,17 @@
     .mt-3 { margin-top: 1rem; }
     .text-center { text-align: center; }
 
-    #support { text-align: center; padding-top: 12px; }
+    #support { text-align: center; padding: 12px 16px 8px; }
     #support p { color: var(--steel-dim); }
     .closer {
-      width: 100%; max-width: none;
       text-align: center;
-      padding: 96px 16px 88px;
+      padding: 88px 16px 72px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(255, 70, 24, 0.16), transparent 55%),
         var(--void);
       border-top: 1px solid var(--line);
     }
-    .closer h2 { max-width: 14ch; margin: 0 auto 16px; }
+    .closer h2 { max-width: 16ch; margin: 0 auto 16px; }
     .closer-line { max-width: 28rem; margin: 0 auto 22px; color: #e4d8cc; }
 
     footer {
@@ -521,23 +455,12 @@
     footer a:hover { color: #fff; }
     .foot-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
     .foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+    .quiet { margin: 10px 0 0; font-size: 0.85rem; color: #8d8178; }
 
     @media (min-width: 720px) {
-      .island-grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
-      .life-grid { grid-template-columns: 1fr 1fr; }
+      .pair { grid-template-columns: 1fr 1fr; }
       .steps { grid-template-columns: repeat(3, 1fr); }
-      .shot-grid { grid-template-columns: 1fr 1fr; }
-      .shot-grid a:first-child { grid-column: span 2; }
       .enlist-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
-      .hero h1 { flex-direction: row; align-items: baseline; gap: 0.7rem; }
-      .hero h1 .to { font-size: 1.15rem; }
-      .hero h1 .mars { font-size: clamp(3.4rem, 8vw, 5.6rem); letter-spacing: 0.08em; }
-    }
-    @media (min-width: 980px) {
-      .life-grid { grid-template-columns: repeat(3, 1fr); }
-      .shot-grid { grid-template-columns: repeat(3, 1fr); }
-      .shot-grid a:first-child { grid-column: span 2; grid-row: span 2; }
-      .shot-grid a:first-child img { height: 100%; aspect-ratio: auto; min-height: 100%; }
     }
     @media (max-width: 719px) {
       .hero { min-height: auto; display: block; }
@@ -548,13 +471,14 @@
         object-fit: contain;
       }
       .hero-copy { padding: 20px 0 28px; }
+      .bleed, .road { min-height: 68vh; }
     }
     @media (max-width: 600px) {
       .sbnav { padding: 8px 10px; }
       .sbnav-brand { display: none; }
       .sbnav a.nav-link { padding: 10px 8px; letter-spacing: 0.08em; font-size: 0.72rem; min-height: 44px; }
       .hero-actions .btn { width: 100%; text-align: center; }
-      section { padding: 64px 0; }
+      section.prose { padding: 64px 0; }
       .signup { padding: 20px 16px 16px; }
       .slot-num { font-size: 3.5rem; }
     }
@@ -575,154 +499,140 @@
   <main>
   <header class="hero">
     <img class="hero-art" src="img/starbase/marsh-to-mars-hero.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-copy">
       <h1 class="visually-hidden">MARSH TO MARS</h1>
       <p class="kicker">Pecan Island · Vermilion Parish</p>
-      <p class="hook">The marsh was here first.</p>
-      <p class="hero-sub">You carry the Medallion. Jump the storm from 2026 to 2029. The people stay. The steel does not. Then the road leaves the water for the Moon, and Mars.</p>
+      <p class="hook">The ridge held. The marsh is learning a new sound.</p>
+      <p class="hero-sub">Oak and shell above the water. The Gulf at its back. Steel rising out of the reeds, and a road that leaves this coast for the Moon, and Mars.</p>
       <div class="hero-actions">
-        <a href="#signup" class="btn">Claim your alpha spot</a>
-        <a href="#island" class="btn btn-ghost">Hear the island</a>
+        <a href="#signup" class="btn">Take a place on the roster</a>
+        <a href="#ridge" class="btn btn-ghost">The island</a>
       </div>
     </div>
   </header>
 
-  <section id="island" class="reveal">
-    <p class="kicker">The island</p>
-    <h2>End of LA-82. Then the sky changed.</h2>
-    <div class="island-grid">
-      <div class="copy">
-        <p class="lede">Pecan Island sits where the road runs out of excuses. Oak shade. Spanish moss. Canals the color of strong coffee.</p>
-        <p>Cane. Roseau grass. Gators that do not blink. Folks fish. Folks hunt. Folks know whose truck is whose before the engine cuts.</p>
-        <p>Then the rocket company rolled into the marsh. The Wharf. The Mega Bay. Chopstick towers on the pads. A tank farm on the water. Heavy-haul roads and trestle bridges where there used to be just tide and grass.</p>
-        <p>The town stayed. The people stayed. Sunday still sounds like Sunday. The steel is what moved in.</p>
-      </div>
-      <figure class="plate">
-        <img src="img/starbase/shots/11-marsh-sunset-boat.jpg" width="1920" height="1080" alt="Need For Steed on open marsh water at sunset" loading="lazy" decoding="async">
-        <figcaption>Need For Steed, last light on the water</figcaption>
-      </figure>
+  <section class="bleed" id="ridge">
+    <img src="img/starbase/shots/11-marsh-sunset-boat.jpg" width="1920" height="1080" alt="Open marsh water at sunset, a boat cutting a gold wake" fetchpriority="low" decoding="async">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">The chenier</p>
+      <h2>An old beach, still standing.</h2>
+      <p>South of White Lake the marsh runs flat and endless. Then the ground lifts. Shell and sand. Live oak. Seven feet of high country in a parish that barely clears the tide.</p>
+      <p>Chenier is the old French for oak. The name is the land itself.</p>
     </div>
   </section>
 
-  <section id="spacetime" class="reveal">
-    <p class="kicker">SpaceTime</p>
-    <h2>Same island. Two years.</h2>
-    <div class="copy">
-      <p class="lede">The Medallion does not tick. It breaks weather.</p>
-      <p>A pulse wave hits. Lightning walks the canal. Dark clouds spin with you in the eye. A plasma bubble opens, and the other year is standing right there.</p>
-      <p>2026 is the old marsh, before the rockets. 2029 is the starbase, built. Only the rocket company iron changes. The neighbors still wave from the porch.</p>
-    </div>
-    <div class="split-wrap">
-      <div class="split" id="split">
-        <img class="after" src="img/starbase/shots/05-dock-aerial.jpg" width="1280" height="720" alt="2029. Fuel dock, tanks, and the marsh road after the starbase is built." draggable="false">
-        <img class="before" src="img/starbase/shots/08-charter-boat-marsh.jpg" width="1440" height="810" alt="2026. Need For Steed in the marsh channel, before the towers." draggable="false">
-        <div class="split-handle" id="split-handle" aria-hidden="true"></div>
-      </div>
-      <div class="split-labels">
-        <p class="year"><strong>2026</strong> Old marsh</p>
-        <p class="year"><strong>2029</strong> Starbase up</p>
-      </div>
-      <label class="year" for="split-range">Drag the years</label>
-      <input class="split-range" id="split-range" type="range" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare 2026 marsh with 2029 starbase">
-    </div>
-    <ul class="storm-list">
-      <li>Pulse wave. The air hits first.</li>
-      <li>Lightning. Then the clouds take you as the eye.</li>
-      <li>Plasma bubble. The other year looks back.</li>
-    </ul>
+  <section class="prose reveal" id="water">
+    <p class="kicker">What the water kept</p>
+    <h2>Boat country, until the road.</h2>
+    <p>For more than a century the only way on or off was water. A mail boat out of Abbeville took the better part of a day. The first road came in 1953. Isolation had already done its work. People who wanted to be left alone had found the place that would do it.</p>
+    <p>Cattle on the high grass. Nets in the canals. Traps in the winter marsh. Guns in the season of ducks. Families who knew the channels by feel, and the weather by the color of the sky.</p>
   </section>
 
-  <section id="life" class="reveal">
-    <p class="kicker">Life on the island</p>
-    <h2>Work the water. Watch the weather.</h2>
-    <div class="life-grid">
-      <article class="vignette">
-        <h3>Need For Steed</h3>
-        <p>Charter boat. Dawn runs. If the wind turns mean, the water can roll you. Real weather. Real consequences.</p>
-      </article>
-      <article class="vignette">
-        <h3>DON'T PANIC</h3>
-        <p>A skiff with the name painted upside down on purpose. Reads right when she flips. That is the joke. That is the warning.</p>
-      </article>
-      <article class="vignette">
-        <h3>The house</h3>
-        <p>Don't Panic house. Lance's Launchpad. Find a bed. Sleep. The island keeps your place.</p>
-      </article>
-      <article class="vignette">
-        <h3>Black convertible</h3>
-        <p>A bandit in a giant hat. Never waits in traffic. The parish sheriff is fat, bald, old, and still chasing him down LA-82.</p>
-      </article>
-      <article class="vignette">
-        <h3>Store and range</h3>
-        <p>General store for what the day needs. Gun range for what the marsh might ask. X Coins in the pocket. Earn them. Spend them.</p>
-      </article>
-      <article class="vignette">
-        <h3>After dark</h3>
-        <p>The work lights quit. The marsh does not. Some nights you should have stayed on the porch.</p>
-      </article>
-    </div>
-    <div class="night">
-      <p class="kicker">Night legends</p>
-      <h3>Feu Follet. Rougarou.</h3>
-      <p class="lede">Marsh lights walk the grass where no lantern should be. Folks call them Feu Follet. Follow them and you might not come back on the same path.</p>
-      <p>And if the cane goes quiet, listen. The Rougarou does not care about rockets. He cares about who is still out after midnight.</p>
-    </div>
-  </section>
-
-  <div class="road" id="road">
-    <div class="road-stage reveal">
-      <img src="img/moonsurface.jpg" width="1280" height="720" alt="A lunar base on gray cratered ground under a black sky" loading="lazy" decoding="async">
-      <div class="shade" aria-hidden="true"></div>
-      <div class="road-copy">
-        <p class="kicker">The long road</p>
-        <h2>Marsh. Moon. Mars.</h2>
-        <p class="lede">The island is the start, not the ceiling.</p>
-      </div>
-    </div>
-    <div class="road-inner reveal">
-      <div class="steps">
-        <div class="step">
-          <strong>01 Marsh</strong>
-          <p>Boats, trucks, weather, and a town that still knows your name.</p>
-        </div>
-        <div class="step">
-          <strong>02 Moon</strong>
-          <p>A base on the rim of Shackleton crater at the lunar south pole. One-sixth gravity. Humanoid robots taking ships apart to build.</p>
-        </div>
-        <div class="step">
-          <strong>03 Mars</strong>
-          <p>The rust in the sky from the first night you looked up off the water. That is the name of the game.</p>
-        </div>
-      </div>
-      <p class="dev-line">Built in Unreal Engine 5 by indie dev Lance Woolie and an AI crew.</p>
-    </div>
+  <div class="pair">
+    <figure>
+      <img src="img/starbase/shots/08-charter-boat-marsh.jpg" width="1440" height="810" alt="A white boat in a brown marsh channel, roseau and oak on the bank" loading="lazy" decoding="async">
+      <figcaption>The channel still keeps its own time</figcaption>
+    </figure>
+    <figure>
+      <img src="img/starbase/shots/09-tanker-tank-farm-night.jpg" width="1440" height="810" alt="Storage tanks and a tanker at the tank farm at night" loading="lazy" decoding="async">
+      <figcaption>Night work on the water</figcaption>
+    </figure>
   </div>
 
-  <section class="shots reveal" id="screenshots">
-    <p class="kicker">From the build</p>
-    <h2>The island, as it stands.</h2>
-    <div class="shot-grid">
-      <a href="img/starbase/shots/11-marsh-sunset-boat.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-11-marsh-sunset-boat.jpg" alt="Need For Steed on open water at sunset" loading="lazy" decoding="async" width="800" height="450"><figcaption>Sunset on the water</figcaption></figure></a>
-      <a href="img/starbase/shots/02-dock-golden-hour.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-02-dock-golden-hour.jpg" alt="Fuel dock at golden hour, storage tanks behind" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock, golden hour</figcaption></figure></a>
-      <a href="img/starbase/shots/04-dock-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-04-dock-night.jpg" alt="Fuel dock and storage tanks at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Fuel dock at night</figcaption></figure></a>
-      <a href="img/starbase/shots/05-dock-aerial.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-05-dock-aerial.jpg" alt="Aerial view of the fuel dock, tanks and marsh road" loading="lazy" decoding="async" width="800" height="450"><figcaption>The dock from above</figcaption></figure></a>
-      <a href="img/starbase/shots/06-model-3-marsh-road.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-06-model-3-marsh-road.jpg" alt="A dark car on a dirt road through the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Marsh road</figcaption></figure></a>
-      <a href="img/starbase/shots/07-model-y-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-07-model-y-marsh.jpg" alt="A silver car parked beside the marsh" loading="lazy" decoding="async" width="800" height="450"><figcaption>Stop by the water</figcaption></figure></a>
-      <a href="img/starbase/shots/08-charter-boat-marsh.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-08-charter-boat-marsh.jpg" alt="Need For Steed charter boat in the marsh channel" loading="lazy" decoding="async" width="800" height="450"><figcaption>Need For Steed</figcaption></figure></a>
-      <a href="img/starbase/shots/09-tanker-tank-farm-night.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-09-tanker-tank-farm-night.jpg" alt="Tanker at the tank farm at night" loading="lazy" decoding="async" width="800" height="450"><figcaption>Tanker at the tank farm</figcaption></figure></a>
-      <a href="img/starbase/shots/10-louisiana-gas-tanker.jpg" target="_blank" rel="noopener"><figure><img src="img/starbase/shots/thumb-10-louisiana-gas-tanker.jpg" alt="Fuel tanker truck on the island road" loading="lazy" decoding="async" width="800" height="450"><figcaption>Haul night</figcaption></figure></a>
-    </div>
-    <p class="shot-note">Captured in the Unreal Engine 5 build. Work in progress.</p>
+  <section class="prose reveal">
+    <p class="kicker">Storm water</p>
+    <h2>The ridge has been underwater before.</h2>
+    <p>Audrey came over the chenier in 1957. People waited in attics while the marsh rose around the oaks. Rita returned in 2005 and took most of the houses with it. The school closed. Salt sat on the pastures. Ike followed. The Gulf does not forget a coast this low.</p>
+    <p>What remained was the ridge, the churches, one store, and the families who came back to a quieter island.</p>
   </section>
+
+  <section class="bleed" id="steel">
+    <img src="img/starbase/shots/05-dock-aerial.jpg" width="1280" height="720" alt="Fuel dock, tanks, and a raised road laid across the marsh" loading="lazy" decoding="async">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">What the marsh is becoming</p>
+      <h2>Steel in the reeds.</h2>
+      <p>The rocket company has named this coast. The Wharf. The Mega Bay. Towers on the pads. A tank farm on the water. Roads lifted over the canals. Trestles where the tide used to have the right of way.</p>
+      <p>Construction is still a promise. The first launch is aimed at 2029. The sound has not arrived yet. The island can already hear it coming.</p>
+    </div>
+  </section>
+
+  <section class="bleed">
+    <img src="img/starbase/shots/04-dock-night.jpg" width="1280" height="720" alt="The fuel dock and storage tanks under a field of stars" loading="lazy" decoding="async">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">Night work</p>
+      <h2>The dark used to belong to the marsh.</h2>
+      <p>Work lights on black water. Tanks holding their own weather. Engines where there was only wind in the roseau.</p>
+    </div>
+  </section>
+
+  <section class="prose wide reveal" id="spacetime">
+    <p class="kicker">SpaceTime</p>
+    <h2>Same ground. Two years.</h2>
+    <p>2026 is the old marsh, before the towers. 2029 is the starbase, standing. The Medallion breaks the weather between them. A pulse. Lightning on the canal. Clouds turning with you in the eye. A plasma skin, and the other year looking back.</p>
+    <p>The people stay. The town stays. Only the iron moves.</p>
+
+    <div id="spacetime-still" class="still">
+      <img src="img/starbase/shots/02-dock-golden-hour.jpg" width="1280" height="720" alt="The fuel dock at golden hour, tanks and marsh beyond" loading="lazy" decoding="async">
+    </div>
+
+    <div id="spacetime-slider" hidden>
+      <div class="split-wrap">
+        <div class="split" id="split">
+          <img class="after" id="split-2029" src="images/marsh-to-mars/spacetime/2029.jpg" width="1920" height="1080" alt="2029. The same ground after the starbase is built." draggable="false">
+          <img class="before" id="split-2026" src="images/marsh-to-mars/spacetime/2026.jpg" width="1920" height="1080" alt="2026. The same ground, before the towers." draggable="false">
+          <div class="split-handle" id="split-handle" aria-hidden="true"></div>
+        </div>
+        <div class="split-labels">
+          <p class="year"><strong>2026</strong> Old marsh</p>
+          <p class="year"><strong>2029</strong> Starbase up</p>
+        </div>
+        <label class="year" for="split-range">Drag the years</label>
+        <input class="split-range" id="split-range" type="range" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare 2026 marsh with 2029 starbase">
+      </div>
+    </div>
+  </section>
+
+  <section class="prose reveal" id="between">
+    <p class="kicker">Between</p>
+    <h2>The old island. The new one.</h2>
+    <p>A launch does not ask the marsh for permission. Exclusion water. A closed road. A season of ducks that may have to wait. Hunters and fishermen who have worked this coast longer than any company has drawn a pad on a map.</p>
+    <p>The people here have already survived the Gulf. Now they stand between a life measured in tides and a future measured in countdowns. Both claim the same ground.</p>
+  </section>
+
+  <section class="road" id="road">
+    <img src="img/moonsurface.jpg" width="1280" height="720" alt="A lunar base on gray cratered ground under a black sky" loading="lazy" decoding="async">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="road-copy reveal">
+      <p class="kicker">The long road</p>
+      <h2>Marsh. Moon. Mars.</h2>
+      <p>The island is the start. Not the ceiling.</p>
+    </div>
+  </section>
+  <div class="steps reveal">
+    <div class="step">
+      <strong>01 Marsh</strong>
+      <p>Shell, oak, cattle, and water that still answers to the Gulf.</p>
+    </div>
+    <div class="step">
+      <strong>02 Moon</strong>
+      <p>A base on the rim of Shackleton, at the lunar south pole. One sixth the weight of home. Ships taken apart so a foothold can be built.</p>
+    </div>
+    <div class="step">
+      <strong>03 Mars</strong>
+      <p>The rust in the sky over the water. The name of the road.</p>
+    </div>
+  </div>
 
   <section id="signup" class="enlist reveal">
     <div class="enlist-grid">
       <div>
         <p class="kicker">Alpha roster</p>
-        <h2>Come jump the years.</h2>
-        <p class="lede">A hundred spots. Walk the island before the rest of the world hears the first launch from this marsh.</p>
-        <div class="promise"><strong>You fly it free.</strong> No pay to win. Ever.</div>
+        <h2>Stand on the ridge.</h2>
+        <p>A hundred places. The island before the first launch from this marsh.</p>
+        <div class="promise"><strong>Free to fly.</strong> No pay to win.</div>
       </div>
       <div>
         <div class="slot-bezel">
@@ -787,14 +697,14 @@
   </section>
 
   <section id="support" class="text-center">
-    <p id="tip-soon">Your donation fuels development.</p>
+    <p id="tip-soon">The work on the ridge continues.</p>
     <a id="tip-link" href="#" target="_blank" rel="noopener" class="btn" style="display:none;">SUPPORT THE BUILD</a>
   </section>
 
   <section class="closer">
-    <p class="kicker">On board</p>
-    <h2>The storm is waiting.</h2>
-    <p class="closer-line">Put your name on the roster. The island will still be here. The year might not.</p>
+    <p class="kicker">The roster</p>
+    <h2>The coast is changing.</h2>
+    <p class="closer-line">The oaks will still be here. The year will not.</p>
     <a href="#signup" class="btn">Join the alpha</a>
   </section>
   </main>
@@ -806,6 +716,7 @@
       <a href="contact.html">Contact</a>
     </div>
     Fan project by Lance Woolie. Not affiliated with or endorsed by any rocket company.
+    <p class="quiet">Built in Unreal Engine 5.</p>
   </footer>
 
   <script>
@@ -826,40 +737,63 @@
         reveals.forEach(function (el) { io.observe(el); });
       }
 
-      var split = document.getElementById("split");
-      var range = document.getElementById("split-range");
-      var before = split && split.querySelector(".before");
-      var handle = document.getElementById("split-handle");
-      function setSplit(value) {
-        var v = Math.max(0, Math.min(100, Number(value)));
-        if (before) before.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
-        if (handle) handle.style.left = v + "%";
+      function probe(src) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () { resolve(img.naturalWidth > 0); };
+          img.onerror = function () { resolve(false); };
+          img.src = src;
+        });
+      }
+
+      Promise.all([
+        probe("images/marsh-to-mars/spacetime/2026.jpg"),
+        probe("images/marsh-to-mars/spacetime/2029.jpg")
+      ]).then(function (ok) {
+        if (!(ok[0] && ok[1])) return;
+        var still = document.getElementById("spacetime-still");
+        var slider = document.getElementById("spacetime-slider");
+        if (still) still.hidden = true;
+        if (slider) slider.hidden = false;
+        bindSplit();
+      });
+
+      function bindSplit() {
+        var split = document.getElementById("split");
+        var range = document.getElementById("split-range");
+        var before = split && split.querySelector(".before");
+        var handle = document.getElementById("split-handle");
+        function setSplit(value) {
+          var v = Math.max(0, Math.min(100, Number(value)));
+          if (before) before.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+          if (handle) handle.style.left = v + "%";
+          if (range) {
+            range.value = String(v);
+            range.setAttribute("aria-valuenow", String(Math.round(v)));
+          }
+        }
         if (range) {
-          range.value = String(v);
-          range.setAttribute("aria-valuenow", String(Math.round(v)));
+          range.addEventListener("input", function () { setSplit(range.value); });
         }
-      }
-      if (range) {
-        range.addEventListener("input", function () { setSplit(range.value); });
-      }
-      if (split) {
-        var dragging = false;
-        function fromEvent(ev) {
-          var rect = split.getBoundingClientRect();
-          var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
-          setSplit((x / rect.width) * 100);
+        if (split) {
+          var dragging = false;
+          function fromEvent(ev) {
+            var rect = split.getBoundingClientRect();
+            var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+            setSplit((x / rect.width) * 100);
+          }
+          split.addEventListener("pointerdown", function (ev) {
+            dragging = true;
+            split.setPointerCapture(ev.pointerId);
+            fromEvent(ev);
+          });
+          split.addEventListener("pointermove", function (ev) {
+            if (dragging) fromEvent(ev);
+          });
+          split.addEventListener("pointerup", function () { dragging = false; });
+          split.addEventListener("pointercancel", function () { dragging = false; });
+          split.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
         }
-        split.addEventListener("pointerdown", function (ev) {
-          dragging = true;
-          split.setPointerCapture(ev.pointerId);
-          fromEvent(ev);
-        });
-        split.addEventListener("pointermove", function (ev) {
-          if (dragging) fromEvent(ev);
-        });
-        split.addEventListener("pointerup", function () { dragging = false; });
-        split.addEventListener("pointercancel", function () { dragging = false; });
-        split.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
       }
     })();
   </script>
