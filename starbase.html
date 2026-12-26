@@ -4,25 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MARSH TO MARS | Pecan Island</title>
-  <meta name="description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. The Gulf at its back. Rocket steel rising out of the reeds, and a road from this water to the Moon and Mars.">
+  <meta name="description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lancewoolie.com/starbase.html">
   <meta property="og:title" content="MARSH TO MARS | Pecan Island">
-  <meta property="og:description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. The Gulf at its back. Rocket steel rising out of the reeds.">
-  <meta property="og:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="MARSH TO MARS | Pecan Island">
-  <meta name="twitter:description" content="A chenier in Vermilion Parish. Oak and shell above the marsh. Then the steel, and the road off the water.">
-  <meta name="twitter:image" content="https://lancewoolie.com/img/starbase/marsh-to-mars-hero.jpg">
-  <meta name="twitter:image:alt" content="MARSH TO MARS key art. A stainless-steel rocket lifts off a Louisiana marsh at night, its exhaust arcing toward Mars.">
+  <meta name="twitter:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
   <meta name="theme-color" content="#07060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/starbase/marsh-to-mars-hero.jpg" fetchpriority="high">
   <link rel="icon" type="image/png" href="img/LanceWoolieHeadonly.png">
   <style>
     :root {
@@ -113,27 +106,33 @@
       isolation: isolate;
       overflow: hidden;
       background: var(--void);
-      padding-top: 58px;
       min-height: 100svh;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      align-items: end;
     }
-    .hero-art {
-      display: block;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
-      height: calc(100svh - 58px - 310px);
-      max-height: calc(100svh - 58px - 310px);
-      object-fit: cover;
-      object-position: center bottom;
+    .hero-shot {
+      position: absolute;
+      inset: 0;
     }
     .hero-copy {
       position: relative; z-index: 2;
       width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 18px 0 22px;
+      padding: 120px 0 56px;
     }
+    .hero .line {
+      margin: 0 0 14px;
+      max-width: 16ch;
+      font-family: Anton, Impact, sans-serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 6.4vw, 4.6rem);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff6ee;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.72);
+    }
+    .hero .line-last { color: #ffd2b0; margin-bottom: 28px; }
     .hero h1.visually-hidden {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -244,7 +243,10 @@
     }
     .pair figure { margin: 0; position: relative; min-height: 52vh; overflow: hidden; }
     .pair img { width: 100%; height: 100%; min-height: 52vh; object-fit: cover; }
+    .pair .shot-wait { top: 14px; }
+    .still .shot-wait { top: 14px; }
     .pair figcaption {
+      z-index: 1;
       position: absolute; left: 0; right: 0; bottom: 0;
       padding: 36px 18px 16px;
       font-family: Oswald, sans-serif;
@@ -302,8 +304,61 @@
       border: 1px solid var(--line);
       overflow: hidden;
       background: #000;
+      aspect-ratio: 16 / 9;
     }
-    .still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .still img { width: 100%; height: 100%; object-fit: cover; }
+
+    .shot {
+      position: relative;
+      overflow: hidden;
+      background: #07060a;
+    }
+    .shot-ph {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 28% 18%, rgba(255, 90, 30, 0.18), transparent 42%),
+        radial-gradient(ellipse at 82% 78%, rgba(26, 79, 134, 0.32), transparent 48%),
+        linear-gradient(165deg, #140e10 0%, #07060a 52%, #0a121c 100%);
+    }
+    .shot-ph::after {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background: repeating-linear-gradient(118deg, transparent 0 22px, rgba(255,255,255,0.018) 22px 23px);
+      animation: shot-drift 32s linear infinite;
+    }
+    @keyframes shot-drift {
+      to { transform: translate3d(-3%, 2%, 0); }
+    }
+    .shot-wait {
+      position: absolute;
+      left: 16px;
+      top: 72px;
+      z-index: 1;
+      margin: 0;
+      font-family: Oswald, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: rgba(239, 230, 220, 0.78);
+    }
+    .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shot:not(.has-shot) img { display: none; }
+    .shot.has-shot .shot-ph,
+    .shot.has-shot .shot-wait { display: none; }
+    .bleed .shot { position: absolute; inset: 0; }
+    .road .shot { position: absolute; inset: 0; }
+    .pair .shot { min-height: 52vh; }
+    @media (prefers-reduced-motion: reduce) {
+      .shot-ph::after { animation: none; }
+    }
 
     .road {
       position: relative;
@@ -463,14 +518,9 @@
       .enlist-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
     }
     @media (max-width: 719px) {
-      .hero { min-height: auto; display: block; }
-      .hero-art {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 16 / 9;
-        object-fit: contain;
-      }
-      .hero-copy { padding: 20px 0 28px; }
+      .hero { min-height: 100svh; }
+      .hero-copy { padding: 96px 0 36px; }
+      .hero .line { max-width: 14ch; }
       .bleed, .road { min-height: 68vh; }
     }
     @media (max-width: 600px) {
@@ -498,84 +548,75 @@
 
   <main>
   <header class="hero">
-    <img class="hero-art" src="img/starbase/marsh-to-mars-hero.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    <div class="shot hero-shot" data-shot="images/marsh-to-mars/shots/hero.jpg">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">hero.jpg</p>
+      <img alt="The Wharf or Mega Bay at dusk, seen from across the water" width="1920" height="1080" decoding="async">
+    </div>
     <div class="hero-copy">
       <h1 class="visually-hidden">MARSH TO MARS</h1>
-      <p class="kicker">Pecan Island · Vermilion Parish</p>
-      <p class="hook">The ridge held. The marsh is learning a new sound.</p>
-      <p class="hero-sub">Oak and shell above the water. The Gulf at its back. Steel rising out of the reeds, and a road that leaves this coast for the Moon, and Mars.</p>
-      <div class="hero-actions">
-        <a href="#signup" class="btn">Take a place on the roster</a>
-        <a href="#ridge" class="btn btn-ghost">The island</a>
-      </div>
+      <p class="line">In 2029 the first rocket leaves Pecan Island.</p>
+      <p class="line">In 2026, nobody here believes it.</p>
+      <p class="line line-last">You're the only one who can stand in both years.</p>
+      <a href="#signup" class="btn">Join the alpha</a>
     </div>
   </header>
 
   <section class="bleed" id="ridge">
-    <img src="img/starbase/shots/11-marsh-sunset-boat.jpg" width="1920" height="1080" alt="Open marsh water at sunset, a boat cutting a gold wake" fetchpriority="low" decoding="async">
+    <div class="shot" data-shot="images/marsh-to-mars/shots/island.jpg">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">island.jpg</p>
+      <img alt="An oak road on Pecan Island, Spanish moss over the shell" width="1920" height="1080" decoding="async">
+    </div>
     <div class="shade" aria-hidden="true"></div>
     <div class="bleed-copy reveal">
-      <p class="kicker">The chenier</p>
-      <h2>An old beach, still standing.</h2>
-      <p>South of White Lake the marsh runs flat and endless. Then the ground lifts. Shell and sand. Live oak. Seven feet of high country in a parish that barely clears the tide.</p>
-      <p>The oaks named the ridge. The ridge held the people.</p>
+      <p class="kicker">2026</p>
+      <h2>Nobody here believes it.</h2>
+      <p>South of White Lake the marsh does not end. Then the oaks. A ridge of shell, seven feet above the tide.</p>
     </div>
   </section>
 
   <section class="prose reveal" id="water">
-    <p class="kicker">What the water kept</p>
-    <h2>Boat country, until the road.</h2>
-    <p>For more than a century the only way on or off was water. A mail boat out of Abbeville took the better part of a day. The first road came in 1953. Isolation had already done its work. People who wanted to be left alone had found the place that would do it.</p>
-    <p>Cattle on the high grass. Nets in the canals. Traps in the winter marsh. Guns in the season of ducks. Families who knew the channels by feel, and the weather by the color of the sky.</p>
+    <p class="kicker">The water</p>
+    <h2>The road came late.</h2>
+    <p>Until 1953 the only way on or off was a boat. Cattle on the high grass. Nets in the canals. Traps in winter. Ducks when the season opened.</p>
   </section>
 
   <div class="pair">
-    <figure>
-      <img src="img/starbase/shots/08-charter-boat-marsh.jpg" width="1440" height="810" alt="A white boat in a brown marsh channel, roseau and oak on the bank" loading="lazy" decoding="async">
-      <figcaption>The channel still keeps its own time</figcaption>
+    <figure class="shot" data-shot="images/marsh-to-mars/shots/boat.jpg">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">boat.jpg</p>
+      <img alt="The new Need For Steed in a marsh channel" width="1920" height="1080" decoding="async">
+      <figcaption>Need For Steed</figcaption>
     </figure>
-    <figure>
-      <img src="img/starbase/shots/09-tanker-tank-farm-night.jpg" width="1280" height="720" alt="Storage tanks and a tanker at the tank farm at night" loading="lazy" decoding="async">
-      <figcaption>Night work on the water</figcaption>
+    <figure class="shot" data-shot="images/marsh-to-mars/shots/night.jpg">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">night.jpg</p>
+      <img alt="Work lights on black water" width="1920" height="1080" decoding="async">
+      <figcaption>Work lights on black water</figcaption>
     </figure>
   </div>
 
   <section class="prose reveal">
     <p class="kicker">Storm water</p>
-    <h2>The ridge has been underwater before.</h2>
-    <p>Audrey came over the chenier in 1957. People waited in attics while the marsh rose around the oaks. Rita returned in 2005 and took most of the houses. The school closed. Ike followed. The Gulf does not forget a coast this low.</p>
-    <p>What remained was the ridge, the churches, one store, and the families who came back.</p>
+    <h2>The ridge has gone under before.</h2>
+    <p>Audrey. Rita. Ike. The families came back to the oaks, the churches, and one store.</p>
   </section>
 
-  <section class="bleed" id="steel">
-    <img src="img/starbase/shots/05-dock-aerial.jpg" width="1280" height="720" alt="Fuel dock, tanks, and a raised road laid across the marsh" loading="lazy" decoding="async">
-    <div class="shade" aria-hidden="true"></div>
-    <div class="bleed-copy reveal">
-      <p class="kicker">What the marsh is becoming</p>
-      <h2>Steel in the reeds.</h2>
-      <p>A spaceport has been drawn across a hundred and twenty-five thousand acres of this coast. The Wharf. The Mega Bay. Towers on the pads. Propellant on the water. Deep water for the ships that will carry the steel. Roads raised over the canals.</p>
-      <p>Construction begins in 2027. The first launch is aimed at 2029. The marsh has not heard it yet.</p>
-    </div>
-  </section>
-
-  <section class="bleed">
-    <img src="img/starbase/shots/04-dock-night.jpg" width="1280" height="720" alt="The fuel dock and storage tanks under a field of stars" loading="lazy" decoding="async">
-    <div class="shade" aria-hidden="true"></div>
-    <div class="bleed-copy reveal">
-      <p class="kicker">Night work</p>
-      <h2>The dark used to belong to the marsh.</h2>
-      <p>Work lights on black water. Tanks holding their own weather. Engines where there was only wind in the roseau.</p>
-    </div>
+  <section class="prose reveal" id="steel">
+    <p class="kicker">2029</p>
+    <h2>The first rocket leaves.</h2>
+    <p>The Wharf. The Mega Bay. Towers over the reeds. Construction begins in 2027. In 2026, the marsh has not heard it yet.</p>
   </section>
 
   <section class="prose wide reveal" id="spacetime">
     <p class="kicker">SpaceTime</p>
     <h2>Same ground. Two years.</h2>
-    <p>2026. The marsh, before the towers. 2029. The iron, standing.</p>
     <p>The people stay. The town stays. Only the steel moves.</p>
 
-    <div id="spacetime-still" class="still">
-      <img src="img/starbase/shots/02-dock-golden-hour.jpg" width="1280" height="720" alt="The fuel dock at golden hour, tanks and marsh beyond" loading="lazy" decoding="async">
+    <div id="spacetime-still" class="still shot">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">spacetime/2026.jpg + 2029.jpg</p>
     </div>
 
     <div id="spacetime-slider" hidden>
@@ -597,34 +638,23 @@
 
   <section class="prose reveal" id="between">
     <p class="kicker">Between</p>
-    <h2>The old island. The new one.</h2>
-    <p>They met in the closed school. Hunters asked what the season would cost. A cattleman asked how close the fire would come to his herd. On launch days, the company has said, the water closes for miles.</p>
-    <p>The people here have already survived the Gulf. Now they stand between a life measured in tides and a future measured in countdowns. Both claim the same ground.</p>
+    <h2>Both years claim the same ground.</h2>
+    <p>Hunters asked what the season would cost. A cattleman asked how close the fire would come. On launch days, the water closes for miles.</p>
   </section>
 
   <section class="road" id="road">
-    <img src="img/moonsurface.jpg" width="1280" height="720" alt="A lunar base on gray cratered ground under a black sky" loading="lazy" decoding="async">
+    <div class="shot" data-shot="images/marsh-to-mars/shots/moon.jpg">
+      <div class="shot-ph" aria-hidden="true"></div>
+      <p class="shot-wait">moon.jpg</p>
+      <img alt="The Shackleton base on the lunar south pole" width="1920" height="1080" decoding="async">
+    </div>
     <div class="shade" aria-hidden="true"></div>
     <div class="road-copy reveal">
       <p class="kicker">The long road</p>
       <h2>Marsh. Moon. Mars.</h2>
-      <p>The island is where the road begins.</p>
+      <p>Shackleton, at one sixth the weight of home. Then the rust in the sky.</p>
     </div>
   </section>
-  <div class="steps reveal">
-    <div class="step">
-      <strong>01 Marsh</strong>
-      <p>Shell, oak, cattle, and water that still answers to the Gulf.</p>
-    </div>
-    <div class="step">
-      <strong>02 Moon</strong>
-      <p>A base on the rim of Shackleton, at the lunar south pole. One sixth the weight of home. Ships taken apart so a foothold can be built.</p>
-    </div>
-    <div class="step">
-      <strong>03 Mars</strong>
-      <p>The rust in the sky over the water. The name of the road.</p>
-    </div>
-  </div>
 
   <section id="signup" class="enlist reveal">
     <div class="enlist-grid">
@@ -685,7 +715,7 @@
               <textarea class="form-control" id="why" rows="2" maxlength="500"></textarea>
             </div>
           </details>
-          <button type="submit" class="btn w-100 mt-2" id="go">Claim your spot</button>
+          <button type="submit" class="btn btn-neon w-100 mt-2" id="go">Claim your spot</button>
           <div id="msg" class="mt-3 text-center"></div>
           <div id="signed" class="signed" hidden>
             <p class="signed-title">You're on the list!</p>
@@ -744,6 +774,17 @@
           img.src = src;
         });
       }
+
+      document.querySelectorAll("[data-shot]").forEach(function (slot) {
+        var src = slot.getAttribute("data-shot");
+        probe(src).then(function (ok) {
+          if (!ok) return;
+          var img = slot.querySelector("img");
+          if (!img) return;
+          img.src = src;
+          slot.classList.add("has-shot");
+        });
+      });
 
       Promise.all([
         probe("images/marsh-to-mars/spacetime/2026.jpg"),
