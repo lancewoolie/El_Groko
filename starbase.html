@@ -9,9 +9,11 @@
   <meta property="og:url" content="https://lancewoolie.com/starbase.html">
   <meta property="og:title" content="MARSH TO MARS | Pecan Island">
   <meta property="og:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MARSH TO MARS | Pecan Island">
   <meta name="twitter:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
+  <meta name="twitter:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/hero.jpg">
   <meta name="theme-color" content="#07060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,9 +112,20 @@
       display: grid;
       align-items: end;
     }
-    .hero-shot {
+    .hero .hero-shot {
       position: absolute;
       inset: 0;
+    }
+    .hero-shot img { object-position: 8% 48%; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(7,6,10,0.78) 0%, rgba(7,6,10,0.42) 38%, rgba(7,6,10,0.08) 68%, rgba(7,6,10,0.18) 100%),
+        linear-gradient(180deg, rgba(7,6,10,0.42) 0%, rgba(7,6,10,0.12) 36%, rgba(7,6,10,0.55) 72%, rgba(7,6,10,0.88) 100%);
     }
     .hero-copy {
       position: relative; z-index: 2;
@@ -243,8 +256,6 @@
     }
     .pair figure { margin: 0; position: relative; min-height: 52vh; overflow: hidden; }
     .pair img { width: 100%; height: 100%; min-height: 52vh; object-fit: cover; }
-    .pair .shot-wait { top: 14px; }
-    .still .shot-wait { top: 14px; }
     .pair figcaption {
       z-index: 1;
       position: absolute; left: 0; right: 0; bottom: 0;
@@ -331,18 +342,6 @@
     @keyframes shot-drift {
       to { transform: translate3d(-3%, 2%, 0); }
     }
-    .shot-wait {
-      position: absolute;
-      left: 16px;
-      top: 72px;
-      z-index: 1;
-      margin: 0;
-      font-family: Oswald, sans-serif;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      color: rgba(239, 230, 220, 0.78);
-    }
     .shot img {
       position: absolute;
       inset: 0;
@@ -351,8 +350,7 @@
       object-fit: cover;
     }
     .shot:not(.has-shot) img { display: none; }
-    .shot.has-shot .shot-ph,
-    .shot.has-shot .shot-wait { display: none; }
+    .shot.has-shot .shot-ph { display: none; }
     .bleed .shot { position: absolute; inset: 0; }
     .road .shot { position: absolute; inset: 0; }
     .pair .shot { min-height: 52vh; }
@@ -521,6 +519,7 @@
       .hero { min-height: 100svh; }
       .hero-copy { padding: 96px 0 36px; }
       .hero .line { max-width: 14ch; }
+      .hero-shot img { object-position: 36% 46%; }
       .bleed, .road { min-height: 68vh; }
     }
     @media (max-width: 600px) {
@@ -548,10 +547,8 @@
 
   <main>
   <header class="hero">
-    <div class="shot hero-shot" data-shot="images/marsh-to-mars/shots/hero.jpg">
-      <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">hero.jpg</p>
-      <img alt="The Wharf or Mega Bay at dusk, seen from across the water" width="1920" height="1080" decoding="async">
+    <div class="shot hero-shot has-shot">
+      <img src="images/marsh-to-mars/shots/hero.jpg" alt="The Wharf, towers, Starship, and Mega Bay at dusk over the marsh" width="1920" height="1080" decoding="async">
     </div>
     <div class="hero-copy">
       <h1 class="visually-hidden">MARSH TO MARS</h1>
@@ -563,16 +560,26 @@
   </header>
 
   <section class="bleed" id="ridge">
-    <div class="shot" data-shot="images/marsh-to-mars/shots/island.jpg">
-      <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">island.jpg</p>
-      <img alt="An oak road on Pecan Island, Spanish moss over the shell" width="1920" height="1080" decoding="async">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/island.jpg" alt="A live-oak road on Pecan Island, Spanish moss at golden hour" width="1920" height="1080" decoding="async" loading="lazy">
     </div>
     <div class="shade" aria-hidden="true"></div>
     <div class="bleed-copy reveal">
       <p class="kicker">2026</p>
       <h2>Nobody here believes it.</h2>
       <p>South of White Lake the marsh does not end. Then the oaks. A ridge of shell, seven feet above the tide.</p>
+    </div>
+  </section>
+
+  <section class="bleed" id="farm">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/farm.jpg" alt="Cattle and live oaks on the Pecan Island ridge at golden hour" width="1920" height="1080" decoding="async" loading="lazy">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">The ridge</p>
+      <h2>The high ground holds.</h2>
+      <p>Cattle under the oaks. The marsh starts where the grass gives out.</p>
     </div>
   </section>
 
@@ -583,19 +590,50 @@
   </section>
 
   <div class="pair">
-    <figure class="shot" data-shot="images/marsh-to-mars/shots/boat.jpg">
-      <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">boat.jpg</p>
-      <img alt="The new Need For Steed in a marsh channel" width="1920" height="1080" decoding="async">
+    <figure class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/boat.jpg" alt="Need For Steed in a marsh channel" width="1920" height="1080" decoding="async" loading="lazy">
       <figcaption>Need For Steed</figcaption>
     </figure>
-    <figure class="shot" data-shot="images/marsh-to-mars/shots/night.jpg">
-      <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">night.jpg</p>
-      <img alt="Work lights on black water" width="1920" height="1080" decoding="async">
-      <figcaption>Work lights on black water</figcaption>
+    <figure class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/dock.jpg" alt="Freshwater Dock and Island Bait and Tackle" width="1920" height="1080" decoding="async" loading="lazy">
+      <figcaption>Freshwater Dock</figcaption>
     </figure>
   </div>
+
+  <section class="bleed" id="bait">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/bait-shop.jpg" alt="Inside Island Bait and Tackle" width="1920" height="1080" decoding="async" loading="lazy">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">The store</p>
+      <h2>One counter still keeps the island.</h2>
+      <p>Tackle on the wall. Cold drinks by the door. The marsh outside the glass.</p>
+    </div>
+  </section>
+
+  <div class="pair">
+    <figure class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/dont-panic-air.jpg" alt="The Don't Panic stilt house from the air, Lance's Launchpad painted on the roof" width="1920" height="1080" decoding="async" loading="lazy">
+      <figcaption>Don't Panic</figcaption>
+    </figure>
+    <figure class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/dont-panic-water.jpg" alt="The Don't Panic stilt house from the water, a rocket under the floor" width="1920" height="1080" decoding="async" loading="lazy">
+      <figcaption>Lance's Launchpad</figcaption>
+    </figure>
+  </div>
+
+  <section class="bleed" id="road-law">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/sheriff.jpg" alt="A parish sheriff's car on LA-82" width="1920" height="1080" decoding="async" loading="lazy">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">LA-82</p>
+      <h2>The parish still keeps the road.</h2>
+      <p>One cruiser. Open marsh on both sides. The island does not police itself.</p>
+    </div>
+  </section>
 
   <section class="prose reveal">
     <p class="kicker">Storm water</p>
@@ -603,10 +641,16 @@
     <p>Audrey. Rita. Ike. The families came back to the oaks, the churches, and one store.</p>
   </section>
 
-  <section class="prose reveal" id="steel">
-    <p class="kicker">2029</p>
-    <h2>The first rocket leaves.</h2>
-    <p>The Wharf. The Mega Bay. Towers over the reeds. Construction begins in 2027. In 2026, the marsh has not heard it yet.</p>
+  <section class="bleed" id="steel">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/mega-bay.jpg" alt="Inside the Mega Bay, Starship and booster standing in the bays" width="1920" height="1080" decoding="async" loading="lazy">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">2029</p>
+      <h2>The first rocket leaves.</h2>
+      <p>Inside the Mega Bay, Starship and booster wait on the marsh. In 2026, nobody here believes it.</p>
+    </div>
   </section>
 
   <section class="prose wide reveal" id="spacetime">
@@ -614,9 +658,8 @@
     <h2>Same ground. Two years.</h2>
     <p>The people stay. The town stays. Only the steel moves.</p>
 
-    <div id="spacetime-still" class="still shot">
-      <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">spacetime/2026.jpg + 2029.jpg</p>
+    <div id="spacetime-still" class="still shot has-shot">
+      <img src="images/marsh-to-mars/shots/spacetime.jpg" alt="The SpaceTime storm portal over the island" width="1920" height="1080" decoding="async" loading="lazy">
     </div>
 
     <div id="spacetime-slider" hidden>
@@ -636,6 +679,18 @@
     </div>
   </section>
 
+  <section class="bleed" id="marsh">
+    <div class="shot has-shot">
+      <img src="images/marsh-to-mars/shots/rougarou.jpg" alt="The Rougarou in the marsh grass" width="1920" height="1080" decoding="async" loading="lazy">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bleed-copy reveal">
+      <p class="kicker">The marsh</p>
+      <h2>Something older than the road.</h2>
+      <p>The grass is high. The water is close. Not everything on this ridge is waiting on a rocket.</p>
+    </div>
+  </section>
+
   <section class="prose reveal" id="between">
     <p class="kicker">Between</p>
     <h2>Both years claim the same ground.</h2>
@@ -645,7 +700,6 @@
   <section class="road" id="road">
     <div class="shot" data-shot="images/marsh-to-mars/shots/moon.jpg">
       <div class="shot-ph" aria-hidden="true"></div>
-      <p class="shot-wait">moon.jpg</p>
       <img alt="The Shackleton base on the lunar south pole" width="1920" height="1080" decoding="async">
     </div>
     <div class="shade" aria-hidden="true"></div>

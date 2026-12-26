@@ -1,16 +1,22 @@
 # Marsh to Mars beauty shots
 
-Drop finished in-game renders here. The page probes each file and fills the matching slot when the image loads. Until then the slot stays a dark placeholder. Do not put old models, test renders, stock photos, or generated images in these slots.
+In-game Unreal Engine renders for `starbase.html`. All files here are 16:9 JPEGs at 1920 by 1080.
 
-All shots are 16:9. Export at 1920 by 1080 or larger. JPEG.
-
-| File | Slot | What it should show |
+| File | Slot | What it shows |
 | --- | --- | --- |
-| `hero.jpg` | Hero, full bleed behind the three opening lines | The Wharf or Mega Bay at dusk, from across the water. No old boats, cars, or houses. |
-| `island.jpg` | Island | An oak road on Pecan Island, Spanish moss over the shell ridge. |
-| `boat.jpg` | Boat | The new Need For Steed, the updated charter boat, in a marsh channel. |
-| `night.jpg` | Night | Work lights on black water. |
-| `moon.jpg` | Moon | The Shackleton base on the lunar south pole. |
+| `hero.jpg` | Hero | The Wharf, towers, Starship, and Mega Bay at dusk over the marsh. |
+| `island.jpg` | 2026 ridge | Live-oak road with Spanish moss at golden hour. |
+| `farm.jpg` | The ridge | Cattle and oaks on the high ground at golden hour. |
+| `boat.jpg` | The water | Need For Steed in a marsh channel. |
+| `dock.jpg` | The water | Freshwater Dock and Island Bait and Tackle. |
+| `bait-shop.jpg` | The store | Inside Island Bait and Tackle. |
+| `dont-panic-air.jpg` | Don't Panic | The stilt house from the air. Lance's Launchpad on the roof. |
+| `dont-panic-water.jpg` | Don't Panic | The stilt house from the water, rocket under the floor. |
+| `sheriff.jpg` | LA-82 | Parish sheriff on the island road. |
+| `mega-bay.jpg` | 2029 | Inside the Mega Bay. Starship and booster in the bays. |
+| `spacetime.jpg` | SpaceTime still | The SpaceTime storm portal over the island. |
+| `rougarou.jpg` | The marsh | The Rougarou in the marsh grass. |
+| `moon.jpg` | The long road | Not here yet. The Shackleton base on the lunar south pole. Until this file exists, the Moon band stays a dark placeholder. |
 
 ## SpaceTime pair
 
@@ -21,4 +27,4 @@ These two files do not live in this folder. They belong in `images/marsh-to-mars
 | `2026.jpg` | The old marsh, before the towers. |
 | `2029.jpg` | The same ground, same camera, same lens, after the starbase is built. |
 
-The slider stays hidden until both files load. A single unmatched still is not a substitute.
+The slider stays hidden until both files load. Until then the page shows `spacetime.jpg`.
