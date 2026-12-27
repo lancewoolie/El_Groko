@@ -101,7 +101,7 @@
     }
     .sbnav a.nav-link.join:hover { color: #1a0906; background: #ffd27a; border-color: #ffd27a; }
 
-    #ridge, #water, #steel, #spacetime, #between, #road, #signup { scroll-margin-top: 72px; }
+    #ridge, #water, #steel, #flight, #liftoff, #boostback, #transport, #spacetime, #between, #road, #signup { scroll-margin-top: 72px; }
 
     .hero {
       position: relative;
@@ -235,6 +235,33 @@
     .bleed p { text-shadow: 0 1px 12px rgba(0,0,0,0.75); }
     .bleed h2 { text-shadow: 0 2px 18px rgba(0,0,0,0.7); }
     .bleed p:last-child, .prose p:last-child { margin-bottom: 0; }
+
+    .flight {
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(255, 70, 24, 0.14), transparent 42%),
+        radial-gradient(ellipse at 88% 100%, rgba(26, 79, 134, 0.22), transparent 46%),
+        var(--void);
+    }
+    .flight-open {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 56px;
+    }
+    .flight-open p:not(.kicker) {
+      margin: 0;
+      max-width: 38rem;
+      color: #efe4d8;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+    .flight .bleed { min-height: 86vh; }
+    .flight .bleed + .bleed { border-top: 1px solid var(--line); }
+    #liftoff img { object-position: 50% 46%; }
+    #boostback img { object-position: 36% 54%; }
+    #transport img { object-position: 44% 50%; }
+    #boostback .shade {
+      background:
+        linear-gradient(180deg, rgba(7,6,10,0.08) 0%, rgba(7,6,10,0.18) 38%, rgba(7,6,10,0.78) 72%, rgba(7,6,10,0.94) 100%);
+    }
 
     section.prose {
       width: min(760px, calc(100% - 32px));
@@ -521,6 +548,28 @@
       .hero .line { max-width: 14ch; }
       .hero-shot img { object-position: 36% 46%; }
       .bleed, .road { min-height: 68vh; }
+      .flight-open { padding: 64px 0 40px; }
+      .flight .bleed {
+        min-height: 0;
+        display: block;
+        background: var(--void);
+      }
+      .flight .bleed .shot {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+      .flight .bleed img {
+        object-fit: cover;
+        object-position: 50% 50%;
+      }
+      .flight .bleed .shade { display: none; }
+      .flight .bleed-copy {
+        padding: 22px 0 36px;
+      }
+      .flight .bleed h2,
+      .flight .bleed p { text-shadow: none; }
     }
     @media (max-width: 600px) {
       .sbnav { padding: 8px 10px; }
@@ -652,6 +701,50 @@
       <p>Inside the Mega Bay, Starship and booster wait on the marsh. In 2026, nobody here believes it.</p>
     </div>
   </section>
+
+  <div class="flight" id="flight">
+    <section class="flight-open reveal">
+      <p class="kicker">Go / No-Go</p>
+      <h2>The count holds.</h2>
+      <p>The marsh goes quiet. The water is closed for miles. The stack stands in its own steam, and the ridge waits to see if the year has come.</p>
+    </section>
+
+    <section class="bleed" id="liftoff">
+      <div class="shot has-shot">
+        <img src="images/marsh-to-mars/shots/liftoff.jpg" alt="Starship and Super Heavy clearing the pad, twin steam plumes rising past Mechazilla" width="1920" height="1080" decoding="async" loading="lazy">
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="bleed-copy reveal">
+        <p class="kicker">Liftoff</p>
+        <h2>The trench takes the fire.</h2>
+        <p>Twin plumes climb clear of the tower. The stack leaves the marsh.</p>
+      </div>
+    </section>
+
+    <section class="bleed" id="boostback">
+      <div class="shot has-shot">
+        <img src="images/marsh-to-mars/shots/boostback.jpg" alt="Super Heavy in boostback above the curved Earth, grid fins out and the hot-stage ring lit" width="1920" height="1080" decoding="async" loading="lazy">
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="bleed-copy reveal">
+        <p class="kicker">Boostback</p>
+        <h2>The booster turns for home.</h2>
+        <p>Grid fins out. The hot-stage ring still bright. Earth curves under the burn.</p>
+      </div>
+    </section>
+
+    <section class="bleed" id="transport">
+      <div class="shot has-shot">
+        <img src="images/marsh-to-mars/shots/transporter.jpg" alt="Caught Super Heavy on the transporter beside Mechazilla and the launch mount at golden hour" width="1920" height="1080" decoding="async" loading="lazy">
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="bleed-copy reveal">
+        <p class="kicker">Catch and transport</p>
+        <h2>Steel comes back to the pad.</h2>
+        <p>The booster rests on the transporter beside Mechazilla. Golden hour on the mount. What left the marsh is home.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="prose wide reveal" id="spacetime">
     <p class="kicker">SpaceTime</p>
