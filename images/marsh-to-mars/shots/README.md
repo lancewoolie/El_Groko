@@ -14,6 +14,9 @@ In-game Unreal Engine renders for `starbase.html`. All files here are 16:9 JPEGs
 | `dont-panic-water.jpg` | Don't Panic | The stilt house from the water, rocket under the floor. |
 | `sheriff.jpg` | LA-82 | Parish sheriff on the island road. |
 | `mega-bay.jpg` | 2029 | Inside the Mega Bay. Starship and booster in the bays. |
+| `liftoff.jpg` | Liftoff | Full stack clearing the pad. Twin steam plumes rise past Mechazilla. |
+| `boostback.jpg` | Boostback | Super Heavy in boostback above the curved Earth. Grid fins and hot-stage ring visible. |
+| `transporter.jpg` | Catch and transport | Caught Super Heavy on the transporter beside Mechazilla and the mount at golden hour. |
 | `spacetime.jpg` | SpaceTime still | The SpaceTime storm portal over the island. |
 | `rougarou.jpg` | The marsh | The Rougarou in the marsh grass. |
 | `moon.jpg` | The long road | Not here yet. The Shackleton base on the lunar south pole. Until this file exists, the Moon band stays a dark placeholder. |
