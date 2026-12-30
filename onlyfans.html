@@ -220,14 +220,6 @@
           timestamp: serverTimestamp(),
           page: 'onlyfans.html'
         });
-        try {
-          await emailjs.send("service_n08jdhv", "template_ls2s5mp", {
-            name, email, source: 'fans-only',
-            subject: "You're in: Fans Only 🌙",
-            html: window.EmailDesigns.moonSaloonWelcome(name, "You're in. Exclusive twang incoming."),
-            message: "You're in. Exclusive twang incoming."
-          });
-        } catch (mailErr) { console.error('Welcome email failed:', mailErr); }
         form.reset();
         ok.style.display = 'block';
       } catch (err) {

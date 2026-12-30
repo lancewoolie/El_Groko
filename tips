@@ -80,7 +80,6 @@
         const EMAILJS_USER_ID = 'YOUR_EMAILJS_USER_ID';
         const EMAILJS_SERVICE_ID = 'YOUR_EMAILJS_SERVICE_ID';
         const EMAILJS_TEMPLATE_ID = 'YOUR_EMAILJS_TEMPLATE_ID';
-        const EMAIL_TO = 'lancewoolie@gmail.com';
 
         // Init Firebase
         firebase.initializeApp(firebaseConfig);
@@ -217,7 +216,6 @@
         // Send email
         function sendEmail(body) {
             emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                to_email: EMAIL_TO,
                 message: body
             }).then(() => console.log('Email sent!'), (err) => console.error('Email failed:', err));
         }

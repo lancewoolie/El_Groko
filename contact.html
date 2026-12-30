@@ -220,7 +220,7 @@
               <textarea class="form-control" id="message" rows="6" placeholder="Say something..." required></textarea>
             </div>
             <button type="submit" class="btn btn-gold w-100">Send Message</button>
-            <div id="contact-success" class="success-message">Your message has been sent!</div>
+            <div id="contact-success" class="success-message" role="status" aria-live="polite">Your message has been sent!</div>
             <div id="contact-error" class="error-message"></div>
           </form>
         </div>
@@ -364,7 +364,6 @@
       const contactSuccess = document.getElementById('contact-success');
       const contactError = document.getElementById('contact-error');
       let contactSending = false;
-      let contactSuccessTimer;
       if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -378,11 +377,9 @@
           const honeypot = document.getElementById('contact-website');
 
           const showSuccess = () => {
-            contactSuccess.textContent = "Your message has been sent to the Captain!";
+            contactSuccess.textContent = "Thanks for stopping by the Moon Saloon! We got your message and will get back to you soon.";
             contactSuccess.style.display = 'block';
             contactForm.reset();
-            clearTimeout(contactSuccessTimer);
-            contactSuccessTimer = setTimeout(() => contactSuccess.style.display = 'none', 6000);
           };
 
           const elapsed = performance.now() - contactPageLoadedAt;
@@ -438,15 +435,6 @@
               body: ownerContent,
               html: ownerHtml,
               time: new Date().toLocaleString()
-            });
-
-            // === SEND WELCOME TO THE USER ===
-            await emailjs.send("service_n08jdhv", "template_ls2s5mp", {
-              name: name,
-              email: email,
-              message: message,
-              subject: "Welcome to the Saloon, " + name,
-              html: window.EmailDesigns.moonSaloonWelcome(name, message)
             });
 
             showSuccess();
