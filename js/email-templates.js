@@ -29,7 +29,7 @@
     <p style="text-align: center; font-style: italic; color: #a0c0ff; margin-top: 30px;">We'll get back to you soon with a real transmission from the Saloon.<br>Stay wild out there.</p>
   </div>
   <div style="background: #1a2338; padding: 22px; text-align: center; font-size: 14px; border-top: 3px solid #00ffcc;">
-    <p style="margin: 0;">Questions? Hit us at <a href="mailto:lancewoolie@gmail.com" style="color: #00ffcc;">lancewoolie@gmail.com</a></p>
+    <p style="margin: 0;">Questions? Use our <a href="https://lancewoolie.com/contact.html" style="color: #00ffcc;">contact form</a>.</p>
   </div>
 </div>`;
   }

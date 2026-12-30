@@ -390,8 +390,7 @@
           arrival_time: time,
           pickup_time: price.pickupTime,
           miles: distance.miles,
-          price: '$' + price.price,
-          to_email: 'lancewoolie@gmail.com'
+          price: '$' + price.price
         };
         return emailjs.send('service_2ss0i0l', 'template_k8h7f8m', templateParams);
       }).then(function() {
