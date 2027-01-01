@@ -11,11 +11,12 @@
   <meta property="og:url" content="https://lancewoolie.com/starbase.html">
   <meta property="og:title" content="MARSH TO MARS | Pecan Island">
   <meta property="og:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
-  <meta property="og:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/hero.jpg">
+  <meta property="og:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/marsh-launch-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MARSH TO MARS | Pecan Island">
   <meta name="twitter:description" content="In 2029 the first rocket leaves Pecan Island. In 2026, nobody here believes it. You're the only one who can stand in both years.">
-  <meta name="twitter:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/hero.jpg">
+  <meta name="twitter:image" content="https://lancewoolie.com/images/marsh-to-mars/shots/marsh-launch-hero.jpg">
+  <link rel="preload" as="image" href="images/marsh-to-mars/shots/marsh-launch-hero.jpg">
   <meta name="theme-color" content="#07060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,33 +108,33 @@
 
     .hero {
       position: relative;
-      isolation: isolate;
-      overflow: hidden;
       background: var(--void);
+      display: flex;
+      flex-direction: column;
+    }
+    .launch-hero {
+      margin: 0;
+      padding: 64px 0 0;
       min-height: 100svh;
-      display: grid;
-      align-items: end;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050407;
     }
-    .hero .hero-shot {
-      position: absolute;
-      inset: 0;
-    }
-    .hero-shot img { object-position: 8% 48%; }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(7,6,10,0.78) 0%, rgba(7,6,10,0.42) 38%, rgba(7,6,10,0.08) 68%, rgba(7,6,10,0.18) 100%),
-        linear-gradient(180deg, rgba(7,6,10,0.42) 0%, rgba(7,6,10,0.12) 36%, rgba(7,6,10,0.55) 72%, rgba(7,6,10,0.88) 100%);
+    .launch-hero img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100svh - 64px);
+      margin: 0 auto;
+      object-fit: contain;
+      object-position: center center;
+      background: #050407;
     }
     .hero-copy {
-      position: relative; z-index: 2;
       width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 120px 0 56px;
+      padding: 28px 0 56px;
     }
     .hero .line {
       margin: 0 0 14px;
@@ -545,10 +546,10 @@
       .enlist-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
     }
     @media (max-width: 719px) {
-      .hero { min-height: 100svh; }
-      .hero-copy { padding: 96px 0 36px; }
+      .launch-hero { min-height: 0; padding-top: 60px; }
+      .launch-hero img { max-height: none; width: 100%; }
+      .hero-copy { padding: 24px 0 36px; }
       .hero .line { max-width: 14ch; }
-      .hero-shot img { object-position: 36% 46%; }
       .bleed, .road { min-height: 68vh; }
       .flight-open { padding: 64px 0 40px; }
       .flight .bleed {
@@ -598,9 +599,9 @@
 
   <main>
   <header class="hero">
-    <div class="shot hero-shot has-shot">
-      <img src="images/marsh-to-mars/shots/hero.jpg" alt="The Wharf, towers, Starship, and Mega Bay at dusk over the marsh" width="1920" height="1080" decoding="async">
-    </div>
+    <figure class="launch-hero">
+      <img src="images/marsh-to-mars/shots/marsh-launch-hero.jpg" alt="A full-stack rocket lifting off from the Louisiana marsh, twin steam plumes rising past the catch towers, golden reeds in the foreground" width="1920" height="1080" decoding="async" fetchpriority="high">
+    </figure>
     <div class="hero-copy">
       <h1 class="visually-hidden">MARSH TO MARS</h1>
       <p class="line">In 2029 the first rocket leaves Pecan Island.</p>

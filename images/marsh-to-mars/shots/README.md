@@ -4,7 +4,8 @@ In-game Unreal Engine renders for `starbase.html`. All files here are 16:9 JPEGs
 
 | File | Slot | What it shows |
 | --- | --- | --- |
-| `hero.jpg` | Hero | The Wharf, towers, Starship, and Mega Bay at dusk over the marsh. |
+| `marsh-launch-hero.jpg` | Page hero | Full-stack rocket lifting off from the Louisiana marsh, twin steam plumes, catch towers in the mist, golden reeds in the foreground. |
+| `hero.jpg` | Previous hero | The Wharf, towers, Starship, and Mega Bay at dusk over the marsh. |
 | `island.jpg` | 2026 ridge | Live-oak road with Spanish moss at golden hour. |
 | `farm.jpg` | The ridge | Cattle and oaks on the high ground at golden hour. |
 | `boat.jpg` | The water | Need For Steed in a marsh channel. |
