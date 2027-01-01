@@ -373,6 +373,15 @@
           contactSuccess.style.display = 'none';
           contactError.style.display = 'none';
 
+          const contactHp = document.getElementById('contact-website');
+          if (contactHp && contactHp.value.trim() !== '') {
+            contactSuccess.textContent = "Your message has been sent to the Captain!";
+            contactSuccess.style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => contactSuccess.style.display = 'none', 6000);
+            return;
+          }
+
           const name = document.getElementById('name').value.trim();
           const email = document.getElementById('email').value.trim();
           const message = document.getElementById('message').value.trim();
